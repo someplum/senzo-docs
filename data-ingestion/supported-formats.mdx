@@ -38,6 +38,7 @@ Senzo doesn't change your file. Before you upload, check that:
 - **There's one row per date, facility, unit and provider type.**
 - **Dates are YYYY-MM-DD**, such as `2026-02-01`. A 24-hour time may follow. Rows with other dates are skipped.
 - **Numbers are plain**, such as `1250` or `41.2`. Rows with values like `1,250`, `$45` or `12.5%` are skipped.
+- Headcount, positions, vacancies and inflow/outflow headcount must be whole numbers.
 - **You use the same date for a period every time**, such as the 1st of the month. A re-upload then replaces those rows instead of adding new ones next to them.
 
 See [File Structure Checks](/data-ingestion/handling-structural-issues) for the notices Senzo shows when it spots a layout problem.

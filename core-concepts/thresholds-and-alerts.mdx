@@ -15,14 +15,22 @@ Thresholds are the boundaries Senzo uses to mark a metric as normal, warning or 
 | Metric | Warning | Critical |
 |---|---|---|
 | Overtime Rate | 10% | 15% |
-| Vacancy Rate | 8% | 20% |
+| Vacancy Rate | 10% | 20% |
 | Absence Rate | 5% | 8% |
 | Agency Rate | 5% | 10% |
 | OT Cost % of Labor | 20% | 30% |
 | Agency Cost % of Labor | 15% | 25% |
-| Outflow Rate | 8% | 15% |
+| Outflow rate (FTE, per period) | 8% | 15% |
+| Annual turnover | 20% | 28% |
 
-These values drive Pulse Intelligence findings, the Burnout Risk Index, the Overview (including Emerging Risks and Top Actions), the trend charts, Metrics Explorer, Data Explorer and Cost Analytics.
+Where each screen uses them:
+
+- **Pulse Intelligence** (warning / critical): overtime 10% / 15%, vacancy 10% / 20%, absence 5% / 8%, agency 5% / 10%, outflow FTE rate per period 8% / 15%.
+- **Overview tiles:** Overtime Rate 10% / 15%, Vacancy Rate 10% / 20%, Absence Rate 6% / 10%.
+- **Cost Analytics and the Overview:** OT cost 20% / 30% and agency cost 15% / 25% of labor cost.
+- **Burnout Risk Index:** scores overtime, absence and agency against the Pulse Intelligence values, and annual turnover at 20% warning and 28% critical.
+- **Vacancy Analysis:** the trend chart draws its warning line at 8%.
+- **Overtime Analysis:** counts Critical Areas at 15% or more.
 
 ## Alert rules
 

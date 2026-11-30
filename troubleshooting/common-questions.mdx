@@ -29,16 +29,13 @@ Yes. A single upload file can span multiple months — include all periods in on
 
 ### Why does my vacancy rate look different in Senzo vs our internal reports?
 
-Most commonly because of a difference in calculation methodology. Senzo calculates FTE Vacancy Rate as `(vacant_fte ÷ positions) × 100`. If your internal reports use headcount positions instead of FTE, or use a different denominator, the numbers will differ. Check [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for the exact formulas.
+Most commonly because of a difference in calculation methodology. Senzo calculates the vacancy rate as `vacant_fte ÷ (total_fte + vacant_fte)`, where `total_fte` is filled FTE; positions and headcount aren't used. If your internal reports use headcount positions instead of FTE, or use a different denominator, the numbers will differ. Check [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for the exact formulas.
 
-### Why are some metrics showing as unavailable?
+### Why does a metric show 0% instead of unavailable?
 
-Metrics that require specific source fields will show as unavailable if those fields weren't in your upload. Common examples:
-- Absence Rate requires `scheduled_hours`
-- OT Rate requires `worked_hours`
-- Vacancy Rate requires `positions`
-
-Upload a file that includes these fields to enable the metrics.
+Senzo counts empty hours cells, `vacant_fte` and `vacancies` as 0, so a missing column usually shows 0%, not "unavailable".
+- With `ot_hours` but no `worked_hours`, the OT rate is 100%.
+- With no `scheduled_hours`, the Overview shows absence as 0.0%.
 
 ### Why does the aggregated OT rate look different from the unit-level rates?
 
@@ -46,7 +43,7 @@ Because Senzo correctly uses weighted averaging rather than simple averaging. Th
 
 ### Can I see historical data going back further than what I've uploaded?
 
-Senzo shows all data that has been uploaded. To see further historical trends, upload historical data files for prior periods. There is no limit to how far back you can upload.
+You can upload any history. Pulse Intelligence, Workforce Stress, Cost Analytics and the Overview's drill-down pages (**Workforce Analysis**, **Vacancy Analysis**, **Overtime Analysis**, **Absence Analysis**, **Movement Analysis**) use the 12 months up to your latest data. The Overview trend has ranges up to **All**, and Metrics Explorer covers everything uploaded.
 
 ---
 

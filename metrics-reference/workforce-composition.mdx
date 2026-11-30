@@ -1,22 +1,21 @@
 ---
 title: Workforce Composition Metrics
-description: Headcount, positions, FTE, and fill rate definitions
+description: Headcount, positions, filled FTE and total FTE definitions
 ---
 
 # Workforce Composition Metrics
 
 ## Headcount
 
-**Definition:** The number of individual employees in a unit/role combination at the end of the period.
+**Definition:** The number of individual employees in a unit/role combination.
 
-**Type:** Integer count — one person = one headcount regardless of FTE status.
+**Type:** Whole number — one person = one headcount regardless of FTE status. A decimal such as 45.5 skips the row; 45.0 is fine.
 
 **Notes:**
 - A 0.5 FTE part-time employee counts as 1 headcount
 - Headcount counts people, FTE counts capacity
-- Use headcount for understanding team size; use FTE for capacity planning
 
-**Displayed in:** Overview, Metrics Explorer, Data Explorer, Pulse Intelligence
+**Displayed in:** Overview **Total Workforce**, Workforce Analysis, Vacancy Analysis **Current Headcount**, Pulse Intelligence **Workforce Snapshot**, Metrics Explorer
 
 ---
 
@@ -24,47 +23,35 @@ description: Headcount, positions, FTE, and fill rate definitions
 
 **Definition:** The number of budgeted or authorized positions for a unit/role combination.
 
-**Type:** Decimal — positions can be fractional (e.g. 2.5 positions = two full-time and one half-time).
+**Type:** Whole number. A decimal such as 2.5 skips the row.
 
 **Notes:**
-- Positions represent funded establishment, not necessarily current budget approval
-- Some organizations track positions as headcount positions (integer) rather than FTE positions (decimal) — be consistent
-- The gap between positions and filled FTE is the basis for vacancy calculations
-
-**Displayed in:** Overview, Vacancy Analysis, Metrics Explorer
+- Positions are shown but used in no rate. They appear in Workforce Analysis **Budgeted Positions**, the Vacancy Analysis table's **POS** column and Metrics Explorer **Positions**.
 
 ---
 
 ## Filled FTE
 
-**Definition:** The full-time equivalent of the current employed workforce.
+**Definition:** The full-time equivalent of the current employed workforce. Upload it in the template's `total_fte` column, which is filled FTE.
 
 **Formula:**
 ```
 FTE = sum of (hours_per_week ÷ full_time_standard_hours) for each employee
 ```
 
-In practice, FTE is typically provided directly from your HRIS or payroll system rather than calculated in Senzo.
-
 **Notes:**
-- Standard full-time hours vary by collective agreement — typically 37.5 or 40 hours/week
 - A 0.8 FTE employee works 80% of full-time hours
-- FTE is the most meaningful measure of workforce capacity
+- **FTE per Headcount** is shown as an Overview tile and in Workforce Analysis
 
-**Displayed in:** Overview, Metrics Explorer, Pulse Intelligence
+**Displayed in:** Workforce Analysis **Total FTE**, the Vacancy Analysis table's **FTE** column, Metrics Explorer **Filled FTE**
 
 ---
 
-## Budgeted FTE
+## Total FTE
 
-**Definition:** The FTE capacity that has been budgeted for the period, which may differ from authorized positions.
+In Metrics Explorer, **Total FTE** = filled FTE + vacant FTE, and **FTE Rate %** = Filled FTE ÷ Total FTE.
 
-**Notes:**
-- Budgeted FTE reflects financial planning; positions reflect operational establishment
-- In many health systems these differ — funded positions may be held vacant for budget reasons
-- Senzo's upload has no budgeted-FTE column; a `budgeted_fte` column in your file is ignored.
-
-**Displayed in:** Metrics Explorer
+Senzo's upload has no budgeted-FTE column; a `budgeted_fte` column in your file is ignored.
 
 ---
 
@@ -79,5 +66,3 @@ See [Vacancy Metrics](/metrics-reference/vacancy-metrics) for full definition an
 Common issues with composition data:
 
 - **Headcount includes temporary or agency staff** — ideally exclude agency staff from headcount; track their hours separately in `agency_hours`
-- **FTE not updated mid-period** — FTE should reflect the end-of-period state, not an average
-- **Positions not maintained** — if your organization doesn't actively maintain a position register, vacancy metrics will be unreliable

@@ -1,13 +1,13 @@
 ---
 title: Productivity Metrics
-description: HPPD, worked hours, and scheduled vs actual comparisons
+description: Worked hours, scheduled hours, worked % of scheduled, agency hours, NHPPD and NPP
 ---
 
 # Productivity Metrics
 
 ## Worked Hours
 
-**Definition:** Total hours actually worked by employed staff in a period, excluding agency hours.
+**Definition:** Regular hours worked by employed staff in a period.
 
 **Source field:** `worked_hours`
 
@@ -17,8 +17,7 @@ description: HPPD, worked hours, and scheduled vs actual comparisons
 **Notes:**
 - OT Rate = ot_hours ÷ (worked_hours + ot_hours); Agency Rate = agency_hours ÷ (worked_hours + ot_hours + agency_hours)
 - Ensure consistency — if your payroll system includes agency hours in worked hours, exclude them before uploading
-
-**Displayed in:** Pulse Intelligence, Metrics Explorer, Data Explorer
+- Metrics Explorer also shows **Worked Hours/FTE**
 
 ---
 
@@ -30,28 +29,18 @@ description: HPPD, worked hours, and scheduled vs actual comparisons
 
 **Notes:**
 - Scheduled hours represent the staffing plan, not actual coverage
-- The gap between scheduled and worked hours reflects unplanned variance (absences, overtime, early departures)
-- Required for Absence Rate calculation
-
-**Displayed in:** Pulse Intelligence, Metrics Explorer
+- Absence Rate = absence_hours ÷ scheduled_hours. With no `scheduled_hours`, the Overview shows absence as 0.0%
 
 ---
 
-## Schedule Variance
-
-**Definition:** The difference between actual worked hours and scheduled hours as a percentage.
+## Worked % of Scheduled
 
 **Formula:**
 ```
-Schedule Variance = ((worked_hours − scheduled_hours) ÷ scheduled_hours) × 100
+Worked % of Scheduled = worked_hours ÷ scheduled_hours
 ```
 
-**Interpretation:**
-- Positive variance: Staff worked more than scheduled (overtime-driven)
-- Negative variance: Staff worked less than scheduled (absence-driven)
-- Large variance in either direction indicates scheduling instability
-
-**Displayed in:** Metrics Explorer
+Shown as an Overview tile and in Absence Analysis. In Metrics Explorer it's **Worked Hours Rate %**.
 
 ---
 
@@ -63,63 +52,20 @@ Schedule Variance = ((worked_hours − scheduled_hours) ÷ scheduled_hours) × 1
 
 **Notes:**
 - Track separately from employed staff hours
-- Agency hours are included in total coverage calculations but excluded from employed staff metrics
-- High agency hours alongside high vacancy rates confirms the vacancy is being covered by temporary staff
+- Agency Rate = agency_hours ÷ (worked_hours + ot_hours + agency_hours)
 
-**Displayed in:** Cost Analytics, Pulse Intelligence, Metrics Explorer
-
----
-
-## HPPD — Hours Per Patient Day
-
-**Definition:** Total worked hours (employed + agency) per patient day — a standard clinical productivity measure in acute care.
-
-**Formula:**
-```
-HPPD = (worked_hours + agency_hours) ÷ census_days
-```
-
-**Requires:** Workload data (patient census) uploaded separately to Senzo.
-
-**Benchmarks:** HPPD targets vary significantly by unit type. ICU: 12–18 HPPD. Medical-Surgical: 6–9 HPPD. Emergency: 4–7 HPPD.
-
-**Notes:**
-- HPPD is only meaningful when benchmarked against appropriate unit-type norms
-- Senzo displays HPPD in the Metrics Explorer when workload data is present
-- HPPD below target indicates potential understaffing; above target may indicate overstaffing or inefficiency
-
-**Displayed in:** Metrics Explorer (requires workload data)
+**Displayed in:** Metrics Explorer, Pulse Intelligence, Cost Analytics
 
 ---
 
-## Nurse-to-Patient Ratio
+## NHPPD and NPP
 
-**Definition:** The ratio of nursing staff to patients at a given point in time.
+**NHPPD** (nursing hours per patient day) = nursing hours ÷ census, per unit per day.
 
-**Formula:**
-```
-Nurse-to-Patient Ratio = census ÷ (nursing_headcount × shift_fraction)
-```
+- Nursing hours are `worked_hours` + `ot_hours` for provider types coded RN, LPN or CNA. Agency hours aren't included.
+- Census comes from workload rows with workload type `census`.
+- Daily data only.
 
-**Notes:**
-- Point-in-time calculation — requires census and shift data
-- Senzo approximates from monthly averages when real-time data is not available
-- Regulatory minimums vary by province and unit type
+**NPP** = NHPPD ÷ 8.
 
-**Displayed in:** Metrics Explorer (requires workload data)
-
----
-
-## Actual vs Budgeted FTE
-
-**Definition:** The difference between budgeted FTE and filled FTE — the gap between planned and actual capacity.
-
-**Formula:**
-```
-FTE Variance = filled_fte − budgeted_fte
-```
-
-Negative variance: Operating below budget (vacancy or budget hold)
-Positive variance: Operating above budget (overtime-driven FTE equivalent)
-
-**Displayed in:** Metrics Explorer
+Both are shown on **Quality & Safety** and **Unit Health**, and both can be alert-rule metrics.
