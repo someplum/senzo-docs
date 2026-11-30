@@ -15,7 +15,7 @@ On the **Setup Check** step of Upload Data you can download:
 - **Org config template**, for adding facilities, units and provider types.
 
 <Card title="Download workforce-metrics-template.csv" icon="download" href="https://app.senzohq.com/templates/workforce-metrics-template.csv">
-  An example workforce file with sample codes. Replace the codes with your organization's own.
+  An example workforce file with sample codes. Sign in to Senzo first, or the link opens the sign-in page. Replace the codes with your organization's own.
 </Card>
 
 ## Required columns
@@ -31,7 +31,7 @@ A file without one of these columns can't be imported. You see **"This file is m
 
 - The three code columns must hold codes, not names. Upper or lower case doesn't matter.
 - Dates must be YYYY-MM-DD. See [Dates and numbers](#dates-and-numbers).
-- A row with an empty date, unit code or provider type cell is skipped. So is a row whose code isn't configured. See [Upload Errors](/troubleshooting/upload-errors).
+- A row with an empty date, facility code, unit code or provider type cell is skipped. So is a row whose code isn't configured. See [Upload Errors](/troubleshooting/upload-errors).
 
 ## Optional columns
 
@@ -65,7 +65,7 @@ If a row has a valid `period_type`, Senzo uses it. Otherwise Senzo detects the g
 
 ### Movement columns
 
-Senzo also reads these columns if they're present. Each comes in a `_headcount` and an `_fte` form, for example `new_hires_headcount` and `new_hires_fte`. Senzo adds them to the inflow and outflow totals.
+Senzo also reads these columns if they're present. Each comes in a `_headcount` and an `_fte` form, for example `new_hires_headcount` and `new_hires_fte`. When a row has a value in any joining column, Senzo replaces that row's `inflow_headcount` (or `inflow_fte`) with the sum of its joining columns. Leaving columns do the same for `outflow_headcount` and `outflow_fte`.
 
 | Joining | Leaving |
 |---|---|

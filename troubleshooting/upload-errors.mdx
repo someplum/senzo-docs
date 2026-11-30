@@ -91,7 +91,7 @@ Rows with problems are skipped; they never stop the import. **Review** and **Con
 
 ### Facility code not found in your configuration
 
-**Cause:** The row's `facility_code` doesn't match any facility code configured for your organization.
+**Cause:** The row's `facility_code` cell is blank or doesn't match any facility code configured for your organization.
 
 **Fix:** Use the facility's code, not its name. Upper or lower case doesn't matter. If the facility is new, add it first: Admins in **Settings**; Admins and Analysts with an Org config file in **Upload Data**.
 
@@ -105,7 +105,7 @@ Rows with problems are skipped; they never stop the import. **Review** and **Con
 
 ---
 
-### Unit code not found in your configuration \{#unit-not-found\}
+### Unit code not found in your configuration {#unit-not-found}
 
 **Cause:** The row's `unit_code` doesn't match any unit code configured for your organization.
 
@@ -131,9 +131,9 @@ Rows with problems are skipped; they never stop the import. **Review** and **Con
 
 ### Duplicate of an earlier identical row
 
-**Cause:** The row repeats an earlier row in the file.
+**Cause:** A later row in the file is identical to this one. Senzo uses the later row and skips this one.
 
-**Fix:** Delete the repeated row.
+**Fix:** Delete one of the two rows.
 
 ---
 

@@ -15,7 +15,7 @@ Senzo checks a small set of things when you upload a workforce file. Rows with p
 | Codes match the codes configured for your organization (upper or lower case doesn't matter) | Rows with an unknown code are skipped |
 | Dates are YYYY-MM-DD | Rows with other dates are skipped |
 | Numbers are plain, such as `1250` or `41.2` | Rows with values like `1,250`, `$45` or `12.5%` are skipped |
-| Date, unit code and provider type cells aren't empty | Rows with an empty cell are skipped |
+| Date, facility code, unit code and provider type cells aren't empty | Rows with an empty cell are skipped |
 | No two rows share unit, provider type, date and period type | The later row is used and the earlier one skipped |
 
 **Review** and **Confirm & Import** list the skipped rows by reason. **Download error report** saves them as a CSV. See [Upload Errors](/troubleshooting/upload-errors#rows-that-are-skipped) for every reason.
