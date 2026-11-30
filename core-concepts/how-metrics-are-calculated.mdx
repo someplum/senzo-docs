@@ -16,7 +16,7 @@ All metrics are calculated from the `workforce_metrics` table — the normalized
 - **Unit** — the clinical department
 - **Provider Type** — the staff role category
 
-The raw fields available per row are: `headcount`, `positions`, `fte`, `vacant_fte`, `inflow_headcount`, `outflow_headcount`, `worked_hours`, `overtime_hours`, `agency_hours`, `absence_hours`, `scheduled_hours`.
+The raw fields available per row are the template's measure columns: `headcount`, `positions`, `total_fte`, `vacancies`, `vacant_fte`, `inflow_headcount`, `inflow_fte`, `outflow_headcount`, `outflow_fte`, `worked_hours`, `ot_hours`, `agency_hours`, `absence_hours`, `scheduled_hours`.
 
 ## Vacancy metrics
 
@@ -35,14 +35,14 @@ The raw fields available per row are: `headcount`, `positions`, `fte`, `vacant_f
 
 | Metric | Formula |
 |---|---|
-| OT Rate | `(overtime_hours ÷ worked_hours) × 100` |
-| Agency Rate | `(agency_hours ÷ worked_hours) × 100` |
+| OT Rate | `(ot_hours ÷ (worked_hours + ot_hours)) × 100` |
+| Agency Rate | `(agency_hours ÷ (worked_hours + ot_hours + agency_hours)) × 100` |
 | Absence Rate | `(absence_hours ÷ scheduled_hours) × 100` |
 | Schedule Variance | `((worked_hours − scheduled_hours) ÷ scheduled_hours) × 100` |
 | HPPD (Hours Per Patient Day) | `worked_hours ÷ census_days` (requires workload data) |
 
 <Warning>
-  OT Rate uses `worked_hours` as the denominator, not `scheduled_hours`. This reflects overtime as a proportion of actual work performed, not planned capacity. Some organizations calculate OT differently — be aware of this when benchmarking against external sources.
+  OT Rate and Agency Rate divide by hours actually worked — worked_hours + ot_hours, plus agency_hours for the agency rate — not by scheduled_hours. worked_hours excludes overtime.
 </Warning>
 
 ## Workforce flow metrics

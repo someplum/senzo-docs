@@ -9,7 +9,7 @@ description: OT hours, OT rate, and premium labor definitions
 
 **Definition:** The total hours worked beyond the standard scheduled shift in a period, compensated at a premium rate.
 
-**Source field:** `overtime_hours`
+**Source field:** `ot_hours`
 
 **Notes:**
 - Definition of overtime varies by collective agreement — typically hours beyond 7.5 or 8 per shift, or beyond 37.5/40 per week
@@ -22,11 +22,11 @@ description: OT hours, OT rate, and premium labor definitions
 
 ## Overtime Rate
 
-**Definition:** Overtime hours as a percentage of total worked hours.
+**Definition:** Overtime hours as a percentage of all hours worked by employed staff (regular plus overtime).
 
 **Formula:**
 ```
-OT Rate = (overtime_hours ÷ worked_hours) × 100
+OT Rate = (ot_hours ÷ (worked_hours + ot_hours)) × 100
 ```
 
 **Benchmarks:**

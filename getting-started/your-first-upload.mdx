@@ -1,18 +1,19 @@
 ---
 title: Your First Upload
-description: Step-by-step guide to getting workforce data into Senzo
+description: Step-by-step guide to uploading your first workforce file to Senzo
 ---
 
 # Your First Upload
 
-This guide walks you through uploading your first workforce dataset. The process takes 5–15 minutes depending on how closely your data matches the standard format.
+This guide walks you through your first workforce upload, from opening Upload Data to seeing your data in Senzo.
 
 ## Before you start
 
 You'll need:
-- A CSV or Excel file containing workforce metrics data
-- At minimum: a date column, a unit or department column, and headcount figures
-- Access to the **Upload Data** section in the Senzo sidebar
+
+- **An Admin or Analyst account.** Viewers can't upload.
+- **Facilities, units and provider types set up.** Admins add them in **Settings**. Admins and Analysts can also upload an Org config file in **Upload Data**.
+- **A CSV file** with one row per date, facility, unit and provider type. It needs at least these columns: `date`, `facility_code`, `unit_code` and `provider_type_code`. See [Standard Template](/data-ingestion/standard-template).
 
 <Note>
   If you don't have data ready yet, you can still explore the platform using your organization's demo data. Contact info@senzohq.com to request a demo dataset pre-loaded for your organization.
@@ -20,98 +21,80 @@ You'll need:
 
 ## Step 1 — Open Upload Data
 
-Click **Upload Data** in the left sidebar. You'll see the upload wizard and your upload history below.
-
-Click **Start Upload** to begin the 5-stage wizard.
+Click **Upload Data** in the sidebar, then click **Start Upload**.
 
 ## Step 2 — Setup Check
 
-Senzo verifies your organization is correctly configured before accepting data:
+Senzo shows how many facilities, units, provider types and workforce rows your organization has.
 
-- **Facilities** — the physical sites in your organization (e.g. Main Campus, North Tower)
-- **Units** — the clinical departments within each facility (e.g. ICU, Emergency Department, Cardiology)
-- **Provider Types** — the staff categories you track (e.g. Registered Nurse, Physician, Health Care Aide)
+- If setup is incomplete, Admins see **Go to Settings**. Analysts see "Upload an Organization Config file to add facilities, units and provider types, or ask an Admin to add them in Settings."
+- Once facilities, units and provider types all exist, you can download a **Workforce template** built with your organization's own codes. It's the easiest starting point for your file.
 
-<Warning>
-  If any of these show zero configured items, add them before uploading: Admins in **Settings**, Analysts by uploading an Organization Config file. Senzo uses these to validate and categorize your data — unrecognized units or provider types will cause import errors.
-</Warning>
-
-If all three show green checkmarks, click **Start Upload**.
+Click **Continue**.
 
 ## Step 3 — Select File
 
-Drag and drop your CSV or Excel file, or click to browse. Senzo accepts:
-- `.csv` — comma-separated values
-- `.xlsx` — Excel workbook
-- `.xls` — Legacy Excel format
+Choose your CSV file. Senzo accepts CSV files only; save an Excel sheet as CSV (UTF-8) first.
 
-Maximum file size: 50MB. Files larger than this should be split by date range.
+Senzo recognises a workforce file by its `provider_type_code` column. If it can't tell what kind of file it is, it says "Could not auto-detect type — please select below". Choose **Workforce Metrics**.
 
-## Step 4 — AI Analysis
+## Step 4 — File Validation
 
-This is where Senzo's intelligence layer activates. The AI analyzes your file and:
+The heading is **Schema Review**. Senzo suggests a Senzo field for each of your columns, with a confidence score:
 
-1. **Detects your column structure** — matches your column headers to Senzo's schema
-2. **Shows a mapping table** — each source column mapped to a target field with a confidence score
-3. **Flags structural issues** — wide format, date format variants, summary rows, and blank rows are detected and resolved automatically
-
-### Reading the mapping table
-
-| Color | Meaning |
+| Confidence | Level |
 |---|---|
-| 🟢 Green (≥80%) | High confidence — mapping is almost certainly correct |
-| 🟡 Amber (50–79%) | Medium confidence — review before confirming |
-| 🔴 Red (below 50%) | Low confidence — manual selection recommended |
+| 80% or more | High |
+| 50–79% | Medium |
+| Below 50% | Low |
 
-**Required fields** that weren't detected are shown as a red warning list. You must map these before proceeding.
+If your column names match the template, Senzo matches them itself. Otherwise it sends the column headers and the first 10 rows to Claude (Anthropic) for suggestions. See [AI-Powered Upload](/data-ingestion/ai-powered-upload).
 
-You can override any mapping using the dropdown next to each row.
+1. Check each match, especially medium and low ones. Change any that are wrong, or choose **Do not import**.
+2. Make sure **Date**, **Facility Code**, **Unit Code** and **Provider Type Code** are matched, and no field is matched to two columns.
+3. Read any notices about your file's layout. Senzo never changes your file, so fix the file and upload again if a notice asks you to. See [File Structure Checks](/data-ingestion/handling-structural-issues).
+4. Click **Confirm Mapping**.
 
-<Tip>
-  If your file is a standard export from a known system (UKG, Workday, SAP), Senzo may recognize the format from a previous upload and pre-populate the mapping automatically.
-</Tip>
+## Step 5 — Data Validation
 
-Click **Confirm Mapping and Continue** when satisfied.
+Senzo scans the first 100 rows for values that look like SSNs, SINs, phone numbers or email addresses. Flagged columns are set to **Skip**. Leave them that way unless you're sure the column is safe to import, then choose **Include**.
 
-## Step 5 — Review
+Click **Continue**.
 
-Senzo shows a preview of the data as it will be imported:
+## Step 6 — Review
 
-- Row count — how many records will be created
-- Date range — the period span covered
-- Units detected — which units appear in the data
-- Provider types detected — which provider types appear
-- Any validation warnings — fields that look unusual
+Check:
 
-Review this carefully. If anything looks wrong, click **Back** to adjust the mapping.
+- **Column Check**: which required columns are present, which columns aren't supplied, and which are ignored;
+- the number of rows and periods, the date range and the facilities;
+- rows that will be skipped, and why;
+- the data grain. Keep the detected grain or choose a coarser one;
+- the facility codes found. Rows with unrecognized facility codes are skipped.
 
-## Step 6 — Confirm & Import
+If anything looks wrong, click **Back**, or fix the file and start again.
 
-Click **Confirm & Import** to complete the upload. Senzo will:
+## Step 7 — Confirm & Import
 
-1. Process and validate all rows
-2. Match units and provider types to your configured lists
-3. Write to the database
-4. Trigger metric recalculation
-5. Show a success confirmation with a summary of what was imported
+Check the **Import Summary** ("X of Y will be imported"), the skipped rows, and any columns not supplied. Then click **Import Data**.
+
+On a first upload you'll usually see "No existing data found for this period — this will be a fresh import." If the file overlaps existing data, Senzo warns that previous values will be replaced and that this cannot be undone. Click **Import anyway** only if you mean to replace them.
 
 <Check>
-  Your data is now in Senzo. Navigate to **Overview** to see your first dashboard populated with real data.
+  You see **Your data is ready**, with the rows written, rows skipped, date range and facilities.
 </Check>
 
 ## After uploading
 
-Once your first dataset is in:
-
-- **Overview** will show your current workforce metrics
-- **Pulse Intelligence** can be run to generate your first analysis — click **Re-run Pulse** in the top right
-- **Metrics Explorer** will show trend data if you have multiple periods
+- Click **Analyze with Pulse**, **Explore your data** or **Upload More Data**.
+- In **Pulse Intelligence**, click **Run Pulse Now** (or **Re-run Pulse**) to analyse the new data.
+- Your upload appears in [Upload History](/data-ingestion/upload-history) on the Upload Data page.
 
 ## Troubleshooting
 
-If your upload fails, see [Upload Errors](/troubleshooting/upload-errors) for a full list of error codes and resolutions.
+See [Upload Errors](/troubleshooting/upload-errors) for every message and how to fix it.
 
 Common issues:
-- Unit names in your file don't match the units configured in Settings — [see how to fix this](/troubleshooting/upload-errors#unit-mismatch)
-- Date format not recognized — [see supported date formats](/data-ingestion/handling-structural-issues#date-formats)
-- Required fields missing — [see required columns](/data-ingestion/standard-template#required-columns)
+
+- A code in your file isn't configured — [see how to fix this](/troubleshooting/upload-errors#unit-not-found)
+- Dates aren't YYYY-MM-DD — [see date formats](/data-ingestion/handling-structural-issues#date-formats)
+- Required columns are missing — [see required columns](/data-ingestion/standard-template#required-columns)

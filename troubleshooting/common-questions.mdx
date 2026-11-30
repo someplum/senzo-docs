@@ -9,15 +9,15 @@ description: Frequently asked questions about Senzo
 
 ### Do I need to reformat my data before uploading?
 
-No. Senzo's AI-powered upload analyzer detects your file's column structure automatically and maps it to Senzo's schema. It handles common structural issues including different date formats, wide-format files, summary rows, and non-standard column names. You can upload exports directly from most HRIS and scheduling systems without reformatting.
+Not if it already uses Senzo's column names. If it doesn't, for workforce files Senzo suggests how your columns match its fields and you confirm the matches before anything is imported. Either way the file must be CSV, with YYYY-MM-DD dates, plain numbers and one row per date, facility, unit and provider type. Senzo doesn't change your file; it points out total rows, extra header rows or dates laid out as columns so you can fix them. See [File Structure Checks](/data-ingestion/handling-structural-issues).
 
 ### What's the minimum data I need to get started?
 
-At minimum, you need a date column, a unit or department column, and headcount figures. Senzo will work with this but additional fields (FTE, worked hours, overtime hours, inflow/outflow) unlock more metrics. The more fields you provide, the richer the intelligence Senzo can surface.
+Four columns are required: `date`, `facility_code`, `unit_code` and `provider_type_code`. Everything else is optional, but each extra column (FTE, worked hours, overtime hours, inflow/outflow) unlocks more metrics. See [Standard Template](/data-ingestion/standard-template#required-columns).
 
 ### How often should I upload data?
 
-Most organizations upload monthly workforce metrics at the start of each month for the prior month. This keeps the platform continuously updated. Weekly uploads are supported for organizations with high-frequency operational needs.
+Whenever new data is ready. Senzo accepts daily, weekly, monthly, quarterly or annual rows; use the same date for a period every time so a re-upload replaces it.
 
 ### Can I upload data for multiple time periods at once?
 
@@ -80,9 +80,9 @@ Yes. The Report Builder supports PDF and CSV export. The Metrics Explorer has an
 
 An Admin adds it in **Settings → Organization Setup**, or an Analyst uploads an Organization Config file in **Upload Data**. Once added, it will be available for use in uploads and will appear in the dimension filters across the platform.
 
-### What happens if I upload data with a unit name that doesn't match Settings?
+### What happens if I upload data with a unit code that isn't configured?
 
-Senzo flags the unrecognized unit during the Review stage of the upload wizard. Add the unit first (Admins in **Settings**, Analysts with an Organization Config file), then upload the file again. See [Upload Errors — UNIT_NOT_FOUND](/troubleshooting/upload-errors#unit-not-found) for details.
+Those rows are skipped, and Review and Confirm & Import list them as "Unit code not found in your configuration". Add the unit first (Admins in **Settings**; Admins and Analysts with an Org config file in **Upload Data**), then upload the file again. See [Upload Errors](/troubleshooting/upload-errors#unit-not-found).
 
 ---
 

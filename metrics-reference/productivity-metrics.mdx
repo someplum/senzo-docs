@@ -11,11 +11,11 @@ description: HPPD, worked hours, and scheduled vs actual comparisons
 
 **Source field:** `worked_hours`
 
-**Includes:** Regular hours + overtime hours worked by employed staff
+**Includes:** Regular hours worked by employed staff. Overtime goes in `ot_hours`.
 **Excludes:** Agency and temp staff hours (tracked separately in `agency_hours`)
 
 **Notes:**
-- Worked hours is the denominator for OT Rate and Agency Rate calculations
+- OT Rate = ot_hours ÷ (worked_hours + ot_hours); Agency Rate = agency_hours ÷ (worked_hours + ot_hours + agency_hours)
 - Ensure consistency — if your payroll system includes agency hours in worked hours, exclude them before uploading
 
 **Displayed in:** Pulse Intelligence, Metrics Explorer, Data Explorer
