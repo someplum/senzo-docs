@@ -14,6 +14,8 @@ description: Total labor cost, cost per FTE, agency cost, and premium labor defi
 Total Labor Cost = Regular Labor Cost + Overtime Cost + Agency Cost
 ```
 
+Regular Labor Cost = worked_hours × hourly rate. worked_hours excludes overtime, which is costed separately (see Overtime Cost).
+
 **Notes:**
 - Senzo estimates labor cost from hours and benchmark compensation rates if actual cost data is not uploaded
 - For precise figures, provide actual payroll cost data in your upload
@@ -49,7 +51,7 @@ Cost per FTE = Total Labor Cost ÷ Filled FTE
 OT Cost = overtime_hours × hourly_rate × overtime_premium_multiplier
 ```
 
-Default premium: 1.5×. Adjustable in Cost Analytics settings.
+Senzo uses each provider type's overtime multiplier (`ot_multiplier` in the Org config file), or 1.5× when none is set.
 
 **As % of labor cost:**
 ```
@@ -71,7 +73,7 @@ Senzo's standard thresholds flag OT cost above 20% of total labor cost as a warn
 Agency Cost = agency_hours × agency_hourly_rate
 ```
 
-Agency rates are typically 40–80% above equivalent employed staff rates. Default agency premium: 50% above base rate. Adjustable in Cost Analytics settings.
+Senzo uses each provider type's agency hourly rate (`agency_rate` in the Org config file); agency hours aren't costed without one. Cost Analytics measures the agency premium from your data over the trailing 12 complete months.
 
 **As % of labor cost:**
 ```

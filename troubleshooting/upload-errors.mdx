@@ -1,130 +1,251 @@
 ---
 title: Upload Errors
-description: Full reference for upload error codes and how to resolve them
+description: Messages you may see when uploading data, what causes them and how to fix them
 ---
 
 # Upload Errors
 
-This page covers every error code you may encounter during a Senzo data upload and how to resolve each one.
+This page lists the messages you may see in Upload Data, what causes each one and how to fix it.
 
-## Validation errors (pre-import)
+## Problems that stop an upload
 
-These errors are caught before any data is written. Fix the file and re-upload.
+These stop the upload. Nothing is imported.
 
-### MISSING_REQUIRED_FIELD
+### "Please select a CSV file"
 
-**Message:** "Required field [field_name] is missing or empty in [N] rows"
+**Cause:** The file isn't a CSV. Upload Data accepts CSV files only.
 
-**Cause:** One or more required columns (`date`, `unit_name`, `provider_type_name`, or `headcount`) have empty values in some rows.
-
-**Resolution:** Open your file, filter for empty values in the named column, and fill them in. Rows with blank required fields cannot be imported.
+**Fix:** Save the file as CSV (UTF-8) and choose it again. See [Supported File Formats](/data-ingestion/supported-formats).
 
 ---
 
-### INVALID_DATE_FORMAT
+### "CSV file is empty or has no data rows"
 
-**Message:** "Date format not recognized in column [column_name]"
+**Cause:** The file has no rows below the header.
 
-**Cause:** The date column contains values that Senzo could not parse. This usually occurs when dates are stored as text in an inconsistent format.
-
-**Resolution:** Ensure all dates follow `YYYY-MM-01` format. Senzo's AI analyzer will detect and convert common formats automatically — if you're getting this error, the dates may be genuinely malformed (e.g. `0000-00-00`, `N/A`, or mixed formats in the same column).
+**Fix:** Check you exported the right file, then upload again.
 
 ---
 
-### UNIT_NOT_FOUND \{#unit-mismatch\}
+### "This file is missing required columns, so it cannot be imported."
 
-**Message:** "Unit '[unit_name]' not found in your organization configuration"
+**Cause:** The file has no `date`, `facility_code`, `unit_code` or `provider_type_code` column.
 
-**Cause:** A unit name in your file doesn't match any unit configured in Settings. This is case-sensitive and whitespace-sensitive.
-
-**Resolution:** Either:
-1. Add the missing unit (Admins in **Settings → Organization Setup → Units**; Analysts by uploading an Organization Config file), or
-2. Update your file to use the exact unit name as configured in Settings
-
-Senzo will offer to create the unrecognized unit automatically during the Review stage of the upload wizard.
+**Fix:** Add the missing column, or match one of your columns to it on **File Validation**. See [Standard Template](/data-ingestion/standard-template#required-columns).
 
 ---
 
-### PROVIDER_TYPE_NOT_FOUND
+### "… Importing would replace existing values for those columns with empty or zero. Add those columns, with values, to the file and upload again."
 
-**Message:** "Provider type '[name]' not found in your organization configuration"
+**Cause:** The file leaves out, or leaves blank, columns the template asks for, and it would overwrite rows that already exist.
 
-**Cause:** Same as UNIT_NOT_FOUND but for provider types.
-
-**Resolution:** Either add the provider type (Admins in **Settings**; Analysts by uploading an Organization Config file) or update the file to match an existing provider type name exactly.
+**Fix:** Add those columns, with values, to the file and upload again.
 
 ---
 
-### NEGATIVE_VALUE
+### "Senzo couldn't check this file against your existing data, and the file leaves out columns Senzo recognises, so importing could blank existing values. Go Back and try again."
 
-**Message:** "Negative values detected in [column_name]"
+**Cause:** Senzo couldn't check the file against your existing data, and the file leaves out some template columns.
 
-**Cause:** Numeric columns like `headcount`, `fte`, `worked_hours` contain negative values, which are not valid for these fields.
+**Fix:** Click **Back** and try again.
 
-**Resolution:** Review the flagged rows. Negative values usually indicate a data export issue from the source system — they may represent adjustments or corrections that should be excluded.
-
----
-
-### DUPLICATE_ROWS
-
-**Message:** "[N] duplicate rows detected (same date + unit + provider type combination)"
-
-**Cause:** Your file contains multiple rows for the same date/unit/provider type combination.
-
-**Resolution:** Deduplicate your file before uploading. If duplicates are intentional (e.g. different shifts), these need to be aggregated into a single row per combination.
+<Note>
+  If the check fails for a file that has every template column, the upload goes ahead with: "Senzo couldn't check this file against your existing data. Importing will replace any existing rows for the same unit, provider type, date and period."
+</Note>
 
 ---
 
-## Import errors (during processing)
+### "No valid rows to import out of N. Causes: …"
 
-These errors occur after validation passes but during the database write.
+**Cause:** Every row in the file would be skipped. The message lists why.
 
-### OVERLAP_DETECTED
+**Fix:** Look up each cause under [Rows that are skipped](#rows-that-are-skipped), fix the file and upload again.
 
-**Message:** "Data for [period] already exists for [N] unit/provider combinations"
+## Rows that are skipped
 
-**Cause:** You are uploading data for a period that is already in the system.
+Rows with problems are skipped; they never stop the import. **Review** and **Confirm & Import** list skipped rows by reason. **Download error report** saves a CSV with `file_line`, `reason` and `value` for each one. The report is built in your browser.
 
-**Resolution:** The wizard will present three options:
-1. **Update** — overwrite existing records with the new file's values
-2. **Skip** — keep existing records, skip rows that would overwrite them
-3. **Cancel** — abort the upload entirely
+### Date cell empty
 
-Choose Update if the new file is a correction of previously uploaded data.
+**Cause:** The row's date cell is blank.
 
----
-
-### PARTIAL_IMPORT
-
-**Message:** "Import completed with [N] rows skipped"
-
-**Cause:** Some rows passed validation but could not be written due to a constraint (e.g. a unit was deactivated between validation and import).
-
-**Resolution:** Check the upload history for a list of skipped rows. This is usually a non-critical error — the majority of data was imported successfully.
+**Fix:** Fill in the date as YYYY-MM-DD.
 
 ---
 
-## AI analysis issues
+### Date not in YYYY-MM-DD format
 
-### LOW_CONFIDENCE_MAPPING
+**Cause:** The date isn't YYYY-MM-DD, for example `02/01/2026`, `Feb 2026` or `202602`. A 24-hour time after the date is fine.
 
-**Message:** Not an error — displayed as a warning banner in the AI Analysis stage.
-
-**Cause:** The AI analyzer could not map one or more required fields with high confidence.
-
-**Resolution:** Review the mapping table manually and use the dropdown to select the correct target field for any red or amber rows. You must map all required fields before proceeding.
+**Fix:** Change the dates to YYYY-MM-DD, such as `2026-02-01`. See [File Structure Checks](/data-ingestion/handling-structural-issues#date-formats).
 
 ---
 
-### AI_ANALYSIS_FAILED
+### Number not recognised (use digits only, e.g. 1250.5)
 
-**Message:** "AI analysis unavailable — using standard template mode"
+**Cause:** A number in a matched column isn't plain, for example `1,250`, `$45`, `12.5%`, `1 250` or `1e3`.
 
-**Cause:** The AI schema detection service was temporarily unavailable.
-
-**Resolution:** Click "Skip AI Analysis — use standard template" to proceed with the standard column mapping. Your file must match the standard template format for this to work.
+**Fix:** Use digits, an optional minus sign and an optional decimal point only, such as `1250` or `41.2`.
 
 ---
+
+### Facility code not found in your configuration
+
+**Cause:** The row's `facility_code` cell is blank or doesn't match any facility code configured for your organization.
+
+**Fix:** Use the facility's code, not its name. Upper or lower case doesn't matter. If the facility is new, add it first: Admins in **Settings**; Admins and Analysts with an Org config file in **Upload Data**.
+
+---
+
+### Unit code cell empty
+
+**Cause:** The row's `unit_code` cell is blank.
+
+**Fix:** Fill in the unit code.
+
+---
+
+### Unit code not found in your configuration {#unit-not-found}
+
+**Cause:** The row's `unit_code` doesn't match any unit code configured for your organization.
+
+**Fix:** Use the unit's code, not its name. Upper or lower case doesn't matter. If the unit is new, add it first: Admins in **Settings**; Admins and Analysts with an Org config file in **Upload Data**. Then upload the file again.
+
+---
+
+### Provider type cell empty
+
+**Cause:** The row's `provider_type_code` cell is blank.
+
+**Fix:** Fill in the provider type code.
+
+---
+
+### Provider type not found in your configuration
+
+**Cause:** The row's `provider_type_code` doesn't match any provider type code configured for your organization.
+
+**Fix:** Use the provider type's code, not its name. Upper or lower case doesn't matter. If the provider type is new, add it first: Admins in **Settings**; Admins and Analysts with an Org config file in **Upload Data**.
+
+---
+
+### Duplicate of an earlier identical row
+
+**Cause:** A later row in the file is identical to this one. Senzo uses the later row and skips this one.
+
+**Fix:** Delete one of the two rows.
+
+---
+
+### Conflicts with an earlier row for the same unit, date and period
+
+**Cause:** Two rows share unit, provider type, date and period type. Senzo uses the later row and skips the earlier one.
+
+**Fix:** Combine the rows into one, for example by adding up hours from separate shifts.
+
+---
+
+### Workload type not one of patient_days, visits, cases
+
+Workload files only.
+
+**Cause:** The `workload_type` value isn't `patient_days`, `visits` or `cases`.
+
+**Fix:** Use one of those three values.
+
+---
+
+### Count not a number
+
+Workload files only.
+
+**Cause:** The count isn't a number.
+
+**Fix:** Use a plain number, such as `1250`.
+
+## Column matching problems
+
+These appear on the **File Validation** step for workforce files. See [AI-Powered Upload](/data-ingestion/ai-powered-upload).
+
+### "These required fields were not detected — please map them manually: …"
+
+**Cause:** **Date**, **Facility Code**, **Unit Code** or **Provider Type Code** isn't matched to a column. **Confirm Mapping** stays disabled.
+
+**Fix:** Match the listed fields to the right columns. If your file has no such column, add it and upload again.
+
+---
+
+### "These Senzo fields are matched to more than one column: … Keep one and set the others to Do not import."
+
+**Cause:** Two or more columns are matched to the same Senzo field. **Confirm Mapping** stays disabled.
+
+**Fix:** Keep one match and set the others to **Do not import**.
+
+---
+
+### "Low confidence — manual review required"
+
+**Cause:** Senzo isn't sure about the matches.
+
+**Fix:** Check every match before you click **Confirm Mapping**. Change any that are wrong.
+
+---
+
+### "Schema detection failed. You can retry or skip to use the standard template."
+
+**Cause:** Senzo couldn't get suggestions from the AI.
+
+**Fix:** Retry. Each organization can run 10 analyses per hour. Or click **Skip analysis — use standard template**, which reads the file by its own column names; they must be Senzo's names. See [Standard Template](/data-ingestion/standard-template).
+
+## Org config files
+
+An Org config file adds facilities, units and provider types. Admins and Analysts can import one. Before import, Senzo's AI checks up to 50 rows of the file.
+
+- **Required columns:** `facility_code`, `facility_name`, `unit_code`, `unit_name`, `provider_category`, `provider_type_code`, `provider_type_name`.
+- **Optional columns:** `unit_sector`, `hourly_rate`, `ot_multiplier`, `agency_rate`.
+- No `date` column.
+
+It adds facilities, units and provider types whose codes don't exist yet. Existing facilities and units are left unchanged. For an existing provider type, rates in the file replace its stored rates.
+
+### File not recognised as an Org config file
+
+**Cause:** Senzo recognises an Org config file by its columns. If one of the required columns is missing, or the file has a `date` column, Senzo doesn't treat it as an Org config file. If the file has a `provider_type_code` column, Senzo reads it as a workforce file instead. Otherwise you see "Could not auto-detect type — please select below".
+
+**Fix:** Check all seven required columns are present and spelled as above, and remove any `date` column. Then upload again.
+
+---
+
+### Provider types filed as Nursing
+
+**Cause:** The `provider_category` value isn't one Senzo accepts. Anything else is filed as Nursing.
+
+**Fix:** Use one of: `nursing`, `physician`, `allied_health`, `pharmacy`, `diagnostics`, `emergency` or `support`. Longer forms such as "nursing services" also work.
+
+---
+
+### Unit sector not assigned
+
+**Cause:** The `unit_sector` value isn't one of the accepted sectors. The unit's sector is left unassigned.
+
+**Fix:** Use one of these values exactly:
+
+- Primary Care
+- Acute & Inpatient
+- Community-Based Mental Health
+- Home Care Services
+- Long Term Care
+- Hospice / Palliative / End of Life Care
+- Diagnostic Imaging & Laboratories
+- Surgical and Specialized Services
+- Emergency Medical Services (EMS)
+- Emergency Department
+- Rehabilitative Care
+- Cancer Care
+- Reproductive Care
+- Child Youth & Family Services
+- Infection Prevention and Control
+
+Uploading the file again won't change a unit that already exists, because existing units are left unchanged.
 
 ## Still stuck?
 

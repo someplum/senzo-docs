@@ -1,95 +1,96 @@
 ---
 title: AI-Powered Upload
-description: How Senzo's intelligent schema detection works and how to read the mapping interface
+description: How Senzo matches your workforce file's columns to its fields, when it uses AI, and how to review the matches
 ---
 
 # AI-Powered Upload
 
-Senzo's AI upload analyzer removes the need to reformat your data before uploading. It detects your file's structure, maps columns to Senzo's schema automatically, and handles common structural issues — all before a single row is written to the database.
+When you upload a workforce file, Senzo suggests which Senzo field each of your columns holds. You review the suggestions on the **File Validation** step and confirm them before anything is imported.
 
-## How it works
+<Note>
+  This page covers workforce files. Org config files are handled differently: before import, Senzo's AI checks up to 50 rows of the file. See [Upload Errors](/troubleshooting/upload-errors#org-config-files).
+</Note>
 
-When you upload a file, Senzo:
+## When Senzo uses AI
 
-1. Checks your column names. If they match Senzo's standard template, match a mapping your organization saved before, or at least half of them are recognized, Senzo maps the file itself and nothing is sent to the AI
-2. Otherwise, sends the column headers and the first 10 rows to Claude (Anthropic's AI) for analysis
-3. Receives a structured mapping proposal with confidence scores
-4. Displays the mapping for your review and confirmation
-5. Applies any transformations before import
+Senzo matches the columns itself, and sends nothing to the AI, when your column names match:
 
-The AI receives only the column headers and those first 10 rows.
+- the standard template,
+- a mapping your organization saved before, or
+- at least half of your file's columns have Senzo's column names.
+
+Otherwise Senzo sends the column headers and the first 10 rows to Claude (Anthropic) for suggestions.
+
+- Analysis starts as soon as you reach the step. Clicking skip doesn't stop rows that were already sent. To make sure nothing is sent, use the [standard template's](/data-ingestion/standard-template) column names.
+- Each organization can run 10 analyses per hour.
+- If analysis fails, you see **"Schema detection failed. You can retry or skip to use the standard template."**
+- Claude's own notes about the file may appear above the table. They're suggestions, not checks.
 
 ## The mapping table
 
-After analysis completes, you'll see a table with one row per column in your file:
+The step's heading is **Schema Review**. The table has one row per column in your file:
 
 | Column | Meaning |
 |---|---|
-| **Source Column** | The column name from your file |
-| **Mapped To** | The Senzo field this column maps to, or "Do not import" |
-| **Confidence** | How confident the AI is in this mapping (0–100%) |
-| **Transformation** | Any automatic conversion applied (e.g. date format, unit stripping) |
+| **Source Column** | The column name in your file |
+| **Mapped To** | The Senzo field suggested for it, or **Do not import** |
+| **Confidence** | How sure the suggestion is |
 
-### Confidence scores
+The table also has **PII** and **Action** columns. You can change any match, or choose **Do not import**.
 
-<AccordionGroup>
-  <Accordion title="🟢 Green (≥80%) — High confidence">
-    The AI is highly confident this mapping is correct. Common for standard column names like "Headcount", "FTE", "Unit", "Date".
-  </Accordion>
-  <Accordion title="🟡 Amber (50–79%) — Medium confidence">
-    The AI has a reasonable guess but isn't certain. Review these mappings before confirming. Common for abbreviations like "HC" (could be Headcount or Health Care) or "OT" (could be Overtime or Occupational Therapist).
-  </Accordion>
-  <Accordion title="🔴 Red (<50%) — Low confidence">
-    The AI could not reliably identify this column's purpose. Use the dropdown to select the correct target field, or select "Do not import" if the column isn't needed.
-  </Accordion>
-</AccordionGroup>
+### Confidence
 
-### Overriding a mapping
-
-Click the dropdown in the **Mapped To** column to change any mapping. Available options are all target schema fields plus "Do not import".
-
-### Required fields warning
-
-If any required fields (date, unit_name, provider_type_name, headcount) are unmapped, they appear as a red warning list:
-
-> ⚠️ These required fields were not detected — please map them manually: unit_name, headcount
-
-The **Confirm Mapping and Continue** button is disabled until all required fields are mapped.
-
-## Structural issue detection
-
-The AI analyzer also detects common file structure problems and resolves them automatically:
-
-| Issue | What Senzo does |
+| Confidence | Level |
 |---|---|
-| Blank rows at file start | Removed automatically |
-| Summary/Total rows | Detected and excluded |
-| Wide format (periods as columns) | Transposed to long format |
-| Date format variants | Normalized to YYYY-MM-01 |
-| Currency symbols in numeric fields | Stripped ($, £, €) |
-| Percentage signs in rate fields | Converted to decimal |
+| 80% or more | High |
+| 50–79% | Medium |
+| Below 50% | Low |
 
-Each resolved issue appears as an amber banner above the mapping table explaining what was detected and what was done.
+An overall badge shows one of:
+
+- **High confidence mapping**
+- **Medium confidence — review mappings before proceeding**
+- **Low confidence — manual review required**
+
+Check every medium and low match before you confirm.
+
+### When Confirm Mapping stays disabled
+
+**Confirm Mapping** stays disabled until:
+
+- **Date**, **Facility Code**, **Unit Code** and **Provider Type Code** are all matched. Until then you see **"These required fields were not detected — please map them manually: …"**
+- No two columns are matched to the same field. Otherwise you see **"These Senzo fields are matched to more than one column: … Keep one and set the others to Do not import."**
+
+### After you confirm
+
+The import reads each column as the field you chose. A column set to **Do not import** isn't read.
 
 ## Saved mappings
 
-After a successful upload, Senzo saves the mapping configuration for your organization. On subsequent uploads from the same source system (detected by matching column header patterns), the saved mapping is pre-loaded automatically.
+After a successful import, Senzo saves the matches you confirmed. When a later file has the same column names, the matches are filled in for you and you see:
 
-You'll see a banner:
+> We recognized this file format — using your previous mapping. Review and confirm.
 
-> "We recognized this file format — using your previous mapping. Review and confirm."
+Check them and confirm.
 
-Review the pre-loaded mapping and confirm or adjust as needed.
+## Skipping analysis
 
-## Skipping AI analysis
+**Skip analysis — use standard template** reads the file by its own column names. They must be Senzo's names; see [Standard Template](/data-ingestion/standard-template). Skipping also skips the **Data Validation** step.
 
-If your file already matches the standard template exactly, click **"Skip AI Analysis — use standard template"** to bypass the AI step and proceed directly to Review. This is faster for organizations that export data in a consistent format every month.
+## File structure notices
 
-Analysis starts as soon as you reach this step, so skipping does not stop rows that were already sent. To make sure no rows are sent, use the standard template's column names.
+Senzo never changes your file. It may show notices on **File Validation** about blank rows at the start, headers that don't start on the first row, total rows, dates laid out as columns, dates that aren't YYYY-MM-DD, and numbers with currency symbols, commas or percent signs. See [File Structure Checks](/data-ingestion/handling-structural-issues) for what each means and what to do.
+
+## Personal information checks
+
+- On **File Validation**, columns whose names look like personal information are set to skip.
+- On **Data Validation**, Senzo scans the first 100 rows for values that look like SSNs, SINs, phone numbers or email addresses. Flagged columns are set to **Skip**. You can choose **Include** instead.
+- When nothing is found you see **"No PII detected in column values"**.
 
 ## Privacy and data handling
 
 - The AI receives the column headers and the first 10 rows, and only when Senzo can't map the file itself
+- Org config files are different: up to 50 rows are sent to the AI for a check before every import
 - Those rows are sent as they are, including any names or other personal details in them
 - The request comes from Senzo's servers — your browser does not send data directly to Anthropic
 - Anthropic deletes API data within 30 days by default; see [Data Handling](/security/data-handling#ai-processing)
@@ -97,6 +98,6 @@ Analysis starts as soon as you reach this step, so skipping does not stop rows t
 
 ## See also
 
-- [Standard Template](/data-ingestion/standard-template) — the column definitions the AI maps to
-- [Handling Structural Issues](/data-ingestion/handling-structural-issues) — detailed guide to structural normalization
-- [Upload Errors](/troubleshooting/upload-errors) — error codes and resolutions
+- [Standard Template](/data-ingestion/standard-template) — Senzo's column names and formats
+- [File Structure Checks](/data-ingestion/handling-structural-issues) — the notices on File Validation
+- [Upload Errors](/troubleshooting/upload-errors) — messages and how to fix them

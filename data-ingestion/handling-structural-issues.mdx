@@ -1,102 +1,90 @@
 ---
-title: Handling Structural Issues
-description: How Senzo resolves wide format, date variants, and other common file issues
+title: File Structure Checks
+description: The notices Senzo shows about your file's layout, and how to fix each one before you upload
 ---
 
-# Handling Structural Issues
+# File Structure Checks
 
-Senzo's AI upload analyzer detects and resolves common file structure problems automatically before any data is written. Each resolved issue is shown as an amber banner in the AI Analysis stage.
+Senzo never changes your file. On the **File Validation** step it may show a notice when it spots a layout problem. Fix the file and upload it again.
 
-## Wide format files \{#date-formats\}
+## Blank rows at the start
 
-**What it is:** A file where periods (months) are columns instead of rows. Common in Excel-based workforce reports.
+> \{N\} blank rows at the start of the file. Blank rows are ignored.
+
+**What to do:** Nothing. Senzo ignores the blank rows.
+
+---
+
+## Headers not on the first row
+
+> Column headers appear to start on row \{R\}. Senzo uses the first non-blank row as the header, so delete the rows above it and upload again.
+
+This usually means the file starts with a report title or other text.
+
+**What to do:** Delete every row above the header row, then upload again.
+
+---
+
+## Total rows
+
+> Row \{R\} looks like a total row ('\{label\}'). Delete total rows before uploading.
+
+**What to do:** Delete rows such as "Total", "Subtotal" or "Grand Total", then upload again.
+
+---
+
+## Dates laid out as columns
+
+> \{N\} column headers look like dates. Senzo needs one row per date, with the date in a single date column. Rearrange the file and upload again.
+
+This happens when each period is a column, for example `Jan 2026`, `Feb 2026`, `Mar 2026`.
+
+**What to do:** Rearrange the file so each period is its own row, with the date in a single `date` column:
 
 ```
-Unit        | Provider Type | Jan 2026 | Feb 2026 | Mar 2026
-ICU         | RN            | 45       | 47       | 46
-ICU         | LPN           | 12       | 11       | 13
+date,facility_code,unit_code,provider_type_code,headcount
+2026-01-01,HOSP-MAIN,ICU,RN,45
+2026-02-01,HOSP-MAIN,ICU,RN,47
+2026-03-01,HOSP-MAIN,ICU,RN,46
 ```
 
-**What Senzo does:** Detects when 3 or more column headers appear to contain date values, then transposes the file from wide to long format automatically.
+---
 
-```
-Date       | Unit | Provider Type | Headcount
-2026-01-01 | ICU  | RN            | 45
-2026-02-01 | ICU  | RN            | 47
-2026-03-01 | ICU  | RN            | 46
-```
+## Dates not in YYYY-MM-DD {#date-formats}
 
-**Banner shown:** "Wide format detected — [N] date columns transposed to long format ([X] rows → [Y] rows)"
+> Dates look like '\{format\}'. Senzo reads only YYYY-MM-DD dates; rows with other dates will be skipped.
+
+Senzo reads only YYYY-MM-DD dates, such as `2026-02-01`. A 24-hour time may follow, such as `2026-02-01 00:00:00` or `2026-02-01T05:00:00Z`. Senzo uses the date part as written.
+
+Rows with any other date, such as `02/01/2026`, `Feb 2026` or `202602`, are skipped with **"Date not in YYYY-MM-DD format"**.
+
+**What to do:** Change the date column to YYYY-MM-DD in your source system or spreadsheet, then upload again. Use the same date for a period every time, for example the 1st of the month.
 
 ---
 
-## Date format variants \{#date-formats\}
+## Currency symbols, commas and percent signs
 
-Senzo recognizes and converts the following date formats to `YYYY-MM-01`:
+> Some numbers are written with currency symbols, commas or percent signs (for example $1,250 or 12.5%). Senzo reads only plain numbers: rows with such a value in a matched column will be skipped.
 
-| Source format | Example | Converted to |
-|---|---|---|
-| `YYYYMM` | `202602` | `2026-02-01` |
-| `MM/DD/YYYY` | `02/01/2026` | `2026-02-01` |
-| `DD/MM/YYYY` | `01/02/2026` | `2026-02-01` |
-| `YYYY-MM-DD` | `2026-02-15` | `2026-02-01` |
-| `Month YYYY` | `February 2026` | `2026-02-01` |
-| `Mon YYYY` | `Feb 2026` | `2026-02-01` |
-| `YYYY-QN` | `2026-Q1` | `2026-01-01` (first month of quarter) |
-
-**Banner shown:** "Date format '[format]' detected — converted to standard format automatically"
-
-<Note>
-  For `DD/MM/YYYY` vs `MM/DD/YYYY`, Senzo uses context clues (values above 12 in either position) to determine which format is in use. Ambiguous dates (e.g. `02/03/2026`) are assumed to be `MM/DD/YYYY`. If your file uses `DD/MM/YYYY`, verify the conversion in the mapping table.
-</Note>
+**What to do:** Format the number columns as plain numbers, such as `1250` or `41.2`, then upload again. Values like `1,250`, `$45`, `12.5%`, `1 250` or `1e3` skip the row with **"Number not recognised (use digits only, e.g. 1250.5)"**.
 
 ---
 
-## Blank leading rows
+## Duplicate rows
 
-**What it is:** Files that start with one or more empty rows before the header row — common in reports with a title or report metadata at the top.
+Senzo identifies a row by its unit, provider type, date and period type. When two rows share all four, Senzo uses the later row and skips the earlier one. Skipped rows are listed on **Review** and **Confirm & Import** as **"Duplicate of an earlier identical row"** or **"Conflicts with an earlier row for the same unit, date and period"**.
 
-**What Senzo does:** Removes blank rows from the start of the file and identifies the first non-empty row as the header.
-
-**Banner shown:** "[N] blank rows detected at the start of the file — removed automatically"
+**What to do:** Combine the rows into one before uploading, for example by adding up hours from separate shifts.
 
 ---
 
-## Summary and total rows
+## Negative values
 
-**What it is:** Rows labeled "Total", "Grand Total", "Subtotal", or "Summary" mixed in with data rows.
+Senzo doesn't check for negative values. They're imported as they are. The same goes for FTE above positions, overtime above worked hours and similar values.
 
-**What Senzo does:** Detects rows where the first cell contains these labels (case-insensitive) and excludes them from import.
+**What to do:** Check your source data before uploading.
 
-**Banner shown:** "Summary row detected on row [N] ('[label]') — excluded from import"
+## See also
 
----
-
-## Currency and percentage symbols
-
-**What it is:** Numeric fields containing currency symbols ($, £, €) or percentage signs (%) that prevent numeric parsing.
-
-**What Senzo does:** Strips currency symbols and comma separators from fields mapped to numeric targets. Converts percentage values (e.g. `12.5%`) to decimals (e.g. `0.125`) for fields mapped to rate columns.
-
-**Banner shown:** Shown as a transformation note in the mapping table row.
-
----
-
-## Multi-row headers
-
-**What it is:** Files where the column headers span two rows — common in Excel reports with merged header cells.
-
-**What Senzo does:** Detects when the first row contains mostly non-data values and the second row contains the actual column names. Uses the second row as the header.
-
----
-
-## What Senzo cannot fix automatically
-
-Some issues require manual correction before re-uploading:
-
-- **Completely malformed dates** — values like `0000-00-00`, `N/A`, or random text in the date column
-- **Mixed date formats in the same column** — e.g. some rows with `MM/DD/YYYY` and others with `YYYY-MM-DD`
-- **Duplicate rows** — same date/unit/provider type combination appearing more than once
-- **Negative values** — in fields that should never be negative (headcount, hours)
-
-These issues will be flagged as validation errors in the Review stage.
+- [Standard Template](/data-ingestion/standard-template) — column names and formats
+- [Upload Errors](/troubleshooting/upload-errors) — every skip reason and how to fix it

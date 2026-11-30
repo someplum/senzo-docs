@@ -1,90 +1,127 @@
 ---
 title: Standard Template
-description: Column definitions, required fields, and format rules for the Senzo CSV template
+description: The workforce template's columns, which are required, and how to format dates, numbers and codes
 ---
 
 # Standard Template
 
-The Senzo standard template is a CSV file with one row per combination of period, facility, unit, and provider type.
+A workforce file has one row per date, facility, unit and provider type. This page lists the columns Senzo reads and how to fill them in.
 
-## Download the template
+## Download a template
+
+On the **Setup Check** step of Upload Data you can download:
+
+- **Workforce template** and **Workload template**. These are built with your organization's own codes. They appear only once facilities, units and provider types all exist.
+- **Org config template**, for adding facilities, units and provider types.
 
 <Card title="Download workforce-metrics-template.csv" icon="download" href="https://app.senzohq.com/templates/workforce-metrics-template.csv">
-  Standard CSV template with all columns and example data
+  An example workforce file with sample codes. Sign in to Senzo first, or the link opens the sign-in page. Replace the codes with your organization's own.
 </Card>
 
 ## Required columns
 
-These columns must be present and populated for every row. Uploads missing required fields will fail validation.
-
 | Column | Format | Description |
 |---|---|---|
-| `date` | `YYYY-MM-01` | The first day of the period month. Always the 1st of the month regardless of actual period end. |
-| `unit_name` | Text | Name of the clinical unit or department. Must match a unit configured in Settings exactly. |
-| `provider_type_name` | Text | Staff role or provider category. Must match a provider type configured in Settings exactly. |
-| `headcount` | Integer | Number of employees in this unit/role combination at period end |
+| `date` | YYYY-MM-DD | The date of the period, for example `2026-02-01` |
+| `facility_code` | Text | The facility's code, as configured for your organization |
+| `unit_code` | Text | The unit's code, as configured for your organization |
+| `provider_type_code` | Text | The provider type's code, as configured for your organization |
+
+A file without one of these columns can't be imported. You see **"This file is missing required columns, so it cannot be imported."**
+
+- The three code columns must hold codes, not names. Upper or lower case doesn't matter.
+- Dates must be YYYY-MM-DD. See [Dates and numbers](#dates-and-numbers).
+- A row with an empty date, facility code, unit code or provider type cell is skipped. So is a row whose code isn't configured. See [Upload Errors](/troubleshooting/upload-errors).
 
 ## Optional columns
 
-Optional columns enrich the intelligence Senzo can surface. Include as many as your data source supports.
+Every other column is optional. Each one you include unlocks more metrics.
 
-| Column | Format | Description |
+| Column | Meaning | If the cell is empty |
 |---|---|---|
-| `facility_name` | Text | Facility or site name. Required for multi-site organizations. |
-| `positions` | Decimal | Budgeted positions (FTE equivalent) |
-| `fte` | Decimal | Filled full-time equivalent at period end |
-| `vacant_fte` | Decimal | Unfilled FTE at period end |
-| `inflow_headcount` | Integer | New hires and transfers in during the period |
-| `outflow_headcount` | Integer | Departures and transfers out during the period |
-| `worked_hours` | Decimal | Total hours worked during the period |
-| `overtime_hours` | Decimal | Overtime hours worked during the period |
-| `agency_hours` | Decimal | Agency or temp staff hours during the period |
-| `absence_hours` | Decimal | Unplanned absence hours during the period |
-| `scheduled_hours` | Decimal | Total scheduled hours during the period |
-| `budgeted_fte` | Decimal | Budgeted FTE for the period |
+| `period_type` | `daily`, `weekly`, `monthly`, `quarterly` or `annual` | Senzo detects the grain from the dates |
+| `headcount` | People | Saved blank |
+| `positions` | Positions | Saved blank |
+| `total_fte` | Filled FTE | Saved blank |
+| `vacancies` | Vacant positions, as a whole number | Saved as 0 |
+| `vacant_fte` | Vacant FTE | Saved as 0 |
+| `inflow_headcount` | Staff joining during the period | Saved blank |
+| `inflow_fte` | FTE joining during the period | Saved blank |
+| `outflow_headcount` | Staff leaving during the period | Saved blank |
+| `outflow_fte` | FTE leaving during the period | Saved blank |
+| `worked_hours` | Regular hours worked by employed staff, **excluding overtime** | Saved as 0 |
+| `ot_hours` | Overtime hours | Saved as 0 |
+| `agency_hours` | Agency or temporary staff hours | Saved blank |
+| `absence_hours` | Absence hours | Saved as 0 |
+| `scheduled_hours` | Scheduled hours | Saved as 0 |
 
-## Date format
+<Warning>
+  Put overtime in `ot_hours` only, not in `worked_hours`. Put agency hours in `agency_hours` only. Otherwise the overtime and agency rates are understated.
+</Warning>
 
-The `date` column must use `YYYY-MM-01` format — always the first of the month.
+### Period type
 
-| ✅ Accepted | ❌ Not accepted |
+If a row has a valid `period_type`, Senzo uses it. Otherwise Senzo detects the grain from the gaps between dates: about a day is daily, about a week is weekly, about a month is monthly and about a quarter is quarterly. On **Review** you can keep the detected grain or choose a coarser one.
+
+### Movement columns
+
+Senzo also reads these columns if they're present. Each comes in a `_headcount` and an `_fte` form, for example `new_hires_headcount` and `new_hires_fte`. When a row has a value in any joining column, Senzo replaces that row's `inflow_headcount` (or `inflow_fte`) with the sum of its joining columns. Leaving columns do the same for `outflow_headcount` and `outflow_fte`.
+
+| Joining | Leaving |
+|---|---|
+| `new_hires_` | `attrition_` |
+| `transfer_in_` | `transfer_out_` |
+| `return_from_leave_` | `on_leave_` |
+
+### Other columns
+
+Any other column is ignored and never saved. **Review** marks it as ignored.
+
+### Column names
+
+Senzo compares column names after trimming spaces, lower-casing and turning spaces into underscores. So `Unit Code` reads as `unit_code`.
+
+## Dates and numbers
+
+**Dates** must be YYYY-MM-DD. A 24-hour time may follow, such as `2026-02-01 00:00:00` or `2026-02-01T05:00:00Z`. Senzo uses the date part as written.
+
+| Read | Row skipped |
 |---|---|
 | `2026-02-01` | `02/01/2026` |
-| `2026-02-01` | `Feb 2026` |
-| `2026-02-01` | `202602` |
+| `2026-02-01 00:00:00` | `Feb 2026` |
+| `2026-02-01T05:00:00Z` | `202602` |
 
-<Note>
-  If your data source exports dates in a different format (YYYYMM, MM/DD/YYYY, Month YYYY), Senzo's AI upload analyzer will detect and convert them automatically. You do not need to reformat your file before uploading.
-</Note>
+A skipped row is reported as **"Date not in YYYY-MM-DD format"**.
 
-## Unit and provider type matching
+**Numbers** must be plain: digits, an optional minus sign and an optional decimal point, such as `1250` or `41.2`.
 
-The values in `unit_name` and `provider_type_name` must exactly match the names configured in **Settings → Organization Setup**.
+- Values like `1,250`, `$45`, `12.5%`, `1 250` or `1e3` skip the row: **"Number not recognised (use digits only, e.g. 1250.5)"**.
+- A blank cell, or one with no digits (`N/A`, `-`, `NULL`), counts as empty. See the table above for how empty cells are saved.
 
-Add any missing units or provider types before uploading: Admins in **Settings**, Analysts by uploading an Organization Config file.
+## Codes
 
-## File structure rules
+`facility_code`, `unit_code` and `provider_type_code` must match the codes configured for your organization, not the names. Upper or lower case doesn't matter.
 
-- **One row per combination** of date + facility + unit + provider type
-- **No merged cells** — each cell must contain a single value
-- **No summary rows** — do not include Total, Grand Total, or Subtotal rows. Senzo detects and removes these automatically but it is better practice to exclude them.
-- **Column headers in row 1** — the first row must be the header row
-- **No blank rows** between data rows
+To add facilities, units or provider types:
 
-## Example rows
+- Admins can add them in **Settings**.
+- Admins and Analysts can upload an Org config file in **Upload Data**. It adds any codes that don't exist yet. See [Upload Errors](/troubleshooting/upload-errors#org-config-files) for its columns.
+
+## File layout
+
+- **One row per date, facility, unit and provider type.** Uploading the same unit, provider type, date and period type again replaces those rows.
+- **Use the same date for a period every time**, for example the 1st of the month. If the date changes, the new rows are added next to the old ones.
+- **Put the header row first.** Senzo uses the first non-blank row as the header.
+- **Delete total rows.**
+- **Keep dates in the `date` column.** Don't lay periods out as columns.
+
+Senzo doesn't change your file. See [File Structure Checks](/data-ingestion/handling-structural-issues).
+
+## Example file
 
 ```csv
-date,facility_name,unit_name,provider_type_name,headcount,positions,fte,vacant_fte,inflow_headcount,outflow_headcount,worked_hours,overtime_hours,agency_hours,absence_hours,scheduled_hours
-2026-02-01,Main Campus,Emergency Department,Registered Nurse,45,52,41.2,10.8,3,2,7480,1250,890,620,7680
-2026-02-01,Main Campus,Emergency Department,Health Care Aide,18,20,16.5,3.5,1,1,2960,180,0,210,3072
-2026-02-01,Main Campus,ICU,Registered Nurse,32,36,29.8,6.2,2,3,5280,980,440,510,5376
+date,period_type,facility_code,unit_code,provider_type_code,headcount,positions,total_fte,vacancies,vacant_fte,inflow_headcount,inflow_fte,outflow_headcount,outflow_fte,worked_hours,ot_hours,agency_hours,absence_hours,scheduled_hours
+2026-01-01,monthly,HOSP-MAIN,ICU,RN,45,52,41.2,7,6.3,2,1.8,1,0.9,6240,480,310,420,6720
+2026-02-01,monthly,HOSP-MAIN,ICU,RN,46,52,42.0,6,5.5,2,2.0,1,1.0,5980,450,280,395,6380
+2026-03-01,monthly,HOSP-MAIN,ICU,RN,46,52,42.1,6,5.4,1,0.8,1,0.7,6310,505,300,440,6800
 ```
-
-## Troubleshooting
-
-If your upload fails, see [Upload Errors](/troubleshooting/upload-errors) for the full error code reference.
-
-Most common issues:
-- Unit name casing doesn't match Settings (case-sensitive matching)
-- Date column contains non-date values in some rows
-- Decimal values use commas instead of periods as separators

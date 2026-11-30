@@ -1,46 +1,51 @@
 ---
 title: Upload History
-description: Viewing past uploads, checking status, and re-uploading
+description: Reading the Upload History table, checking a failed upload, and uploading corrected data
 ---
 
 # Upload History
 
-The Upload History table on the Upload Data page shows all past uploads for your organization.
+The **Upload History** section of the **Upload Data** page ("Recent file uploads and their processing status") lists your organization's 50 most recent uploads. Viewers can see it too.
 
 ## Reading the table
 
 | Column | Description |
 |---|---|
-| File | The original filename of the uploaded file |
-| Data Type | Workforce Metrics or Workload data |
-| Date Range | The period span covered by the data in this upload |
-| Uploaded | The date and time the upload was submitted |
-| Status | Current processing status |
+| **File** | The name of the uploaded file |
+| **Data Type** | The kind of data in the file |
+| **Date Range** | The dates the file covers |
+| **Uploaded** | When the file was uploaded |
+| **Status** | One of `uploaded`, `validating`, `processed` or `failed` |
 
-## Status values
+The table doesn't show who uploaded a file.
 
-| Status | Meaning |
-|---|---|
-| ✅ Processed | The upload completed successfully. Data is in the platform. |
-| ⏳ Processing | The upload is still being processed. Wait a moment and refresh. |
-| ❌ Failed | The upload encountered an error. Click the row for details. |
+## Upload details
 
-## What to do if an upload failed
+The details button on each row shows:
 
-Click the failed upload row to see the error details. Common errors and resolutions are documented in [Upload Errors](/troubleshooting/upload-errors).
+- **Data Type**
+- **Date Range**
+- **Row Counts**
+- **Uploaded At**
+- **Processed At**
+- **Duration**
+- **Ingestion ID**
+- **Storage Path**
+- **Errors**
 
-After fixing the issue, re-upload the corrected file through the standard upload wizard. The previous failed upload will remain in history with a Failed status — this is expected.
+## If an upload failed
 
-## Re-uploading data for the same period
+1. Open the upload's details and read **Errors**.
+2. Look up the message in [Upload Errors](/troubleshooting/upload-errors) and fix the file.
+3. Upload the corrected file again.
 
-If you need to correct data for a period you've already uploaded, upload the corrected file normally. In the Review stage, Senzo will detect the overlap and ask how to handle it:
+## Uploading corrected data
 
-- **Update** — overwrite existing records with the new file's values
-- **Skip** — keep existing records, skip any rows that would overwrite them
-- **Cancel** — abort the upload
+Senzo identifies a row by its unit, provider type, date and period type. Uploading rows with the same identifiers replaces the rows already there.
 
-Choose **Update** when uploading a corrected version of previously uploaded data.
+- **Use the same date for a period every time**, for example the 1st of the month. If the date changes, the new rows are added next to the old ones instead of replacing them.
+- **Check the existing-data message on Confirm & Import.** If the file overlaps existing data, you see "This file overlaps with existing data. Importing will update N existing records … Previous values will be replaced. This cannot be undone." Choose **Cancel** or **Import anyway**.
+- **Blank cells replace existing values.** Confirm & Import reminds you: "Blank cells will be saved as empty, replacing any existing value for that row."
+- **Include every column the template asks for.** If the file leaves out, or leaves blank, template columns and would overwrite existing rows, the upload stops: "… Importing would replace existing values for those columns with empty or zero. Add those columns, with values, to the file and upload again."
 
-## Upload history retention
-
-Upload history is retained indefinitely. You can always see when data was uploaded, who uploaded it, and what periods it covered.
+See [Upload Errors](/troubleshooting/upload-errors#problems-that-stop-an-upload) for every message that stops an upload.

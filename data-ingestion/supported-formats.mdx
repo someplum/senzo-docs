@@ -1,70 +1,47 @@
 ---
 title: Supported File Formats
-description: CSV and Excel formats accepted by Senzo
+description: Upload Data accepts CSV files only. How to save other files as CSV and lay out your data.
 ---
 
 # Supported File Formats
 
-Senzo accepts three file formats for workforce data uploads.
+## CSV files only
 
-## CSV (.csv)
+Upload Data accepts CSV files only.
 
-Comma-separated values. The preferred format for most uploads.
+- If you choose any other kind of file, you see **"Please select a CSV file"**.
+- If the file has no data rows, you see **"CSV file is empty or has no data rows"**.
+- Senzo reads the file as UTF-8. Use commas as the separator.
 
-**Requirements:**
-- UTF-8 encoding (standard for most exports)
-- Comma as delimiter (not semicolon or tab)
-- Column headers in row 1
-- No merged cells
+## Uploading an Excel sheet
 
-**Typical sources:** HRIS exports, scheduling system exports, manual spreadsheets saved as CSV.
+Senzo can't read Excel workbooks. Save the sheet as CSV (UTF-8) first, then upload the CSV.
 
-## Excel (.xlsx)
+If your workbook has several sheets you need, save each one as its own CSV.
 
-Modern Excel workbook format.
+## Files Senzo doesn't accept
 
-**Requirements:**
-- Data on the first sheet (Sheet1)
-- Column headers in row 1
-- No merged cells
-- No charts or pivot tables embedded in the data sheet
+| File | What to do |
+|---|---|
+| Excel workbook | Save the sheet as CSV (UTF-8) |
+| PDF export | Export CSV from your source system instead |
+| Zip archive | Unzip it and upload the CSV inside |
+| Google Sheets link | Export the sheet as CSV and upload that file |
 
-**Note:** Senzo reads only the first worksheet. If your data is on a different sheet, move it to Sheet1 before uploading.
+## Laying out your file
 
-## Excel Legacy (.xls)
+Senzo doesn't change your file. Before you upload, check that:
 
-Older Excel format supported for compatibility. Converts to `.xlsx` internally during processing.
+- **The header row comes first.** Senzo uses the first non-blank row as the header. Delete any title or report rows above it.
+- **There are no total rows.** Delete rows such as "Total" or "Grand Total".
+- **Each date is on its own row.** Put the date in a single `date` column. Don't lay periods out as columns.
+- **There's one row per date, facility, unit and provider type.**
+- **Dates are YYYY-MM-DD**, such as `2026-02-01`. A 24-hour time may follow. Rows with other dates are skipped.
+- **Numbers are plain**, such as `1250` or `41.2`. Rows with values like `1,250`, `$45` or `12.5%` are skipped.
+- **You use the same date for a period every time**, such as the 1st of the month. A re-upload then replaces those rows instead of adding new ones next to them.
 
-Same requirements as `.xlsx`.
+See [File Structure Checks](/data-ingestion/handling-structural-issues) for the notices Senzo shows when it spots a layout problem.
 
----
-
-## File size limit
-
-Maximum file size: **50MB**. Files larger than this should be split by date range:
-- Upload Jan–Jun as one file
-- Upload Jul–Dec as a second file
-
-Both files can cover the same units and provider types — Senzo merges them correctly.
-
----
-
-## What Senzo does not support
-
-- **PDF exports** — not supported, convert to CSV first
-- **Multi-sheet Excel files** — only Sheet1 is read
-- **Zipped files** — upload the raw CSV or Excel, not a zip archive
-- **Google Sheets direct link** — export to CSV or Excel first
-
----
-
-## Tips for clean exports
-
-Most HRIS and scheduling systems let you export to CSV or Excel. When exporting:
-
-1. Export at the **monthly period level** — one row per month per unit/provider type
-2. Include as many fields as possible — more fields enable more metrics
-3. Avoid including summary or total rows — Senzo detects and removes them but it's better practice to exclude them
-4. Ensure date fields are formatted consistently
-
-If your system exports in a format Senzo doesn't immediately recognize, the AI analyzer will detect the structure and propose a mapping automatically.
+<Card title="Standard Template" icon="table" href="/data-ingestion/standard-template">
+  The column names, formats and an example file.
+</Card>
