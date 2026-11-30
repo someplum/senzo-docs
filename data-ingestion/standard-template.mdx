@@ -40,14 +40,14 @@ Every other column is optional. Each one you include unlocks more metrics.
 | Column | Meaning | If the cell is empty |
 |---|---|---|
 | `period_type` | `daily`, `weekly`, `monthly`, `quarterly` or `annual` | Senzo detects the grain from the dates |
-| `headcount` | People | Saved blank |
-| `positions` | Positions | Saved blank |
+| `headcount` | People (whole number) | Saved blank |
+| `positions` | Positions (whole number) | Saved blank |
 | `total_fte` | Filled FTE | Saved blank |
-| `vacancies` | Vacant positions, as a whole number | Saved as 0 |
+| `vacancies` | Vacant positions (whole number) | Saved as 0 |
 | `vacant_fte` | Vacant FTE | Saved as 0 |
-| `inflow_headcount` | Staff joining during the period | Saved blank |
+| `inflow_headcount` | Staff joining during the period (whole number) | Saved blank |
 | `inflow_fte` | FTE joining during the period | Saved blank |
-| `outflow_headcount` | Staff leaving during the period | Saved blank |
+| `outflow_headcount` | Staff leaving during the period (whole number) | Saved blank |
 | `outflow_fte` | FTE leaving during the period | Saved blank |
 | `worked_hours` | Regular hours worked by employed staff, **excluding overtime** | Saved as 0 |
 | `ot_hours` | Overtime hours | Saved as 0 |
@@ -65,7 +65,7 @@ If a row has a valid `period_type`, Senzo uses it. Otherwise Senzo detects the g
 
 ### Movement columns
 
-Senzo also reads these columns if they're present. Each comes in a `_headcount` and an `_fte` form, for example `new_hires_headcount` and `new_hires_fte`. When a row has a value in any joining column, Senzo replaces that row's `inflow_headcount` (or `inflow_fte`) with the sum of its joining columns. Leaving columns do the same for `outflow_headcount` and `outflow_fte`.
+Senzo also reads these columns if they're present. Each comes in a `_headcount` and an `_fte` form, for example `new_hires_headcount` and `new_hires_fte`. The `_headcount` forms must be whole numbers. When a row has a value in any joining column, Senzo replaces that row's `inflow_headcount` (or `inflow_fte`) with the sum of its joining columns. Leaving columns do the same for `outflow_headcount` and `outflow_fte`.
 
 | Joining | Leaving |
 |---|---|
@@ -96,6 +96,7 @@ A skipped row is reported as **"Date not in YYYY-MM-DD format"**.
 **Numbers** must be plain: digits, an optional minus sign and an optional decimal point, such as `1250` or `41.2`.
 
 - Values like `1,250`, `$45`, `12.5%`, `1 250` or `1e3` skip the row: **"Number not recognised (use digits only, e.g. 1250.5)"**.
+- `headcount`, `positions`, `vacancies`, `inflow_headcount`, `outflow_headcount` and the six movement `_headcount` columns must be whole numbers. A decimal such as `45.5` skips the row: **"Whole number needed (e.g. 45, not 45.5)"**. `45.0` is fine.
 - A blank cell, or one with no digits (`N/A`, `-`, `NULL`), counts as empty. See the table above for how empty cells are saved.
 
 ## Codes

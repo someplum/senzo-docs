@@ -1,127 +1,119 @@
 ---
 title: Labor Cost Metrics
-description: Total labor cost, cost per FTE, agency cost, and premium labor definitions
+description: Total labor cost, cost per FTE, cost per hour, overtime and agency cost, and where the rates come from
 ---
 
 # Labor Cost Metrics
 
-## Total Labor Cost
+## Where rates come from
 
-**Definition:** The estimated total cost of all labor in a period, including regular wages, overtime premiums, and agency spend.
+Rates come only from each provider type: set them in **Settings**, or with `hourly_rate`, `ot_multiplier` and `agency_rate` in an Org config file.
+
+- No hourly rate means no regular or overtime cost.
+- No agency rate means no agency cost.
+- Labor cost uses no benchmark or default pay rates, and the upload has no cost columns.
+
+---
+
+## Total Labor Cost
 
 **Formula:**
 ```
-Total Labor Cost = Regular Labor Cost + Overtime Cost + Agency Cost
+Total Labor Cost = Regular Cost + Overtime Cost + Agency Cost
+Regular Cost = worked_hours × hourly rate
 ```
 
-Regular Labor Cost = worked_hours × hourly rate. worked_hours excludes overtime, which is costed separately (see Overtime Cost).
-
-**Notes:**
-- Senzo estimates labor cost from hours and benchmark compensation rates if actual cost data is not uploaded
-- For precise figures, provide actual payroll cost data in your upload
-- Monthly and Annual views are toggled in the Labor Cost Analytics section
-
-**Displayed in:** Overview (summary), Cost Analytics — Labor Cost tab
+**Displayed in:** Overview (**Labor Cost Analytics** card), Cost Analytics **Labor Cost** tab, Metrics Explorer **Total Labor Cost** and **Labor Cost**
 
 ---
 
 ## Cost per FTE
 
-**Definition:** Average labor cost per filled FTE for the period.
-
 **Formula:**
 ```
-Cost per FTE = Total Labor Cost ÷ Filled FTE
+Cost per FTE = labor cost for the selected period ÷ filled FTE
 ```
 
-**Monthly vs Annual:**
-- Monthly Cost per FTE: total monthly cost ÷ FTE
-- Annual Cost per FTE: annualized cost ÷ FTE (equivalent to annual salary)
+Shown as "Per FTE per month" (or quarter or year).
 
-**Displayed in:** Cost Analytics — Labor Cost tab
+---
+
+## Cost per Worked Hour and Cost per Scheduled Hour
+
+The Overview also shows:
+
+```
+Cost per Worked Hour = labor cost ÷ (worked_hours + ot_hours)
+Cost per Scheduled Hour = labor cost ÷ scheduled_hours
+```
 
 ---
 
 ## Overtime Cost
 
-**Definition:** The estimated cost of all overtime hours at the applicable premium rate.
-
 **Formula:**
 ```
-OT Cost = overtime_hours × hourly_rate × overtime_premium_multiplier
+OT Cost = ot_hours × hourly rate × OT multiplier
 ```
 
-Senzo uses each provider type's overtime multiplier (`ot_multiplier` in the Org config file), or 1.5× when none is set.
+The OT multiplier is the provider type's (`ot_multiplier` in the Org config file), or 1.5 when none is set.
 
 **As % of labor cost:**
 ```
-OT Cost % = (OT Cost ÷ Total Labor Cost) × 100
+OT Cost % = OT Cost ÷ Total Labor Cost
 ```
 
-Senzo's standard thresholds flag OT cost above 20% of total labor cost as a warning and above 30% as critical.
+Cost Analytics and the Overview use 20% (warning) and 30% (critical).
 
-**Displayed in:** Cost Analytics — Labor Cost tab, Overview summary card
+**Displayed in:** Overview (**Labor Cost Analytics** card), Cost Analytics **Labor Cost** tab, Metrics Explorer **Overtime Cost**
 
 ---
 
 ## Agency Cost
 
-**Definition:** The estimated cost of agency or temporary staff hours.
-
 **Formula:**
 ```
-Agency Cost = agency_hours × agency_hourly_rate
+Agency Cost = agency_hours × agency rate
 ```
 
-Senzo uses each provider type's agency hourly rate (`agency_rate` in the Org config file); agency hours aren't costed without one. Cost Analytics measures the agency premium from your data over the trailing 12 complete months.
+The agency rate is the provider type's (`agency_rate` in the Org config file). Agency hours aren't costed without one.
 
 **As % of labor cost:**
 ```
-Agency Cost % = (Agency Cost ÷ Total Labor Cost) × 100
+Agency Cost % = Agency Cost ÷ Total Labor Cost
 ```
 
-**Displayed in:** Cost Analytics — Labor Cost tab, Overview summary card
+Cost Analytics and the Overview use 15% (warning) and 25% (critical).
+
+**Displayed in:** Overview (**Labor Cost Analytics** card), Cost Analytics **Labor Cost** tab, Metrics Explorer **Agency Cost**
 
 ---
 
 ## Premium Labor Spend
 
-**Definition:** The combined cost of overtime and agency — all labor delivered above base employed rates.
-
-**Formula:**
-```
-Premium Labor Spend = OT Cost + Agency Cost
-```
+When there's any overtime or agency spend, the Cost Analytics **Labor Cost** tab has a **Premium Labor Summary** combining the two.
 
 **FTE Equivalent of Premium Spend:**
 ```
-Premium FTE Equivalent = Premium Labor Spend ÷ Cost per FTE
+Y = (OT cost + agency cost) ÷ (total labor cost ÷ filled FTE), rounded
 ```
 
-This is the insight displayed in the Labor Cost Analytics card: "OT and agency spend this month ($X) is equivalent to approximately Y FTE at average cost."
+This is the insight displayed in the Labor Cost Analytics card: "OT and agency spend this month ($X) is equivalent to approximately Y FTE at average cost." "this month" follows the selected period.
 
-This number answers a powerful governance question: could we afford to hire the FTE we're replacing with premium labor?
+---
 
-**Displayed in:** Cost Analytics — Labor Cost tab, Overview summary card
+## Labor Cost Analytics card
+
+The **Labor Cost Analytics** card is on the Overview and on the Cost Analytics **Labor Cost** tab. It follows the page's period selector; the card has no monthly/annual toggle of its own.
+
+Cost Analytics has two tabs, **Labor Cost** and **Turnover Cost**.
 
 ---
 
 ## Cost Breakdown bar
 
-The cost breakdown bar in Labor Cost Analytics shows the proportion of total labor cost attributable to:
+The cost breakdown bar in Labor Cost Analytics shows:
 
-- **Regular** (teal) — base employed labor
-- **Overtime** (amber) — premium overtime hours
-- **Agency** (indigo) — temporary and agency staff
-
----
-
-## Notes on cost data reliability
-
-Labor cost figures in Senzo are estimates unless actual payroll data is uploaded. Estimate accuracy depends on:
-
-- **Compensation benchmark accuracy** — Senzo uses collective agreement rates as defaults; actual compensation varies by seniority and step
-- **Benefits not included** — Senzo estimates wages only; employer benefits costs (typically 20–30% of wages) are not included unless provided
-- **Geographic variation** — rates are Canadian national benchmarks; rural and remote premiums are not reflected in base calculations
-
-For governance-level reporting, supplement Senzo's estimates with actual payroll data from your finance system.
+- **Regular**
+- **Overtime** (amber)
+- **Agency** (indigo)

@@ -89,6 +89,14 @@ Rows with problems are skipped; they never stop the import. **Review** and **Con
 
 ---
 
+### Whole number needed (e.g. 45, not 45.5)
+
+**Cause:** A decimal, such as `45.5`, in `headcount`, `positions`, `vacancies`, `inflow_headcount`, `outflow_headcount` or one of the six movement `_headcount` columns. These must be whole numbers.
+
+**Fix:** Use a whole number. `45.0` is fine.
+
+---
+
 ### Facility code not found in your configuration
 
 **Cause:** The row's `facility_code` cell is blank or doesn't match any facility code configured for your organization.
@@ -145,13 +153,13 @@ Rows with problems are skipped; they never stop the import. **Review** and **Con
 
 ---
 
-### Workload type not one of patient_days, visits, cases
+### Workload type not recognised (see the Data preparation guide for the list)
 
 Workload files only.
 
-**Cause:** The `workload_type` value isn't `patient_days`, `visits` or `cases`.
+**Cause:** The `workload_type` value isn't one of: `patient_days`, `census`, `average_daily_census`, `admissions`, `discharges`, `transfers_in`, `transfers_out`, `visits`, `procedures`, `er_visits`, `total_beds`, `staffed_beds`.
 
-**Fix:** Use one of those three values.
+**Fix:** Use one of those values. Use `procedures` for cases. The collapsible **Data preparation guide** on **Select File** lists them.
 
 ---
 
@@ -162,6 +170,16 @@ Workload files only.
 **Cause:** The count isn't a number.
 
 **Fix:** Use a plain number, such as `1250`.
+
+---
+
+### Count can't be negative
+
+Workload files only.
+
+**Cause:** The count is below zero.
+
+**Fix:** Use a count of zero or more.
 
 ## Column matching problems
 
