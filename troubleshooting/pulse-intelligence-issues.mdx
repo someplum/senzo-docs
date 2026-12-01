@@ -9,13 +9,11 @@ description: Common problems with Pulse Intelligence and how to resolve them
 
 **Possible causes:**
 
-1. **No data uploaded yet** — Pulse Intelligence requires workforce data to analyze. Upload data first via the Upload Data page.
+1. **No complete month yet**: Pulse Intelligence uses complete months only. Without one it says "Building your baseline — not enough complete-period data to analyze yet."
 
-2. **All metrics are below threshold** — If your organization's metrics are all within normal ranges, Pulse Intelligence will show a "Low Risk" status with no warnings. This is the correct behavior — it means your workforce is performing well against Senzo's standard thresholds.
+2. **No metric crosses a threshold**: critical and warning findings use the thresholds on [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts). With no critical findings and fewer than 3 warnings, the badge reads **Low Risk**.
 
-3. **Alert rules don't change findings** — Pulse Intelligence uses Senzo's standard thresholds, so editing alert rules won't make it flag more or less. See [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts).
-
-4. **Data covers only one period** — Some Pulse Intelligence findings (trend analysis, duration flags) require multiple periods of data. Upload at least 3 months of data for full finding coverage.
+3. **Alert rules don't change findings**: **Active Alerts** and **Recent Alerts** on the page come from alert rules. Editing alert rules doesn't change the findings.
 
 ---
 
@@ -23,43 +21,48 @@ description: Common problems with Pulse Intelligence and how to resolve them
 
 **The numbers look different from our internal reports:**
 
-This is almost always a calculation methodology difference. Check [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) to verify Senzo's formulas match your internal definitions. Common differences:
+Check Senzo's formulas against your own definitions:
 
-- OT Rate denominator (worked hours vs scheduled hours)
-- Vacancy Rate (FTE-based vs headcount-based)
-- Absence Rate (unplanned only vs all absence)
+- OT rate = `ot_hours` ÷ (`worked_hours` + `ot_hours`)
+- Agency rate = `agency_hours` ÷ (`worked_hours` + `ot_hours` + `agency_hours`)
+- Absence rate = `absence_hours` ÷ `scheduled_hours`
+- Vacancy rate = `vacant_fte` ÷ (filled FTE + `vacant_fte`)
 
-**A unit I know is struggling isn't flagged:**
+Empty hours cells count as 0. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated).
 
-Either the unit's metrics are below Senzo's standard thresholds, or the data for that unit is incomplete. Check the unit's values in Data Explorer to see what Senzo has. If key fields like `worked_hours` or `scheduled_hours` are missing, Senzo can't calculate the relevant rates.
+**The date range isn't what I expected:**
+
+Pulse Intelligence analyzes the last 3 months up to your latest data, using complete months only. The **Analysis Summary** shows the date range.
 
 ---
 
-## Pulse Intelligence is showing outdated data
+## My result disappeared, or shows outdated data
 
-Pulse Intelligence does not update automatically when new data is uploaded. Click **Re-run Pulse** in the top right of the Pulse Intelligence page to generate a new analysis based on the latest data.
+Pulse Intelligence never runs on its own. The result is saved in your browser for that organization. It's dropped when your data's latest date changes, for example after an upload. Click **Run Pulse Now** to run it again.
+
+---
+
+## A colleague can't see my run
+
+The result is saved in your browser. Other people and other browsers don't see your run.
 
 ---
 
 ## The Re-run Pulse button is disabled
 
-The button may be temporarily disabled if a run is already in progress. Wait 30 seconds and try again. If it remains disabled, contact support.
+While a run is in progress the button shows **Analyzing...** and is disabled.
 
 ---
 
 ## Pulse Intelligence ran but the page is blank
 
-Try a hard refresh: **Cmd+Shift+R** on Mac or **Ctrl+Shift+R** on Windows. If the page remains blank after refreshing, the most recent run may have encountered an error. Contact info@senzohq.com with the date and time of the failed run.
+Try a hard refresh: **Cmd+Shift+R** on Mac or **Ctrl+Shift+R** on Windows. If the page remains blank after refreshing, contact info@senzohq.com with the date and time of the failed run.
 
 ---
 
-## Export is generating an incomplete PDF
+## Export gave me a CSV, not a PDF
 
-The PDF export uses your browser's print function. If sections are missing:
-
-1. Scroll to the bottom of the Pulse Intelligence page before exporting to ensure all sections are fully loaded
-2. In the print dialog, ensure "Background graphics" is enabled
-3. Set paper size to A4 or Letter depending on your preference
+**Export** downloads a CSV file, `pulse-intelligence-YYYY-MM-DD.csv`. It is not a PDF. The file has these sections: Summary, Insights, Workforce Snapshot, Hours Summary, Workforce Flow, By Unit, By Provider Category.
 
 ---
 

@@ -1,118 +1,80 @@
 ---
 title: Cost Analytics
-description: Labor cost analysis and turnover cost intelligence
+description: The Labor Cost and Turnover Cost tabs
 ---
 
 # Cost Analytics
 
-Cost Analytics is Senzo's financial intelligence layer — translating workforce metrics into the dollar figures that matter to CFOs, finance directors, and board-level governance. It has two tabs: **Labor Cost** and **Turnover Cost**.
+Cost Analytics has two tabs, **Labor Cost** and **Turnover Cost**.
+
+The page's period selector offers Monthly, Quarterly or Annual, as your data allows. There's no separate monthly/annual toggle.
 
 ## Labor Cost tab
 
-### KPI tiles
+### Labor Cost Analytics card
 
-Four headline tiles show the current period's cost picture:
+Four tiles:
 
-| Tile | Metric |
-|---|---|
-| Total Labor Cost | Estimated total spend (regular + OT + agency) |
-| Cost per FTE | Average labor cost per filled FTE |
-| Overtime Cost | OT spend with % of total labor cost |
-| Agency Cost | Agency spend with % of total labor cost |
+- **Total Labor Cost**
+- **Cost per FTE**: per FTE per month, quarter or year
+- **Overtime Cost**, with its % of labor cost
+- **Agency Cost**, with its % of labor cost
 
-The **Monthly / Annual toggle** switches between monthly estimates and annualized projections.
+Below the tiles:
 
-### Insight line
+- The insight line: "OT and agency spend this month ($X) is equivalent to approximately Y FTE at average cost." "this month" follows the period.
+- A breakdown bar showing Regular, Overtime (amber) and Agency (indigo).
 
-Below the KPI tiles, a dynamic insight line shows:
-> "OT and agency spend this month ($X) is equivalent to approximately Y FTE at average cost."
+Y = (OT cost + agency cost) ÷ (total labor cost ÷ filled FTE), rounded.
 
-This answers a governance-level question: could we fund additional FTE with the money we're spending on premium labor?
+Rates come only from provider types. No hourly rate means no regular or OT cost, and no agency rate means no agency cost. See [Labor Cost Metrics](/metrics-reference/labor-cost-metrics).
 
-### Cost Breakdown bar
+### Cost of Vacancy
 
-A proportional bar showing the split between Regular, Overtime, and Agency spend — color-coded in teal, amber, and indigo.
+Three annual figures:
 
-### Cost Trends — 12 Month History
+- **Value of open vacancies** = vacant FTE × hourly rate × 2,080 hours per year.
+- The extra cost per year if those vacancies were covered by agency instead of hiring = (agency rate − hourly rate) × 2,080 × vacant FTE.
+- **Agency premium vs. staff rates**: what agency hours cost above the staff hourly rate over the trailing 12 months, as a % and $ per year.
 
-A line chart showing Total Labor Cost, Overtime Cost, and Agency Cost trended over 12 months. Useful for identifying seasonal patterns and cost trajectories.
+Only provider types with the needed rates count.
 
-### Labor Cost by Facility
+### Cost per Hour
 
-A horizontal bar chart showing total labor cost by facility. Hidden for single-facility organizations.
+- Cost per worked hour = labor cost ÷ (`worked_hours` + `ot_hours`)
+- Cost per scheduled hour = labor cost ÷ `scheduled_hours`
 
-### Labor Cost by Sector
+It shows a trend and breakdowns **By Facility**, **By Provider Type** and **By Unit**.
 
-A horizontal bar chart showing Total Labor Cost, Overtime Cost, and Agency Cost broken down by clinical sector.
+### Monthly Trend Detail
 
-### Labor Cost by Provider Type
-
-A sortable table showing for each provider type:
-- Total Labor Cost
-- Cost per FTE
-- Overtime Cost and OT %
-- Agency Cost and Agency %
-
-Rows where OT % or Agency % exceed thresholds are highlighted in amber or red.
+- **Cost Trends — 12 Month History**: each row is costed at its own provider type's rates.
+- **Labor Cost by Facility**: only with 2 or more facilities.
+- **Labor Cost by Provider Category**.
+- **Labor Cost by Provider Type**: a table. A row is tinted amber when its OT cost is 20% or more of labor cost, or its agency cost 15% or more. Critical is 30% and 25%.
 
 ### Premium Labor Summary
 
-A summary card showing:
-- **Total Premium Labor Spend** — OT + Agency combined
-- **Premium Labor as % of Total** — the proportion of labor cost going to premium rates
-- **FTE Equivalent** — how many FTE the premium spend could fund
-- **Saving from reducing to threshold** — estimated saving if premium labor were brought to threshold levels
+Appears when there's any OT or agency spend. It shows:
+- premium spend (OT + agency)
+- premium as a % of total labor cost
+- the FTE equivalent
+- "Reducing premium labor dependency to 35% would save approximately $X" per period
 
 ---
 
 ## Turnover Cost tab
 
-The Turnover Cost tab models the financial cost of employee turnover by role category using a five-component formula based on Canadian healthcare benchmarks.
+The tab estimates the cost of one departure by role, in three scenarios (**Conservative**, **Moderate**, **High**), and an annualised cost from your observed departures.
 
-See [Turnover Cost Model](/core-concepts/turnover-cost-model) for the full methodology.
+The banner reads "Cost estimates use Senzo's default assumptions for each role. Enter your own annual compensation below to replace the default."
 
-### Role selector and scenario toggle
+- **Role Category** selects the role.
+- **Custom compensation (optional)** replaces that role's annual compensation, for that role only. It isn't saved.
+- The per-event cost is the sum of five components: Separation, Vacancy Coverage, Acquisition, Onboarding and Productivity Ramp.
+- Productivity Ramp is an opportunity cost, not cash. The tab shows **Total Per-Event Cost** and **Cash Outlay (excl. productivity ramp)**.
+- **Annualized Turnover Cost (12-Month Observed Departures)** multiplies the per-event cost by departures over the last 12 months, by role.
+- Three cards: **3-Year Cost of Inaction**, **10% Retention Improvement Saves** and **Retention Investment Break-Even**.
+- A **How this is calculated** panel is at the bottom.
 
-Select a **role category** from the dropdown to see per-event cost estimates for that role. Available roles map to Senzo's provider types.
-
-The **Conservative / Moderate / High** scenario toggle applies different parameter assumptions — vacancy days, backfill premium, search fees, and productivity ramp. See the [Turnover Cost Model](/core-concepts/turnover-cost-model) for what each scenario assumes.
-
-Enter a **custom annual compensation** figure to override the Canadian benchmark for your organization's actual compensation levels.
-
-### Per-event cost breakdown
-
-Five cost component cards show the estimated cost of a single departure:
-
-| Component | What it covers |
-|---|---|
-| Separation Cost | HR processing, exit admin, any severance |
-| Vacancy Coverage Cost | Agency or OT backfill during the unfilled period |
-| Acquisition Cost | Recruitment fees, advertising, interview time |
-| Onboarding Cost | Orientation period and credentialing lag |
-| Productivity Ramp Cost | Foregone clinical value during ramp-up ⚠️ |
-
-<Warning>
-  Productivity Ramp Cost is an **opportunity cost** — it represents foregone clinical value, not a direct cash expenditure. It is flagged with an amber badge and separated from the cash components in the total.
-</Warning>
-
-### Annualized cost view
-
-Pulls observed outflow counts from your organization's `workforce_metrics` data for the past 12 months and multiplies by per-event cost to produce an annualized cost estimate.
-
-Table: Role | Departures (12mo) | Cost per Event | Annualized Cost
-
-A bar chart shows the cost distribution by role.
-
-### Cost of Inaction and Break-Even
-
-Three stat cards:
-
-- **3-Year Cost of Inaction** — annualized cost × 3 (labeled as illustrative)
-- **10% Retention Improvement Saves** — annual saving from reducing departures by 10%
-- **Retention Investment Break-Even** — any retention program below this cost that achieves 10% fewer departures is financially justified
-
-### Benchmark disclosure
-
-A banner at the top of the tab notes that estimates use Canadian benchmark parameters and can be refined by entering custom compensation figures.
-
-A collapsible **"How this is calculated"** panel at the bottom provides full methodology disclosure for governance presentations.
+The figures are Senzo's default assumptions. See [Turnover Cost Model](/core-concepts/turnover-cost-model) for the formulas, the defaults by role and how departures are matched to roles.

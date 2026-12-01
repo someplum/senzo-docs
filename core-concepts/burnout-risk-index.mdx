@@ -1,78 +1,84 @@
 ---
 title: Burnout Risk Index
-description: How Senzo calculates and interprets the composite Burnout Risk Index per unit
+description: How Senzo calculates the Burnout Risk Index for each unit and the organization
 ---
 
 # Burnout Risk Index
 
-The Burnout Risk Index (BRI) is a composite operational metric that combines four workforce signals into a single 0–100 score per unit. It is designed to surface units where compounding pressures suggest elevated workforce stress risk — before those pressures result in turnover or patient care impact.
-
 <Warning>
-  The BRI is an operational metric derived from workforce data. It is correlated with workforce stress risk but is **not a clinical measure of employee wellbeing or burnout**. It should be used to prioritize operational attention, not to make clinical determinations about individual staff members.
+  The BRI is calculated only from workforce data: overtime, absence, turnover and agency rates. It isn't a clinical or survey measure of wellbeing. Use it to decide where to look, not to judge individual staff.
 </Warning>
 
 ## Formula
 
 ```
-BRI = (OT_score × 0.30) + (absence_score × 0.25) + (outflow_score × 0.25) + (agency_score × 0.20)
+BRI = 0.30 × overtime score + 0.25 × absence score + 0.25 × turnover score + 0.20 × agency score
 ```
-
-Each component score is normalized on a 0–100 scale based on Senzo's standard thresholds.
 
 ## Component weights
 
-| Component | Weight | Rationale |
-|---|---|---|
-| Overtime rate | 30% | Sustained overtime is the strongest predictor of voluntary turnover in clinical roles |
-| Absence rate | 25% | Rising unplanned absence is an early indicator of workforce disengagement |
-| Outflow rate | 25% | Active departures directly compound workload pressure on remaining staff |
-| Agency dependency | 20% | Heavy agency use signals underlying staffing instability |
+| Component | Weight |
+|---|---|
+| Overtime rate | 30% |
+| Absence rate | 25% |
+| Annual turnover | 25% |
+| Agency rate | 20% |
 
 ## Scoring scale
 
-Each component is scored 0–100 using linear interpolation between the following anchor points:
+Each component scores 0–100:
+- 0 at or below the floor
+- 50 at the warning value
+- 100 at or above the critical value
+- straight lines between
 
-| Component | Score 0 | Score 50 | Score 100 |
+| Component | Floor (0) | Warning (50) | Critical (100) |
 |---|---|---|---|
-| OT rate | ≤5% | Warning threshold | Critical threshold |
-| Absence rate | ≤3% | Warning threshold | Critical threshold |
-| Outflow rate | ≤1% | Warning threshold | Critical threshold |
-| Agency rate | ≤2% | Warning threshold | Critical threshold |
+| Overtime rate | 5% | 10% | 15% |
+| Absence rate | 3% | 5% | 8% |
+| Agency rate | 2% | 5% | 10% |
+| Annual turnover | 8% | 20% | 28% |
 
-These are Senzo's standard thresholds (see [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts)). Alert rules don't change them.
+The rates use the formulas in [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated).
+
+## Turnover
+
+Turnover is attrition headcount where supplied, otherwise outflow headcount, as a share of headcount for the last complete period, annualised.
 
 ## Risk levels
 
-| BRI Score | Risk Level | Interpretation |
-|---|---|---|
-| 0–33 | 🟢 Low | No significant stress signals. Workforce is stable. |
-| 34–66 | 🟡 Moderate | One or more indicators elevated. Monitor closely and investigate dominant factor. |
-| 67–100 | 🔴 High | Multiple indicators compounding. Prioritize for operational intervention. |
+| BRI score | Risk level |
+|---|---|
+| 67 and above | High |
+| 34 to under 67 | Moderate |
+| Below 34 | Low |
 
-## Trend interpretation
+## Trend
 
-Each unit's BRI is compared to its previous period to determine trend:
+On Workforce Stress, the trend compares the score with the prior period:
 
-- **Improving** — BRI decreased by more than 3 points
-- **Stable** — BRI changed by 3 points or less in either direction
-- **Worsening** — BRI increased by more than 3 points
+- **Improving**: the score fell by 3 points or more
+- **Worsening**: the score rose by 3 points or more
+- **Stable**: otherwise
 
-## Dominant factor
+## Main driver
 
-Each unit's BRI shows its **dominant factor** — the component contributing most to the overall score. This tells you where to focus: a unit with a high BRI driven by absence requires a different response than one driven by overtime.
+The main (dominant) driver is the component with the largest weighted contribution.
 
-## Org-level BRI
+## Organization BRI
 
-The organization-level BRI is a headcount-weighted average of all unit BRIs. It provides a system-wide stress signal but should always be interpreted alongside the unit-level breakdown — a moderate org-level score can mask a high-risk unit that needs immediate attention.
+The organization's BRI is the headcount-weighted average of the unit BRIs. Its component scores are weighted the same way.
+
+## Where the BRI appears
+
+- [Workforce Stress Indicators](/features/workforce-stress-indicators)
+- the [Overview](/features/overview)
+- [Pulse Intelligence](/features/pulse-intelligence): **Stress Indicators** and **Wellbeing Risks**
+- the weekly digest
 
 ## Limitations
 
-- The BRI does not disaggregate stress causes — it identifies signal clusters, not root causes
-- Units with very small headcounts may show volatile scores due to statistical sensitivity
-- The BRI is only as reliable as the data uploaded — data quality directly affects output quality
-- Geographic and seasonal factors are not accounted for in the base model
-
-## See also
-
-- [Workforce Stress Indicators](/features/workforce-stress-indicators) — the full UI for BRI analysis
-- [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts) — the standard thresholds that drive component scores
+- The BRI doesn't say why a score is high.
+- Units with small headcounts can swing from period to period.
+- The BRI is only as good as the data uploaded.
+- It doesn't adjust for geography or season.
