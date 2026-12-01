@@ -1,96 +1,96 @@
 ---
 title: Pulse Intelligence
-description: Full guide to running and interpreting Pulse Intelligence
+description: Running Pulse Intelligence and reading its findings, wellbeing risks, workforce snapshot and export
 ---
 
 # Pulse Intelligence
 
-Pulse Intelligence is Senzo's rule-based workforce analysis engine. It synthesizes all of your organization's workforce metrics into a structured brief — automatically identifying warnings, strengths, wellbeing risks, and recommended actions.
+Pulse Intelligence is rule-based. It uses no AI. The page header reads "Rule-based analysis of your workforce data, run on demand."
 
 ## How to run it
 
-Navigate to **Pulse Intelligence** in the sidebar. Click **Re-run Pulse** in the top right corner.
+Click **Run Pulse Now**. Once there's a result, the button reads **Re-run Pulse**. While a run is in progress it shows **Analyzing...** and is disabled.
 
-Pulse Intelligence analyzes your most recently uploaded period's data. Re-run it after each new data upload to keep findings current.
+Pulse Intelligence never runs on its own.
 
-## Output structure
+The result is saved in your browser for that organization. It's dropped when your data's latest date changes (for example after an upload), and then you run it again. Other people and other browsers don't see your run.
 
-### Analysis Summary
+## What it analyzes
 
-The top card shows:
-- **Date range analyzed** — the period covered by the analysis
-- **Risk Level** — Low, Moderate, or High based on the number and severity of findings
-- **Summary statement** — one-line description of overall workforce health
+It analyzes the last 3 months up to your latest data, using complete months only. Without a complete month it says "Building your baseline — not enough complete-period data to analyze yet."
 
-### Warnings
+The **Analysis Summary** shows the date range.
 
-Metrics exceeding Senzo's standard thresholds. Each warning shows:
+## Risk badge
 
-| Field | Description |
+| Badge | When |
 |---|---|
-| Title | The condition detected (e.g. "Elevated Absence Levels") |
-| Affected units | Which units are driving the warning |
-| Status | Stable, Improving, or Worsening based on trend |
-| Duration | How many consecutive months this has persisted |
-| Current value vs threshold | The gap between current metric and threshold |
-| Trend History | Monthly values for the last 4 periods |
-| By Unit | Breakdown of the metric across all units |
-| By Provider Type | Breakdown across provider types |
-| By Sector | Breakdown across clinical sectors |
-| Recommended Actions | Suggested next steps for the finding |
+| **Critical Risk** | 3 or more critical findings |
+| **High Risk** | 1–2 critical findings |
+| **Moderate Risk** | 3 or more warnings |
+| **Low Risk** | Otherwise |
 
-Click any warning card to expand the full breakdown.
+A one-line explanation appears with the badge.
+
+## Findings
+
+Critical and warning findings use the thresholds on [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts).
+
+Each finding shows:
+- title and description
+- current value and threshold
+- affected units
+- a duration ("N months") when it has lasted more than a month
+- a trend badge: Improving, Worsening or Stable. A change of less than 0.5 points from the prior month counts as Stable.
+
+Expanding a finding shows the monthly trend, **By Unit**, **By Provider Category** and recommended actions.
 
 ### Strengths
 
-Areas where workforce metrics are performing well — healthy net flow, strong fill rates, top-performing units. These are worth surfacing to leadership and replicating across the organization.
+**Strengths** are the positive findings.
 
 ### Wellbeing Risks
 
-Units flagged for elevated Burnout Risk Index scores. See [Burnout Risk Index](/core-concepts/burnout-risk-index) for how the score is calculated.
+**Wellbeing Risks** are the units the [Burnout Risk Index](/core-concepts/burnout-risk-index) rates High or Moderate, High first, then by score.
 
-Each wellbeing risk shows:
-- **Risk Score** (0–100)
-- **Risk Level** — Low, Moderate, or High
-- **Contributing factors** — which of the four BRI components are elevated
+Each shows:
+- its BRI score out of 100
+- its level
+- its "Main driver"
+- the four component scores
 
-### Workforce Snapshot
+The same list feeds the Overview's **Wellbeing Alerts** card and the units at risk in the weekly digest.
 
-Below the findings, Pulse Intelligence shows the raw workforce state for the analyzed period organized into three panels:
+### Stress Indicators
 
-**Workforce Composition**
-- Headcount, Positions, Filled FTE, Vacant FTE, Vacancy Rate
-- An interpretation note based on the values
+The **Stress Indicators** box shows the organization's BRI score and level, the four component scores (OT, Absence, Outflow, Agency), the primary driver and the high-risk units.
 
-**Hours Summary**
-- Worked hours, Overtime (with %), Agency (with %), Absence (with %), Scheduled
-- An interpretation note
+## Workforce Snapshot
 
-**Workforce Flow**
-- Inflow HC, Inflow FTE, Transfer In FTE
-- Outflow HC, Outflow FTE, Transfer Out FTE
-- Net Change FTE
-- An interpretation note
+**Workforce Snapshot** has three panels, each with a short note:
 
-Below the snapshot panels, sector and unit breakdowns show headcount, FTE, OT rate, absence, and turnover for each sector and unit.
+- **Workforce Composition**: Headcount, Positions, Filled FTE, Vacant FTE, Vacancy Rate.
+- **Hours Summary**: Worked; Overtime, Agency and Absence, each with its rate; Scheduled.
+- **Workforce Flow**: Inflow HC, Inflow FTE, Transfer In FTE, Outflow HC, Outflow FTE, Transfer Out FTE, Net Change.
 
-### Month-over-Month Changes
+Below them:
 
-A row of key metrics showing the change vs the prior period:
-- Headcount change
-- FTE change
-- OT Rate change (in percentage points)
-- Absence Rate change (in percentage points)
-- Outflow Rate change
+- **Month-over-Month Changes**: Headcount and FTE in %; OT Rate, Absence Rate and Outflow Rate in points.
+- A table **By Provider Category**: Headcount, FTE, OT Rate, Absence, Turnover.
+- A table **By Unit**: Headcount, FTE, Vacancy, OT Rate, Absence, Agency.
 
-## Exporting
+## Export
 
-Click **Export** to download the full Pulse Intelligence report as a formatted PDF. The export includes all findings, the workforce snapshot, and sector/unit breakdowns — formatted for board presentations and committee submissions.
+**Export** downloads a CSV file, `pulse-intelligence-YYYY-MM-DD.csv`. It is not a PDF.
 
-## Configuring what Pulse Intelligence flags
+The file has these sections: Summary, Insights, Workforce Snapshot, Hours Summary, Workforce Flow, By Unit, By Provider Category.
 
-Pulse Intelligence uses Senzo's standard thresholds to decide what counts as a warning. Alert rules don't change them; they raise separate alerts, shown under Active Alerts and Recent Alerts. See [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts).
+## Alerts on the page
 
-## Activity logging
+**Active Alerts** and **Recent Alerts** on the page come from alert rules. Alert rules don't change the findings. See [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts).
 
-Each Pulse Intelligence run is logged in your **Activity Feed** with a timestamp and the triggering user. This gives your team visibility into when analyses were completed.
+## Activity Feed
+
+Each run appears in the **Activity Feed** as `Pulse Intelligence run: <risk level>, <N> findings`, with who ran it.
+
+Uploads appear there too: `Uploaded <file>: <N> rows imported, <M> skipped`, or `Upload failed: <file>`.
