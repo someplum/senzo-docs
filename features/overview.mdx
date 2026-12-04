@@ -1,78 +1,154 @@
 ---
 title: Overview Dashboard
-description: Reading the Workforce Overview and understanding each section
+description: What the Workforce Overview shows, from the KPI tiles to the breakdown tables
 ---
 
 # Overview Dashboard
 
-The Workforce Overview is the first page you see when you log in to Senzo. It shows the current state of your workforce across all key metrics — updated with each data upload.
+The Overview is the Pulse home page. Open it from **Overview** in the sidebar; opening an organization also takes you there. The page title is "Workforce Overview".
 
-## Page structure
+## Data date
 
-The Overview is organized into eight sections, each surfacing a different dimension of workforce health:
+The top of the page shows "Data through `<date>`".
 
-1. **KPI tiles** — the four headline metrics at the top
-2. **Workforce Trend** — a 12-month chart of headcount, FTE, vacancies, or rates
-3. **Labor Cost Analytics** — a summary of labor spend with a link to the full Cost Analytics page
-4. **Wellbeing Alerts** — units with elevated Burnout Risk Index scores
-5. **Emerging Risks** — units where multiple metrics are trending toward thresholds
-6. **Top Actions** — prioritized recommended actions based on current data
-7. **Workforce Breakdown tables** — by facility, sector, and provider type
-8. **Workforce Composition** — expandable sector/facility/unit breakdown with proportional bar
+- Headline figures always use the last complete period. If the latest period is only partly loaded, the page adds "Headline figures reflect `<Month Year>`".
+- Before there is a complete period, it shows "Building your baseline — N days of data so far".
+
+An organization with no workforce data sees a Getting Started checklist instead of the dashboard.
+
+## Header controls
+
+Once your organization has data, the header shows:
+
+- **Download board pack**: downloads a PDF.
+- A period selector: Daily, Weekly, Monthly, Quarterly or Annual. It offers only your data's own grain and coarser, and is hidden when only one applies. Monthly is the default when available. See [Period Types](/core-concepts/period-types).
+- An "N Active Alerts" badge, which opens [Alert Rules](/features/alert-rules).
 
 ## KPI tiles
 
-The four headline tiles show your organization's current period values:
+The tiles sit in four collapsible groups. Use **Expand all** or **Collapse all**; each group's open or closed state is remembered in your browser.
 
-| Tile | Metric | Sub-metrics |
+| Group | Tiles |
+|---|---|
+| Workforce | Total Workforce (headcount, with "X FTE / Y positions"), FTE per Headcount (filled FTE ÷ headcount), Vacancy Rate (with "N unfilled positions") |
+| Hours | Worked % of Scheduled, Overtime Rate (with OT hours), Absence Rate ("of scheduled hours") |
+| Movement | Inflow Rate, Outflow Rate, Net Flow Rate (inflow − outflow), Transfers In Rate ("of inflow"), Transfers Out Rate ("of outflow") |
+| Cost | Cost per Worked Hour (labor cost ÷ worked + OT hours), Cost per Scheduled Hour |
+
+The Cost group appears only when hourly rates are set on provider types.
+
+### Trend and change
+
+Each tile shows a small trend line and the change from the previous complete period. The change is labelled to match the period selector: "vs last month", "vs last week", "vs last quarter", "vs last year" or "vs yesterday".
+
+- Rate tiles show the change in percentage points, for example "+0.4 pp".
+- Total Workforce, FTE per Headcount and the two cost tiles show a percent change.
+
+### Tile colours
+
+| Tile | Amber from | Red from |
 |---|---|---|
-| Total Workforce | Headcount | FTE / Positions |
-| Vacancy Rate | FTE Vacancy % | Unfilled positions count, trend |
-| Overtime Rate | OT hours as % of all hours worked (regular + overtime) | OT hours, trend |
-| Absence Rate | Absence hours as % of scheduled | Trend |
+| Vacancy Rate | 10% | 20% |
+| Overtime Rate | 10% | 15% |
+| Absence Rate | 6% | 10% |
 
-Each tile includes a sparkline showing 6-month trend and a vs. last month change indicator.
+### Where each tile leads
 
-**Clicking any KPI tile** opens the detailed analysis page for that metric (Vacancy Analysis, Overtime Analysis, Absence Analysis, Workforce Analysis).
+Click a tile to open its detail page.
 
-## Workforce Trend chart
+| Tile | Opens |
+|---|---|
+| Total Workforce, FTE per Headcount | Workforce Analysis |
+| Vacancy Rate | Vacancy Analysis |
+| Worked % of Scheduled, Absence Rate | Absence Analysis |
+| Overtime Rate | Overtime Analysis |
+| Movement tiles | Movement Analysis |
+| Cost tiles | [Cost Analytics](/features/cost-analytics) |
 
-A bar chart showing the selected metric over the last 12 months. Switch between:
-- Headcount
-- FTE
-- Positions
-- Vacancies
-- OT Rate
-- Absence Rate
+### Benchmarks
 
-The dashed reference line shows the 12-month average.
+When Senzo holds a benchmark for your organization's market, the Vacancy Rate, Overtime Rate and Absence Rate tiles show a badge such as "+1.2 pp vs benchmark". Click the badge to see the benchmark value, its basis and a **Source** link.
 
-## Monthly / Annual toggle
+- Green: your rate is below the benchmark.
+- Grey: your rate is above the benchmark, but within 10% of the benchmark value.
+- Red: your rate is more than 10% above the benchmark.
 
-The toggle in the top right switches the entire Overview between monthly and annual period views. Monthly shows current-month metrics; Annual shows the full-year picture.
+For Canadian organizations:
 
-## Manage alert rules link
+| Tile | Benchmark | Basis |
+|---|---|---|
+| Vacancy Rate | 5.8% | Statistics Canada, Job Vacancy and Wage Survey, 2024: vacant positions as a share of all positions in health-related occupations. Senzo's vacancy rate uses FTE rather than positions. |
+| Overtime Rate | 8.0% | CIHI, 2023–2024: overtime as a share of all hours worked by front-line care providers (excluding physicians) in hospital nursing units; Canada excluding Quebec and Saskatchewan. |
+| Absence Rate | 7.3% | Statistics Canada, Labour Force Survey, 2020: 18.9 days lost per full-time worker in health care and social assistance, as a share of 260 weekdays. |
 
-Admins see a "Manage alert rules →" link below the Wellbeing Alerts card. It opens Alert Rules.
+## Workforce Trend
+
+A bar chart of Headcount, FTE, Positions, Vacancies, OT Rate and Absence.
+
+- Range buttons: 30D, 60D, 90D, 6M, 1Y and All. Only those that suit the period shown appear. Your choice is remembered in this browser.
+- The dashed line is the average of the bars shown.
+
+## Labor Cost Analytics
+
+This card shows:
+
+- Total Labor Cost, Cost per FTE, Overtime Cost and Agency Cost.
+- A Regular / Overtime / Agency breakdown bar.
+- A line converting overtime and agency spend into an FTE equivalent.
+- **View full cost analysis →**, which opens [Cost Analytics](/features/cost-analytics).
+
+Without hourly rates the card says "Cost data not configured" and asks you to add hourly rates to provider types in Settings.
+
+## Wellbeing and stress
+
+**Wellbeing Alerts** appears only when some units are at High or Moderate risk on the [Burnout Risk Index](/core-concepts/burnout-risk-index). Each unit shows its level, "Main driver: …" and "BRI N/100", and expands for detail. Admins also see "Manage alert rules →" under it.
+
+The **Workforce Stress Indicators** card shows:
+
+- The organization's BRI as "N / 100", and its risk level.
+- The count of high-risk units.
+- The primary driver, or "No elevated stress signals detected this period".
+- **View full analysis →**, which opens [Workforce Stress Indicators](/features/workforce-stress-indicators).
+
+A **Physician Risk** card opens the Physician Risk page (a specialty supply-risk index).
+
+## Emerging Risks
+
+Up to 3 units whose rates rose most over the last 3 months, compared with the 3 months before. Both windows are counted back from your latest data.
+
+- Score = 2 × OT-rate rise + 2 × absence-rate rise + 1.5 × vacancy-rate rise, in percentage points.
+- A card has a red edge when its score is above 10; otherwise amber.
+- Each card shows the metric that rose most ("+X.X pp over 3 months") and each rate that rose.
+
+With none, the section says "No emerging risks detected".
 
 ## Top Actions
 
-The Top Actions card surfaces 3–5 prioritized recommended actions based on current metric values:
+Up to 5 actions, High priority first. High has a red badge and Medium a grey badge. Each action has a one-line reason quoting the figure.
 
-- Actions are generated automatically from threshold breaches
-- **High** priority (red badge): metrics above critical threshold
-- **Medium** priority (grey badge): metrics above warning threshold
-- Each action includes a one-line rationale with the relevant metric value
+| Action | Shown when | High when |
+|---|---|---|
+| "Reduce agency dependency" | Agency cost above 15% of labor cost | Above 25% |
+| "Address overtime levels" | OT rate above 10% | Always |
+| "Accelerate recruitment pipeline" | Vacancy rate above 8% | Above 20% |
+| "Investigate absence drivers" | Absence rate above 5% | Above 8% |
+| "Optimise overtime spend" | Overtime cost above 20% of labor cost (only when hourly rates are set) | Above 30% |
 
-## Workforce Breakdown tables
+## Breakdown tables
 
-Three side-by-side tables showing headcount, FTE, positions, vacancy, and OT rate:
-- **By Facility** — compare sites
-- **By Sector** — compare clinical sectors
-- **By Provider Type** — compare staff categories
+Four tables: **By Facility**, **By Sector** (unit sectors), **By Provider Category** and **By Provider Type**. Each lists its top 8 by headcount with:
 
-Values highlighted in teal or red indicate they exceed thresholds.
+- HC, FTE, Pos, Vac (vacancy rate) and OT (OT rate).
+- The code, on the Facility and Provider Type tables.
+
+Vac turns amber from 10% and red from 20%. OT turns amber from 10% and red from 15%.
+
+See [Dimension Filters](/core-concepts/dimension-filters) for what facilities, sectors, provider categories and provider types are.
 
 ## Workforce Composition
 
-An expandable section at the bottom showing the proportional mix of your workforce by sector, facility, or unit. Click any row to expand and see the unit-level breakdown within that sector or facility.
+Tabs: Provider Category, Sector, Facility and Unit.
+
+- A bar shows each group's share of headcount.
+- Each row shows headcount / FTE, vacancy % and OT %.
+- Click a row to expand it: a provider category into its provider types, or a sector or facility into its units.

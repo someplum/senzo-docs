@@ -1,95 +1,72 @@
 ---
 title: Report Builder
-description: Composing and exporting custom workforce reports
+description: Composing a report from metrics, dates and filters, and exporting it to CSV or PDF
 ---
 
 # Report Builder
 
-The Report Builder lets you compose custom workforce reports from any combination of metrics, date ranges, and dimension filters — then export them to PDF or CSV.
+The page subtitle reads: "Compose custom workforce reports from any combination of metrics, date ranges, and filters. Export to PDF or CSV for board presentations and operational reviews."
 
-## Report Configuration panel
+It opens with OT Rate, Vacancy Rate and Absence Rate, the last 6 months, and the finest of Monthly, Quarterly or Annual your data supports. The report updates by itself after each change.
 
-The configuration panel at the top of the page controls what appears in the report canvas below.
+## Report Configuration
 
-### Metric picker
+### Metrics
 
-Select any combination of metrics to include in the report. Available metrics:
+Click a metric to add or remove it:
 
-**Rate metrics:** OT Rate, Vacancy Rate, Absence Rate, Inflow FTE Rate, Outflow FTE Rate, Agency Rate
+Headcount, Total Positions, FTE Count, Vacancy Count, Vacancy Rate, OT Rate, OT Hours, Absence Rate, Worked Hours, Scheduled Hours, Agency Hours, Agency Spend, Total Labor Cost, Inflow HC, Inflow FTE Rate, Outflow HC, Outflow FTE Rate.
 
-**Count metrics:** Headcount, Total Positions, FTE Count, Vacancy Count, OT Hours, Agency Hours, Worked Hours, Scheduled Hours, Absence Hours
+Each selected metric has an L/R toggle ("L = left axis · R = right axis"). All start on the left.
 
-**Flow metrics:** Inflow, Outflow
+### Date range
 
-**Cost metrics:** Total Labor Cost, Agency Spend, HPPD
+Presets are all counted from your latest data:
 
-Metrics are plotted on a dual-axis chart — rate metrics on the right axis, count metrics on the left axis. The axis assignment (L or R) is shown next to each selected metric in the config panel.
-
-### Date Range
-
-Select a preset or set a custom range:
-
-| Preset | Description |
+| Preset | Covers |
 |---|---|
-| Current Month | The most recent month in your data |
-| Last Quarter | The previous calendar quarter |
-| Last 6 Months | Rolling 6-month window |
-| YTD | January 1 to current month |
-| Last FY | Previous full fiscal year |
-| All Time | All data in the system |
+| Current Month | From the 1st of your latest month |
+| Last Quarter | The last complete calendar quarter |
+| Last 6 Months | The last 6 complete months |
+| YTD | From 1 January |
+| Last FY | The last complete fiscal year, 1 April – 31 March |
+| All Time | All your data |
 
-For custom ranges, use the From and To date pickers.
+A preset without enough data is greyed out ("Not enough data yet"). Or pick **From** and **To** months.
 
-### Granularity
-
-Select **Monthly**, **Quarterly**, or **Annual** period aggregation. This applies to how data points are grouped in the trend chart and summary table.
+**Granularity**: Monthly, Quarterly or Annual, only those your data supports. See [Period Types](/core-concepts/period-types).
 
 ### Filters
 
-**Facility**, **Unit**, **Sector**, and **Provider Type** dropdowns let you scope the report to specific parts of your organization. Multi-select is supported.
+All filters are multi-select: Facilities, Units, Provider Categories, Unit Sectors and Provider Types. See [Dimension Filters](/core-concepts/dimension-filters).
 
-### Clear all
+**Clear all** removes the selected metrics and filters. Dates and granularity stay.
 
-Resets all configuration to defaults.
+## The report
 
----
+- KPI tiles for the first 4 metrics, showing the last complete period "vs prior". Rates change in pp.
+- A **Trend** line chart.
+- A **Summary** table with one row per period and one column per metric.
 
-## Report Canvas
+## How metrics are calculated per period
 
-The canvas below the configuration panel updates in real time as you change settings.
+| Metric | Per period |
+|---|---|
+| Headcount, Total Positions, FTE Count, Vacancy Count | Averaged over the dates in the period |
+| OT Hours, Worked Hours, Scheduled Hours, Agency Hours | Summed |
+| OT Rate | OT hours ÷ (worked + OT hours), from the totals |
+| Vacancy Rate | Vacant FTE ÷ (filled + vacant FTE), from the totals |
+| Absence Rate | Absence hours ÷ scheduled hours, from the totals |
+| Inflow HC, Outflow HC | Headcount totals |
+| Inflow FTE Rate, Outflow FTE Rate | FTE joining or leaving ÷ average filled FTE |
+| Total Labor Cost | Worked hours × hourly rate + OT hours × hourly rate × OT multiplier (1.5 when none is set) + agency hours × agency rate, per provider type |
+| Agency Spend | Agency hours × agency rate |
 
-### KPI tiles (up to 4)
-
-The top of the canvas shows KPI tiles for the selected metrics — the latest period value with change vs prior period.
-
-### Trend chart
-
-A line chart showing all selected metrics trended over the selected date range. Dual-axis layout keeps rate and count metrics readable together.
-
-The chart legend shows metric names and color codes.
-
-### Summary table
-
-A tabular view of all selected metrics across all periods in the date range. One column per period, one row per metric. Useful for board presentations that require specific numbers by month.
-
----
+For more on how Senzo calculates metrics, see [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated).
 
 ## Exporting
 
-### Export CSV
+- **Export CSV** downloads `senzo-report-<organization>-<YYYY-MM-DD>.csv`: a Period column and one column per metric, with values as displayed (for example 12.5%, $1.2M).
+- **Export PDF** opens your browser's print dialog, without the configuration panel and buttons. Choose Save as PDF.
 
-Downloads a CSV file of the summary table data — one column per period, one row per metric, with organization and filter metadata in the header. Filename: `senzo-report-[org]-[date].csv`.
-
-Export CSV is available whenever at least one metric is selected and data has loaded.
-
-### Export PDF
-
-Opens the browser print dialog with a print-optimized layout — white background, clean typography, Senzo branding. The configuration panel and toolbar are hidden in the print view. Use your browser's "Save as PDF" option to generate a PDF file.
-
----
-
-## Tips for effective reports
-
-- **For board packages:** Select 3–5 key metrics, use Annual granularity, include a full fiscal year date range, export to PDF
-- **For operational reviews:** Select operational metrics (OT Rate, Vacancy Rate, Absence Rate), use Monthly granularity, filter to specific facilities or sectors
-- **For finance submissions:** Select cost metrics (Total Labor Cost, OT Cost, Agency Cost), use the Turnover Cost tab in Cost Analytics for full cost intelligence
+Each export is recorded in the Activity Feed ("Report exported as CSV" or "Report exported as PDF").

@@ -1,60 +1,58 @@
 ---
 title: Data Explorer
-description: Browsing and filtering raw workforce metrics data
+description: Browsing, sorting and editing the stored workforce records, units, provider types and workload
 ---
 
 # Data Explorer
 
-The Data Explorer provides direct access to the raw workforce metrics stored in Senzo. It is the source-of-truth view — what you see here is exactly what the platform uses to calculate all metrics and generate all intelligence.
+The page subtitle reads: "Browse and inspect the raw workforce metrics underlying your Senzo dashboards. Useful for data validation, audit, and detailed record-level review."
 
-## Summary cards
-
-At the top of the page, three summary cards show:
-- **Units** — total configured units in your organization
-- **Provider Types** — total configured provider types
-- **Workload Records** — number of workload data records (if workload data has been uploaded)
+Cards at the top count your Units, Provider Types and Workload Records.
 
 ## Tabs
 
-### Workforce Metrics
+| Tab | Shows |
+|---|---|
+| Workforce Metrics | The workforce records (below) |
+| Units | "Organizational Units": Code, Name, Sector, Facility, Status |
+| Provider Types | One card per category (Nursing, Support, Physicians, Allied Health, Pharmacy, Diagnostics, Emergency Services), with each type's code and name |
+| Workload | Workload Records and Total Patient Days, and a table of the latest 100 rows: Date, Unit, Type, Count, Acuity |
 
-The primary tab. Shows all uploaded workforce metrics data in a filterable table.
+## Workforce Metrics
 
-**Summary stats above the table:**
-- Total Records — row count after filters applied
-- Total Headcount — sum of headcount across all filtered rows
-- Total Worked Hours — sum of worked hours
-- OT Rate — weighted average across all filtered rows
+Nothing loads until you click **Load Data**. Afterwards the button reads **Refresh**.
 
-**Filters:**
-- Date range (From / To month and year)
-- Facility
-- Unit
-- Provider Type
+- Date presets: Last 30 days, Last quarter, Last year, All time. Or pick **From** and **To**.
+- Filters: All Facilities, All Units, All Provider Types.
+- Stats: Records, Total Headcount, Total Worked Hours, OT Rate.
 
-**Columns:**
-Date | Unit | Type (Provider Type) | HC (Headcount) | POS (Positions) | FTE | Vac (Vacancy Count) | Vac% | In (Inflow) | Out (Outflow) | Wkd (Worked Hours) | OT (Overtime Hours) | OT% | Abs (Absence Hours) | Abs% | Sch (Scheduled Hours)
+### Columns
 
-Values highlighted in teal indicate metrics at warning threshold. Values highlighted in red indicate critical threshold breaches.
+Columns: Date, Period, Facility, Unit, Type, HC, POS, Vac, Filled FTE, Vac FTE, Total FTE, Vac%, In HC, Out HC, In FTE, Out FTE, Worked, OT, Agency, Absence, Scheduled, OT%, Absence%.
 
-**Edit mode:** Admins can click **Edit** to make corrections to individual data rows. Use this to fix data entry errors without re-uploading a full file.
+- **Show columns** picks which columns to display. Your choice is remembered in your browser.
+- Click a column heading to sort.
+- Vac% is teal from 20% and red from 25%.
+- OT% is amber above 10% and red above 15%.
 
-### Units
+## Editing records
 
-A table of all configured units showing: unit name, facility, sector, and any linked data counts.
+Admins and Analysts can edit records. Editing isn't available on sample organizations.
 
-### Provider Types
+1. Click **Edit**.
+2. Change cells.
+3. Click **Save**, or **Cancel**. **Lock** leaves edit mode when nothing is unsaved.
 
-A table of all configured provider types.
+Every column shown with an input is saved.
 
-### Workload
+- Headcount can't be set below filled FTE.
+- On rows whose inflow and outflow are built from movement columns (new hires, transfers, returns from leave, attrition, leave), inflow and outflow can't be edited. Change the file and upload it again in [Upload Data](/features/upload-data).
+- OT and absence rates are recalculated as the upload would.
 
-Workload data (patient census, procedure volumes) if uploaded separately.
+After saving, the app says "Saved N changes", or "Saved X of Y changes" with the reasons. It then reloads the table, so anything that didn't save shows its stored value.
 
-## Refreshing data
-
-Click **Refresh** to reload the table with the latest data. Use this after uploading new data if the table doesn't update automatically.
+A fully successful save is recorded in the Activity Feed.
 
 ## Exporting
 
-The Data Explorer does not have a dedicated export button — use the **Report Builder** for formatted exports or the **Metrics Explorer Export** for CSV downloads of metric time series.
+There's no export here. Use **Export** in [Metrics Explorer](/features/metrics-explorer) or **Export CSV** in [Report Builder](/features/report-builder).

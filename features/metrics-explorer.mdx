@@ -1,49 +1,73 @@
 ---
 title: Metrics Explorer
-description: Building longitudinal trend views across any metric and dimension
+description: A table of every metric by period, with filters, breakdowns, charts and CSV export
 ---
 
 # Metrics Explorer
 
-The Metrics Explorer is Senzo's analytical workspace for longitudinal trend analysis. It lets you select any combination of metrics, apply dimension filters, and visualize trends over any time range.
-
-## Loading data
-
-The Metrics Explorer does not load data automatically — click **Load Data** to fetch results based on your current filter settings. This prevents unnecessary queries when you're still configuring your view.
+Metrics Explorer opens on the 12 months up to your latest data, or from your first data if you have less, and loads it automatically.
 
 ## Filters
 
-| Filter | Description |
+All filters are multi-select and show "All" when nothing is picked.
+
+- **From** and **To**: month and year.
+- Provider Categories, Facilities, Unit Sectors, Units (grouped by facility) and Provider Types. See [Dimension Filters](/core-concepts/dimension-filters).
+
+Active filters show as chips.
+
+- Changing the dates reloads the table after a short pause.
+- After changing any other filter, click **Load Data**. Otherwise the button reads **Refresh**.
+
+## View By
+
+Choose Daily, Weekly, Monthly, Quarterly or Annual. Only your data's grain and coarser are offered. See [Period Types](/core-concepts/period-types).
+
+## The table
+
+The table has one row per metric and one column per period.
+
+| Group | Rows |
 |---|---|
-| From / To | Date range — select start and end month/year |
-| Sectors | Filter to one or more clinical sectors |
-| Facilities | Filter to one or more facilities |
-| Units | Filter to one or more units |
-| Provider Types | Filter to one or more provider types |
-| Expand By | Split the chart into separate lines by Facility, Sector, Unit, or Provider Type |
-| View by | Monthly, Quarterly, or Annual period granularity |
+| Workforce | Headcount, Positions, Filled FTE, FTE Rate (filled ÷ total FTE), Vacant FTE, Vacancy Rate, Total FTE (filled + vacant) |
+| Movement | Inflow Headcount, Outflow Headcount, Net Flow Headcount, Inflow FTE, Transfer In FTE, Outflow FTE, Transfer Out FTE, Net Flow FTE, Inflow FTE Rate, Outflow FTE Rate |
+| Hours | Worked Hours, OT Hours, Agency Hours, Absence Hours, OT Rate, Agency Rate, Absence Rate, Scheduled Hours, Worked Hours Rate (worked ÷ scheduled), Worked Hours Per FTE |
+| Cost | Labor Cost, Overtime Cost, Agency Cost, Total Labor Cost |
 
-## Selecting metrics
+Costs use the hourly rates set on provider types.
 
-The data table below the chart shows all available metrics. Check the box next to any metric to add it to the chart visualization. Each metric is assigned to either the **left axis (L)** or **right axis (R)** — the axis assignment is shown next to the metric name in the chart legend.
+For definitions, see the Metrics Reference: [Workforce Composition](/metrics-reference/workforce-composition), [Vacancy](/metrics-reference/vacancy-metrics), [Workforce Flow](/metrics-reference/workforce-flow), [Overtime](/metrics-reference/overtime-metrics), [Absence](/metrics-reference/absence-metrics), [Productivity](/metrics-reference/productivity-metrics) and [Labor Cost](/metrics-reference/labor-cost-metrics).
 
-Senzo automatically assigns count metrics (headcount, hours) to the left axis and rate metrics (percentages) to the right axis to keep the dual-axis chart readable.
+### Cell colours
 
-## The visualization
+| Row | First colour | Red |
+|---|---|---|
+| OT Rate | Amber from 10% | From 15% |
+| Agency Rate | Amber from 5% | From 10% |
+| Absence Rate | Amber from 5% | From 8% |
+| Vacancy Rate | Teal from 10% | From 20% |
 
-The chart is a dual-axis line chart with:
-- Left Y-axis: count metrics (headcount, FTE, hours)
-- Right Y-axis: rate metrics (percentages)
-- X-axis: time periods
-- Each selected metric rendered as a separate colored line with dot markers
-- A legend below the chart showing metric names and axis assignments
+Net Flow rows are green at zero or above and red when negative.
 
-Toggle between line chart and bar chart using the icons in the top right of the chart card.
+## Charting
 
-## Exporting
+1. Tick metrics in the table.
+2. Click **Visualize**.
 
-Click **Export** to download the current data table as a CSV file covering all selected metrics across the filtered time range and dimensions.
+The chart is a line chart by default, with a bar-chart toggle. Every line starts on the left axis; click its L/R badge to move it to the right axis.
 
 ## Expand By
 
-The Expand By filter splits a single metric into multiple lines — one per dimension value. For example, Expand By: Facility with Headcount selected produces one line per facility on the chart, allowing direct site comparison.
+**Expand By** adds breakdown rows under each metric. Options: None, Provider Type, Unit, Provider Category, Facility and Unit Sector.
+
+While a breakdown is active, only one metric can be charted. **Show breakdown** draws one line per value.
+
+## Export
+
+**Export** downloads `metrics-export-<from>-to-<to>.csv` for the loaded filters. It has 15 organization-level rows by period:
+
+Headcount, Positions, Filled FTE, FTE Rate %, Vacancy Rate %, Inflow HC, Outflow HC, Net Flow HC, Inflow FTE, Outflow FTE, Inflow Rate %, Outflow Rate %, OT Rate %, Agency Rate %, Absence Rate %.
+
+<Note>
+The export doesn't include breakdowns, hours or costs.
+</Note>
