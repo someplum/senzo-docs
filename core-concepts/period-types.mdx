@@ -1,57 +1,59 @@
 ---
 title: Period Types
-description: How Senzo aggregates data across monthly, quarterly, and annual periods
+description: The five period types, how Senzo detects your data's grain, and how it rolls data up
 ---
 
 # Period Types
 
-Senzo supports three period granularities: **Monthly**, **Quarterly**, and **Annual**. The period type you select affects how data is aggregated and displayed across the platform.
+Senzo has five period types:
 
-## Monthly
+| Period type | Covers |
+|---|---|
+| Daily | One day |
+| Weekly | One week, starting Monday |
+| Monthly | One month |
+| Quarterly | A calendar quarter: Jan–Mar, Apr–Jun, Jul–Sep or Oct–Dec |
+| Annual | A calendar year |
 
-The default view. Each data point represents one calendar month.
+Screens offer your data's own grain and anything coarser.
 
-- Most granular view — best for operational monitoring
-- Shows the most recent trends and month-over-month changes
-- Used by Pulse Intelligence for its analysis
-- Recommended for: Overview, Pulse Intelligence
+## Uploading at any grain
 
-## Quarterly
+You can upload at any grain.
 
-Groups months into standard calendar quarters (Q1: Jan–Mar, Q2: Apr–Jun, Q3: Jul–Sep, Q4: Oct–Dec).
+- A valid `period_type` on a row (`daily`, `weekly`, `monthly`, `quarterly` or `annual`) wins.
+- Otherwise Senzo detects the grain from the gaps between dates: 1 day → daily, 6–8 days → weekly, 27–32 days → monthly, 85–95 days → quarterly.
+- When it can't tell, it assumes Monthly.
 
-- Smooths out month-to-month noise
-- Better for identifying seasonal patterns
-- Recommended for: Metrics Explorer trend analysis, board reporting
+Rows are keyed by date, unit, provider type and period type.
 
-## Annual
+## Rolling up to a coarser period
 
-Aggregates all months within a calendar year into a single data point.
+- Headcount, positions, filled FTE, vacant FTE and vacancies are averaged over the rows in the period (per unit and provider type), then added up.
+- Hours, inflow, outflow and transfers are summed.
+- Rates are recalculated from the totals, never averaged.
 
-- Highest level view — best for strategic planning and year-over-year comparison
-- Labor costs in Annual view are annualized estimates
-- Recommended for: Cost Analytics, Report Builder, Forecast planning
+See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated).
 
-## How aggregation works by period type
+## Headline figures
 
-| Metric type | Monthly | Quarterly | Annual |
-|---|---|---|---|
-| Headcount, FTE, positions | Last month in period | Last month in period | Last month in period |
-| Hours (worked, OT, agency, absence) | Month total | Quarter sum | Year sum |
-| Inflow / Outflow | Month count | Quarter sum | Year sum |
-| Rates (OT%, vacancy%, absence%) | Recalculated from period totals | Recalculated from quarter totals | Recalculated from year totals |
+Headline figures use the last complete period. When the latest period is only partly loaded, the [Overview](/features/overview) says "Headline figures reflect `<Month Year>`".
 
-## Where period type is selected
+## Where you choose a period
 
-- **Overview** — Monthly / Annual toggle in the top right
-- **Metrics Explorer** — "View by" selector: Monthly / Quarterly / Annual
-- **Labor Cost Analytics** — Monthly / Annual toggle
-- **Report Builder** — Granularity selector in the config panel
+| Page | Control |
+|---|---|
+| [Overview](/features/overview), [Cost Analytics](/features/cost-analytics) | Period selector |
+| [Metrics Explorer](/features/metrics-explorer) | View By |
+| [Report Builder](/features/report-builder) | Granularity (Monthly, Quarterly or Annual) |
 
-## Period type and data upload
+The Annual view shows calendar-year totals, not annualised estimates.
 
-Data is uploaded at the **monthly** level — one row per month per unit/provider type combination. Senzo calculates quarterly and annual views by aggregating the underlying monthly records. You do not need to upload data in quarterly or annual format.
+Some pages use a fixed window:
 
-<Note>
-  If your organization tracks data quarterly rather than monthly, upload one row per quarter per unit/provider type. Senzo will treat each row as a single period and quarterly/annual views will aggregate accordingly.
-</Note>
+- [Pulse Intelligence](/features/pulse-intelligence) uses the last 3 complete months.
+- [Workforce Stress Indicators](/features/workforce-stress-indicators) and Cost Analytics trends use the 12 months up to your latest data.
+
+## Calendar and fiscal years
+
+Senzo's quarters and years are calendar periods. Only Report Builder's "Last FY" preset uses an April–March fiscal year.

@@ -1,71 +1,70 @@
 ---
 title: Dimension Filters
-description: Filtering workforce data by facility, unit, sector, and provider type
+description: Facilities, units, sectors, provider types and provider categories, and where you can filter by them
 ---
 
 # Dimension Filters
 
-Senzo organizes workforce data across four dimensions. Filtering by these dimensions lets you drill from system-wide totals down to the specific unit or role where a problem is occurring.
+Each row of workforce data is for one unit and one provider type on one date (and period type).
 
-## The four dimensions
+## How the dimensions fit together
 
-### Facility
-A physical site or campus within your organization. Examples: Main Campus, North Tower, West Wing, Community Clinic.
+- Organization → Facility → Unit. Each unit belongs to one facility and may have a Sector.
+- Each provider type belongs to one Provider Category.
 
-Facilities are configured in **Settings → Organization Setup → Facilities**.
+## Provider Category
 
-### Unit
-A clinical department or functional team within a facility. Examples: Emergency Department, ICU, Cardiology, Operating Room, Medical-Surgical 3 East.
+Set on provider types. Values: Nursing, Support, Physicians, Allied Health, Pharmacy, Diagnostics, Emergency Services.
 
-Units are assigned to a facility in Settings. Each unit belongs to one facility and one sector.
+## Sector
 
-### Sector
-A clinical grouping of units. Examples: Nursing, Allied Health, Diagnostics, Pharmacy, Physicians, Emergency Services.
+Optional, set on units. It describes where care is delivered. There are 15 values:
 
-Sectors are assigned at the unit level in Settings. They allow you to roll up data across similar departments — for example, viewing all Nursing units together regardless of which facility they're in.
+- Primary Care
+- Acute & Inpatient
+- Community-Based Mental Health
+- Home Care Services
+- Long Term Care
+- Hospice / Palliative / End of Life Care
+- Diagnostic Imaging & Laboratories
+- Surgical and Specialized Services
+- Emergency Medical Services (EMS)
+- Emergency Department
+- Rehabilitative Care
+- Cancer Care
+- Reproductive Care
+- Child Youth & Family Services
+- Infection Prevention and Control
 
-### Provider Type
-A staff role or category. Examples: Registered Nurse, Licensed Practical Nurse, Health Care Aide, Pharmacist, Medical Doctor.
+<Note>
+Sector and Provider Category are different things. Sector is about the unit; Provider Category is about the provider type. Nursing and Allied Health, for example, are provider categories, not sectors.
+</Note>
 
-Provider types are configured in **Settings → Organization Setup → Provider Types**.
+## Setting them up
 
-## How dimensions interact
+Admins set these up in Settings:
 
-The dimensions are hierarchical for facilities and units:
+- **Organizational Structure**: Facilities and Units. A unit needs a facility, a code and a name; Sector is optional.
+- **Staff Configuration**: Provider Types.
 
-```
-Organization
-└── Facility
-    └── Unit (belongs to a Sector)
-        └── Provider Type
-```
+Admins and Analysts can also upload an Organization Config file in [Upload Data](/features/upload-data).
 
-A single unit can have multiple provider types. A single facility can have multiple units across multiple sectors.
+## How uploaded rows are matched
 
-## Where filters appear
+Uploaded rows are matched by code (`facility_code`, `unit_code`, `provider_type_code`), ignoring upper and lower case. Names are labels only and are never matched.
 
-| Section | Available filters |
+## Filters by page
+
+| Page | Filters |
 |---|---|
-| Metrics Explorer | Sector, Facility, Unit, Provider Type, Expand By |
-| Report Builder | Facility, Unit, Sector, Provider Type |
-| Data Explorer | Facility, Unit, Provider Type |
-| Pulse Intelligence | Sector, Unit (in output breakdown) |
-| Cost Analytics | Facility, Sector, Provider Type |
+| [Metrics Explorer](/features/metrics-explorer) | Provider Categories, Facilities, Unit Sectors, Units, Provider Types; plus Expand By (Provider Type, Unit, Provider Category, Facility, Unit Sector) |
+| [Report Builder](/features/report-builder) | Facilities, Units, Provider Categories, Unit Sectors, Provider Types |
+| [Data Explorer](/features/data-explorer) | Facility, Unit, Provider Type |
 
-## Expand By
+The Overview, Pulse Intelligence and Cost Analytics have no dimension filters. They show breakdowns instead:
 
-The Metrics Explorer has an additional **Expand By** dimension that splits a single metric into separate lines per dimension value. For example, selecting Expand By: Provider Type on the Headcount metric produces one trend line per provider type on the same chart.
-
-## Setting up your dimensions
-
-Before uploading data, configure your dimensions in **Settings → Organization Setup** (Admins only; Analysts can upload an Organization Config file in **Upload Data** instead):
-
-1. Add **Facilities** — your physical sites
-2. Add **Units** — assign each to a facility and sector
-3. Add **Provider Types** — the roles you track
-
-The codes you configure here must match the `facility_code`, `unit_code` and `provider_type_code` values in your uploaded files; upper or lower case doesn't matter.
-
-<Tip>
-  Use consistent naming conventions across your organization. Abbreviations and casing differences (e.g. "ICU" vs "Intensive Care Unit" vs "intensive care unit") will cause unit matching failures during upload.
-</Tip>
+| Page | Breaks down by |
+|---|---|
+| [Overview](/features/overview) | Facility, sector, provider category, provider type |
+| [Pulse Intelligence](/features/pulse-intelligence) | Unit, provider category |
+| [Cost Analytics](/features/cost-analytics) | Facility, provider category, provider type |
