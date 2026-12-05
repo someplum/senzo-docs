@@ -12,7 +12,7 @@ Senzo follows a simple three-stage flow: **ingest → process → surface**.
 ```
 Your source data                Senzo                        Your team
 ─────────────────    ─────────────────────────────    ─────────────────────
-CSV / Excel files ──► AI schema detection         ──► Overview dashboard
+CSV files         ──► Column matching (you confirm) ──► Overview dashboard
                   ──► Validation & quality check  ──► Pulse Intelligence
                   ──► Aggregation by period        ──► Metrics Explorer
                   ──► Metric calculation           ──► Report Builder
@@ -22,59 +22,65 @@ CSV / Excel files ──► AI schema detection         ──► Overview dashb
 
 ## Stage 1 — Ingest
 
-Upload your workforce data as a CSV or Excel file. Senzo's AI-powered upload wizard:
+Upload your workforce data as a CSV file in **Upload Data** (Admins and Analysts). There is no live connection to HRIS, payroll or scheduling systems. The upload wizard:
 
-1. Detects your file's column structure automatically — even if it doesn't match the standard template
-2. Proposes a mapping from your columns to Senzo's schema with confidence scores
-3. Normalizes structural issues (wide format, date format variants, summary rows, blank rows)
-4. Validates required fields before import
-5. Checks for overlapping periods with existing data
+1. Suggests how your columns match Senzo's fields if the names differ, using AI only when it can't match them itself
+2. Asks you to confirm the matches before anything is imported
+3. Matches rows by code to your configured facilities, units and provider types
+4. Points out total rows, extra header rows or dates laid out as columns so you can fix them, and ignores blank rows
+5. Validates required fields before import
+6. Warns you if the file overlaps data already stored
 
 <Info>
-  You don't need to reformat your data before uploading. Senzo handles non-standard schemas, different date formats, and wide-format files automatically.
+  Senzo doesn't change your file. Dates must be YYYY-MM-DD and numbers plain, and you confirm the column matches before import. See [File Structure Checks](/data-ingestion/handling-structural-issues).
 </Info>
 
 ## Stage 2 — Process
 
 Once data is uploaded, Senzo:
 
-- **Aggregates** metrics by period (monthly, quarterly, or annual), facility, unit, sector, and provider type
+- **Aggregates** metrics by period (daily, weekly, monthly, quarterly or annual — see [Period Types](/core-concepts/period-types)), facility, unit, sector, and provider type
 - **Calculates** derived metrics including vacancy rate, overtime rate, absence rate, FTE fill rate, net flow, and cost per FTE
 - **Evaluates** each metric against Senzo's standard thresholds to identify risks
 - **Scores** units using the Burnout Risk Index composite model
-- **Runs** Pulse Intelligence — a rule-based analysis that synthesizes all metrics into a structured workforce brief
+
+Pulse Intelligence is not part of this processing. It runs only when someone clicks **Run Pulse Now** (later **Re-run Pulse**).
+
+Alert rules are checked by a daily job at 12:00 UTC, not at upload.
 
 ## Stage 3 — Surface
 
-Processed data becomes continuously available across every section of the platform:
+Processed data becomes available across every section of the platform:
 
 - **Overview** — the current state of your workforce in a single view
 - **Pulse Intelligence** — warnings, strengths, and recommended actions
-- **Workforce Stress Indicators** — operational signals correlated with burnout risk
+- **Workforce Stress Indicators** — overtime, absence, turnover and agency signals and the Burnout Risk Index, from workforce data only (not a clinical or survey measure)
 - **Metrics Explorer** — longitudinal trend analysis across any metric and dimension
 - **Cost Analytics** — labor cost drivers and turnover cost modeling
 - **Report Builder** — custom report composition and export
 
 ## Update frequency
 
-Senzo updates when you upload new data. There is no automatic data connection — data is uploaded manually or via scheduled file delivery. Most organizations upload monthly workforce metrics at the start of each month.
+Senzo updates only when you upload new data. Data gets in only as CSV files uploaded in **Upload Data**; there is no live connection to your systems and no scheduled file delivery. Screens show your data as of the latest upload.
 
-<Tip>
-  Uploading data for overlapping periods is handled automatically. Senzo detects the overlap and asks whether to update existing records, add new ones, or skip.
-</Tip>
+<Warning>
+  If a file overlaps data already stored, the Confirm & Import step says: "This file overlaps with existing data. Importing will update N existing records … Previous values will be replaced. This cannot be undone." Choose **Cancel** or **Import anyway**. A file that overlaps stored rows and has template columns missing or blank is blocked.
+</Warning>
 
 ## Data model
 
-Senzo's core data model is built around **workforce metrics by period, unit, and provider type**. Each row of data represents a specific combination of:
+Senzo's core data model is built around **workforce metrics by date, unit, provider type and period type**. Each row of data is one combination of:
 
 | Dimension | Example values |
 |---|---|
-| Period | February 2026 |
-| Facility | Main Campus |
+| Date | 2026-02-01 |
 | Unit | Emergency Department |
 | Provider Type | Registered Nurse |
+| Period type | Monthly |
 
-Each row carries the metric values for that combination: headcount, positions, FTE, vacancy, inflow, outflow, worked hours, overtime hours, agency hours, absence hours.
+The facility comes from the unit.
+
+Each row carries the metric values for that combination: headcount, positions, filled FTE, vacancies, vacant FTE, inflow and outflow (headcount and FTE), and worked, overtime, agency, absence and scheduled hours. See [Standard Template](/data-ingestion/standard-template).
 
 ## Next steps
 
