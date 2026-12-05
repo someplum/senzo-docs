@@ -39,11 +39,11 @@ Senzo counts empty hours cells, `vacant_fte` and `vacancies` as 0, so a missing 
 
 ### Why does the aggregated OT rate look different from the unit-level rates?
 
-Because Senzo correctly uses weighted averaging rather than simple averaging. The aggregated rate is recalculated from the sum of overtime hours and worked hours — not the average of individual unit rates. This is the mathematically correct approach. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for details.
+Because the aggregated rate is recalculated as total overtime hours ÷ (total worked hours + total overtime hours), not averaged across units. Larger units therefore weigh more. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for details.
 
 ### Can I see historical data going back further than what I've uploaded?
 
-You can upload any history. Pulse Intelligence, Workforce Stress, Cost Analytics and the Overview's drill-down pages (**Workforce Analysis**, **Vacancy Analysis**, **Overtime Analysis**, **Absence Analysis**, **Movement Analysis**) use the 12 months up to your latest data. The Overview trend has ranges up to **All**, and Metrics Explorer covers everything uploaded.
+You can upload any history. Pulse Intelligence uses the last 3 complete months up to your latest data. Workforce Stress, Cost Analytics and the Overview's drill-down pages (**Workforce Analysis**, **Vacancy Analysis**, **Overtime Analysis**, **Absence Analysis**, **Movement Analysis**) use the 12 months up to your latest data. The Overview trend has ranges up to **All**, and Metrics Explorer covers everything uploaded.
 
 ---
 
@@ -51,7 +51,7 @@ You can upload any history. Pulse Intelligence, Workforce Stress, Cost Analytics
 
 ### How does Pulse Intelligence decide what to flag as a warning?
 
-Pulse Intelligence compares each metric against Senzo's standard thresholds. Metrics exceeding a warning or critical threshold generate findings. It also looks for compounding signals — units where multiple metrics are elevated simultaneously — which generate wellbeing risk flags. See [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts) for the threshold defaults.
+Pulse Intelligence compares each metric against Senzo's standard thresholds. Metrics exceeding a warning or critical threshold generate findings. Its Wellbeing Risks are the units at High or Moderate risk on the Burnout Risk Index. See [Thresholds and Alert Rules](/core-concepts/thresholds-and-alerts) for the threshold defaults.
 
 ### Do alert rules change what Pulse Intelligence flags?
 
@@ -71,11 +71,11 @@ Only users Senzo adds to your organization can see your data; users at other org
 
 ### Can I export data from Senzo?
 
-Yes. The Report Builder supports PDF and CSV export. The Metrics Explorer has an Export button. Data Explorer data can be browsed and downloaded. Pulse Intelligence reports can be exported as PDF.
+Yes. Report Builder exports CSV and PDF, Metrics Explorer exports CSV, and Pulse Intelligence exports CSV (`pulse-intelligence-YYYY-MM-DD.csv`). The Overview's **Download board pack** gives a PDF, and **Download error report** in Upload Data gives a CSV of skipped rows. Data Explorer has no export.
 
 ### How do I add a new facility or unit?
 
-An Admin adds it in **Settings → Organization Setup**, or an Analyst uploads an Organization Config file in **Upload Data**. Once added, it will be available for use in uploads and will appear in the dimension filters across the platform.
+An Admin adds it in **Settings → Organizational Structure**, or an Admin or Analyst uploads an Organization Config file in **Upload Data**. Once added, it will be available for use in uploads and will appear in the dimension filters across the platform.
 
 ### What happens if I upload data with a unit code that isn't configured?
 

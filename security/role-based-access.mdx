@@ -5,17 +5,19 @@ description: User roles, permissions, and access management in Senzo
 
 # Role-Based Access Control
 
-Senzo uses role-based access control (RBAC) to ensure users can access the features and data appropriate for their responsibilities.
+Senzo uses role-based access control (RBAC). Roles decide what people can do; every role sees all of the organization's data.
 
 ## User roles
 
 ### Admin
 
 Full platform access. Admins can:
-- View all dashboards, reports, and intelligence features
-- Upload and manage workforce data
-- Configure settings (facilities, units, provider types)
-- Manage alert rules
+- View every Pulse page, run Pulse Intelligence, use Ask Senzo and export
+- Upload data, including Organization Config files
+- Edit records in Data Explorer
+- Acknowledge and resolve alerts
+- Configure Settings: organization details, Organizational Structure (facilities and units) and Staff Configuration (provider types)
+- Manage alert rules in the alert rule editor
 
 **Alert Rules** and **Settings** appear in the sidebar for Admins only.
 
@@ -24,20 +26,25 @@ Recommended for: VP Workforce, Director of HR, system administrators
 ### Analyst
 
 Analysts can:
-- View all dashboards, reports, and intelligence features
-- Upload workforce data and edit organization configuration
-- Export data and reports
-- Run Pulse Intelligence
+- View every Pulse page, run Pulse Intelligence, use Ask Senzo and export
+- Upload data, including Organization Config files
+- Edit records in Data Explorer
+- Acknowledge and resolve alerts
 
 Analysts cannot manage alert rules. The **Settings** and **Alert Rules** sidebar entries are not shown to them. Opening Settings directly shows an access notice. Opening Alert Rules shows the alerts, which Analysts can acknowledge and resolve, but not the rule editor. Analysts can add facilities, units and provider types by uploading an Organization Config file in **Upload Data**.
 
-Recommended for: Workforce analysts, finance directors, CNOs who need full visibility
+Recommended for: Workforce analysts, finance directors, CNOs
 
 ### Viewer
 
-Read-only access. Viewers can view the monitoring, analysis and reporting sections — including the Overview dashboard, Pulse Intelligence, Metrics Explorer, Cost Analytics, Data Explorer and Report Builder.
+Viewers can:
+- View every Pulse page
+- Run Pulse Intelligence
+- Use Ask Senzo
+- Export: Report Builder (CSV and PDF), Metrics Explorer (CSV), Pulse Intelligence (CSV) and the Overview's board pack (PDF)
+- See alerts on the Alert Rules page
 
-Viewers cannot upload data or change configuration. **Upload Data**, **Alert Rules** and **Settings** are not shown to them. Opening Upload Data or Settings directly shows an access notice; Alert Rules shows the alerts without the option to acknowledge, resolve or change rules.
+Viewers cannot upload data, edit records in Data Explorer or change configuration. **Upload Data**, **Alert Rules** and **Settings** are not shown to them. Opening Upload Data or Settings directly shows an access notice; Alert Rules shows the alerts without the option to acknowledge, resolve or change rules.
 
 Recommended for: Senior executives who need a read-only view
 
@@ -49,7 +56,7 @@ Email info@senzohq.com to add someone, change a role, or revoke access. See [Inv
 
 ## Organization isolation
 
-Users are scoped to a single organization. A user cannot access data from another organization unless Senzo also adds them to that organization.
+Users see only the organizations Senzo has added them to, which can be more than one. Any signed-in user can also open Senzo's read-only Sample Hospital, which holds demo data. Senzo staff with the Super Admin role can see all organizations (see [Super Admin](#super-admin)).
 
 There is no cross-organization visibility for any user role — including Admin.
 
