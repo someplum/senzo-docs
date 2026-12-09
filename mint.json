@@ -78,6 +78,12 @@
       "group": "Feature Guides",
       "pages": [
         "features/overview",
+        "features/workforce-analysis",
+        "features/vacancy-analysis",
+        "features/overtime-analysis",
+        "features/absence-analysis",
+        "features/movement-analysis",
+        "features/board-pack",
         "features/pulse-intelligence",
         "features/workforce-stress-indicators",
         "features/metrics-explorer",
