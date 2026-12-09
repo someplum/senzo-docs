@@ -1,0 +1,59 @@
+---
+title: Movement Analysis
+description: Inflow and outflow by category, and net FTE movement by month
+---
+
+# Movement Analysis
+
+Movement Analysis is one of the Overview's drill-down pages, at `/<org>/pulse/movement`. Its header reads "Movement Analysis — Inflow + outflow broken down by category — auditable view of who's joining, leaving, transferring".
+
+## Opening the page
+
+The page isn't in the sidebar. Open it from the Movement tiles on the [Overview](/features/overview). Every signed-in user who can open the organization can open it, including on the Sample Hospital.
+
+The page shows:
+
+- the same "Data through `<date>`" banner as the Overview
+- a "Back to Overview" link
+- an **Open in Metrics Explorer** button, which opens [Metrics Explorer](/features/metrics-explorer) with its defaults. Nothing is pre-selected.
+
+## Columns this page reads
+
+This page reads only the six category columns of the workforce file, each as `_fte` and `_headcount`:
+
+| Direction | Columns |
+|---|---|
+| Inflow | `new_hires_`, `transfer_in_`, `return_from_leave_` |
+| Outflow | `attrition_`, `transfer_out_`, `on_leave_` |
+
+It does not read the `inflow_fte`, `inflow_headcount`, `outflow_fte` and `outflow_headcount` totals. See [Standard Template](/data-ingestion/standard-template) for the columns.
+
+<Warning>
+If your uploads carry only the totals, every figure on this page is 0.0, even though the Overview's Movement tiles show your inflow and outflow rates.
+</Warning>
+
+## Inflow Breakdown
+
+- **Inflow by Category** chart ("12-month history"): stacked monthly bars of New Hires, Transfers In and Return from Leave, in FTE, over the 12 months up to your latest data.
+- Three cards: **New Hires**, **Transfers In** and **Return from Leave**. Each shows "X FTE" with "N headcount · `<Month Year>`" for the last complete month.
+
+## Outflow Breakdown
+
+- **Outflow by Category** chart ("12-month history"): stacked monthly bars of Attrition, Transfers Out and On Leave, in FTE, over the same 12 months.
+- Three cards: **Attrition**, **Transfers Out** and **On Leave**, each with "X FTE" and "N headcount · `<Month Year>`" for the last complete month.
+
+## Net Flow
+
+The section is subtitled "inflow − outflow, by month. Negative values mean more FTEs left than joined."
+
+On this page, net flow = the three inflow categories − the three outflow categories, in FTE.
+
+- **Net FTE Movement**: a bar chart, green for a positive month and red for a negative one.
+- **Net Flow This Month**: "+X FTE" and the month.
+- **Best Month (12-mo)** and **Worst Month (12-mo)**.
+
+On all three charts, a trailing month your data doesn't fully cover gets a "*" on its label. Hovering it shows "Partial period — N days of data, not directly comparable".
+
+## How the figures are calculated
+
+This page uses the stored rows directly. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for the formulas, and [Workforce Flow](/metrics-reference/workforce-flow) for the inflow and outflow metrics.

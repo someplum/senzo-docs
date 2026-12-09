@@ -1,0 +1,69 @@
+---
+title: Workforce Analysis
+description: Headcount, FTE, positions and fill rate, with a 12-month trend and breakdowns by facility, provider type and unit
+---
+
+# Workforce Analysis
+
+Workforce Analysis is one of the Overview's drill-down pages, at `/<org>/pulse/workforce`. Its header reads "Workforce Analysis — Detailed breakdown of workforce composition".
+
+## Opening the page
+
+The page isn't in the sidebar. Open it from the Total Workforce or FTE per Headcount tile on the [Overview](/features/overview). Every signed-in user who can open the organization can open it, including on the Sample Hospital.
+
+The page shows:
+
+- the same "Data through `<date>`" banner as the Overview
+- a "Back to Overview" link
+- an **Open in Metrics Explorer** button, which opens [Metrics Explorer](/features/metrics-explorer) with its defaults. Nothing is pre-selected.
+
+The tiles and the breakdown tables show the last complete period, the same period as the Overview's headline figures.
+
+## Tiles
+
+| Tile | Shows |
+|---|---|
+| **Total Headcount** | Headcount, with the change vs last month as a count and a percentage. A rise is shown green. |
+| **Total FTE** | "full-time equivalent": filled FTE. |
+| **Budgeted Positions** | "N vacant" is the vacancies column, not vacant FTE. |
+| **Fill Rate** | "of positions filled". Fill Rate = 100% − FTE vacancy rate, so it is FTE-based. |
+
+The first tile's "vs last month" line compares the last two complete months of the monthly series.
+
+Fill Rate colours:
+
+| Colour | Fill Rate |
+|---|---|
+| Green | 90% or more |
+| Teal | From 75% |
+| Red | Below 75% |
+
+## Workforce Trend (12 Months)
+
+A line chart of Positions (dashed), Headcount and FTE by month, over the 12 months up to your latest data.
+
+Each month's value is the average of that month's daily organization totals. A month holding only a few days of data therefore looks like a full month. A trailing month your data doesn't fully cover is marked with a hatched band; hovering it shows "Partial period — N days of data, not directly comparable".
+
+## FTE per Headcount
+
+The section is subtitled "filled FTE ÷ headcount — proxy for part-time intensity". It has:
+
+- a **12-Month Trend** chart, to 2 decimals
+- **By Facility**, **By Provider Type** and **By Unit** cards, each listing the top 5 by value for the last complete month
+
+## Breakdown tables
+
+There are three tables: **By Facility**, **By Provider Type** and **By Unit**. In the unit table, the unit's facility is shown under its name. Each heading shows its row count.
+
+| Column | Shows |
+|---|---|
+| Name | The facility, provider type or unit |
+| HC | Headcount |
+| FTE | Filled FTE, to 1 decimal |
+
+- Rows are sorted by headcount, highest first.
+- All rows are listed. A row needs headcount above 0; a facility, provider type or unit with no data in the period is left out.
+
+## How the figures are calculated
+
+This page uses the stored rows directly. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for the formulas, and [Workforce Composition](/metrics-reference/workforce-composition) and [Vacancy Metrics](/metrics-reference/vacancy-metrics) for the metrics on this page.

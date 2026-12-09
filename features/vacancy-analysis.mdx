@@ -1,0 +1,69 @@
+---
+title: Vacancy Analysis
+description: The FTE vacancy rate, its 12-month trend and the vacancy breakdown by facility, provider type and unit
+---
+
+# Vacancy Analysis
+
+Vacancy Analysis is one of the Overview's drill-down pages, at `/<org>/pulse/vacancy`. Its header reads "Vacancy Analysis — Detailed breakdown of unfilled positions".
+
+## Opening the page
+
+The page isn't in the sidebar. Open it from the Vacancy Rate tile on the [Overview](/features/overview). Every signed-in user who can open the organization can open it, including on the Sample Hospital.
+
+The page shows:
+
+- the same "Data through `<date>`" banner as the Overview
+- a "Back to Overview" link
+- an **Open in Metrics Explorer** button, which opens [Metrics Explorer](/features/metrics-explorer) with its defaults. Nothing is pre-selected.
+
+The tiles and the breakdown tables show the last complete period, the same period as the Overview's headline figures.
+
+## Tiles
+
+| Tile | Shows |
+|---|---|
+| **FTE Vacancy Rate** | Vacant FTE ÷ (filled FTE + vacant FTE), with the change vs last month |
+| **FTE Vacant** | "of N POS (X FTE)": positions and filled FTE |
+| **Current Headcount** | Headcount, with "X FTE" |
+| **Critical Areas (>25%)** | The number of facilities, units and provider types at 25% or more |
+
+The "vs last month" line compares the last two complete months of the monthly series. The change is in percentage points: 0.3 means 0.3 points, not 0.3 percent of the rate.
+
+FTE Vacancy Rate is red at 25% or more, teal from 15% and green below 15%.
+
+Critical Areas counts facilities, units and provider types together. The line under the number lists facilities and units only.
+
+## Vacancy Rate Trend
+
+The chart is subtitled "12-month history". It shows the monthly FTE vacancy rate over the 12 months up to your latest data, with two dashed lines: **Critical (20%)** and **Warning (8%)**.
+
+A trailing month your data doesn't fully cover gets a "*" on its label. Hovering it shows "Partial period — N days of data, not directly comparable".
+
+## Breakdown tabs
+
+The tabs are **By Facility**, **By Provider Type** and **By Unit**, with row counts in the tab labels.
+
+| Column | Shows |
+|---|---|
+| Name | The facility, provider type or unit |
+| Facility | The unit's facility (unit tab only) |
+| HC | Headcount |
+| POS | Positions |
+| FTE | Filled FTE |
+| FTE Vacant | Vacant FTE |
+| FTE Vac % | FTE vacancy rate |
+
+- Rows are sorted by FTE Vac %, highest first.
+- All rows are listed. A row needs positions above 0; a facility, provider type or unit with no data in the period is left out.
+
+| FTE Vac % | Colour |
+|---|---|
+| 25% or more | Red, with an alert icon |
+| From 15% | Teal |
+| From 10% | Lighter teal |
+| Below 10% | Green |
+
+## How the figures are calculated
+
+This page uses the stored rows directly. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for the formulas, and [Vacancy Metrics](/metrics-reference/vacancy-metrics) for the metrics on this page.

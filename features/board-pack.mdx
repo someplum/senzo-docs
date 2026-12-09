@@ -1,0 +1,68 @@
+---
+title: Board Pack
+description: The three-page PDF downloaded from the Overview
+---
+
+# Board Pack
+
+The board pack is a three-page PDF of the Overview's figures.
+
+## Downloading it
+
+**Download board pack** sits in the [Overview](/features/overview) header once the organization has data. Any signed-in user who can open the organization can use it, including on the Sample Hospital.
+
+- The PDF is built in your browser. The button reads "Generating…" meanwhile.
+- It saves as `<org-slug>-board-pack-<period>.pdf`, where `<period>` is the last complete period (for monthly data, `2026-02`, say).
+- It uses the period type currently selected on the Overview.
+
+## Every page
+
+Each page is headed:
+
+- "Senzo"
+- the organization's name
+- "Workforce Board Pack"
+- "Data through `<date>`"
+- "Period: `<last complete period>`"
+
+The foot of each page reads "Page N of 3".
+
+## Page 1
+
+**Key metrics — `<period>`**:
+
+| Metric | Shows |
+|---|---|
+| Total Workforce | Headcount, with "X FTE / Y positions" |
+| FTE per Headcount | "filled FTE / headcount" |
+| Vacancy Rate, OT Rate, Absence Rate | Each with "+x.x pp vs prior": the change vs the previous complete period |
+| Burnout Risk Index | The organization's score and level. See [Burnout Risk Index](/core-concepts/burnout-risk-index). |
+
+Then **Workforce trend — headcount & filled FTE**, a line chart.
+
+## Page 2
+
+- **Vacancy rate (%)** and **Overtime rate (%)** line charts.
+- **Units at risk (burnout / wellbeing)**: up to 6 units with their risk level and score, or "No units at High or Moderate risk."
+
+## Page 3
+
+- **Labour cost**: Total labour cost, Cost per FTE, OT % of cost, Agency % of cost, and the line "OT & agency spend ($X) is equivalent to approximately N FTE at average cost." This section is printed even when no hourly rates are configured; the figures are then $0. See [Cost Analytics](/features/cost-analytics) for the rates.
+- **Emerging risks**: up to 3 lines, "• `<unit>` — `<metric>` +x.xpp", or "No emerging risks in the recent window."
+- **Recommended actions**: the Overview's Top Actions (title, High or Medium, and the reason), or "No prioritised actions for this period."
+
+## Chart range
+
+The three charts cover the range the Overview loads for the selected period type, counted back from your latest data date, or less if your data starts later.
+
+| Period type | Range |
+|---|---|
+| Daily | 90 days |
+| Weekly | 728 days |
+| Monthly | About 3 years (1,095 days) |
+| Quarterly | 5 years |
+| Annual | 10 years |
+
+## Where the figures come from
+
+The figures are the same ones the Overview shows for that period: its tiles, trend, Wellbeing Alerts, Emerging Risks and Top Actions. See [Overview Dashboard](/features/overview).

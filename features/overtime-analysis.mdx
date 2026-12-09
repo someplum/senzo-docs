@@ -1,0 +1,67 @@
+---
+title: Overtime Analysis
+description: The OT rate, its 12-month trend and the overtime breakdown by facility, provider type and unit
+---
+
+# Overtime Analysis
+
+Overtime Analysis is one of the Overview's drill-down pages, at `/<org>/pulse/overtime`. Its header reads "Overtime Analysis — Detailed breakdown of overtime hours".
+
+## Opening the page
+
+The page isn't in the sidebar. Open it from the Overtime Rate tile on the [Overview](/features/overview). Every signed-in user who can open the organization can open it, including on the Sample Hospital.
+
+The page shows:
+
+- the same "Data through `<date>`" banner as the Overview
+- a "Back to Overview" link
+- an **Open in Metrics Explorer** button, which opens [Metrics Explorer](/features/metrics-explorer) with its defaults. Nothing is pre-selected.
+
+The tiles and the breakdown tables show the last complete period, the same period as the Overview's headline figures. Tiles that say "this period" mean that period.
+
+## Tiles
+
+| Tile | Shows |
+|---|---|
+| **Current OT Rate** | OT hours ÷ (worked hours + OT hours), with the change vs last month |
+| **OT Hours** | "this period" |
+| **Regular Hours Worked** | "total worked hours". Worked hours exclude overtime. |
+| **Critical Areas (>15%)** | The number of facilities, units and provider types at 15% or more |
+
+The "vs last month" line compares the last two complete months of the monthly series. The change is in percentage points: 0.3 means 0.3 points, not 0.3 percent of the rate.
+
+Current OT Rate is red at 15% or more, teal from 10% and green below 10%.
+
+Critical Areas counts facilities, units and provider types together. The line under the number lists facilities and units only.
+
+## Overtime Rate Trend
+
+The chart is subtitled "12-month history". It shows the monthly OT rate over the 12 months up to your latest data, with two dashed lines: **Critical (15%)** and **Warning (10%)**.
+
+A trailing month your data doesn't fully cover gets a "*" on its label. Hovering it shows "Partial period — N days of data, not directly comparable".
+
+## Breakdown tables
+
+There are three tables: **By Facility**, **By Provider Type** and **By Unit**. Each heading shows its row count.
+
+| Column | Shows |
+|---|---|
+| Name | The facility, provider type or unit |
+| Facility | The unit's facility (unit table only) |
+| OT Hrs | OT hours |
+| Worked | Worked hours |
+| Rate | OT rate |
+
+- Rows are sorted by rate, highest first.
+- All rows are listed. A row needs worked hours above 0; a facility, provider type or unit with no data in the period is left out.
+
+| Rate | Colour |
+|---|---|
+| 15% or more | Red, with an alert icon |
+| From 10% | Teal |
+| From 7% | Lighter teal |
+| Below 7% | Green |
+
+## How the figures are calculated
+
+This page uses the stored rows directly. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for the formulas, and [Overtime Metrics](/metrics-reference/overtime-metrics) for the metrics on this page.

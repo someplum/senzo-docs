@@ -1,0 +1,78 @@
+---
+title: Absence Analysis
+description: The absence rate, worked % of scheduled and the absence breakdown by facility, provider type and unit
+---
+
+# Absence Analysis
+
+Absence Analysis is one of the Overview's drill-down pages, at `/<org>/pulse/absence`. Its header reads "Absence Analysis — Detailed breakdown of absence hours".
+
+## Opening the page
+
+The page isn't in the sidebar. Open it from the Worked % of Scheduled or Absence Rate tile on the [Overview](/features/overview). Every signed-in user who can open the organization can open it, including on the Sample Hospital.
+
+The page shows:
+
+- the same "Data through `<date>`" banner as the Overview
+- a "Back to Overview" link
+- an **Open in Metrics Explorer** button, which opens [Metrics Explorer](/features/metrics-explorer) with its defaults. Nothing is pre-selected.
+
+The tiles and the breakdown tables show the last complete period, the same period as the Overview's headline figures. Tiles that say "this period" mean that period.
+
+<Note>
+Without `scheduled_hours` in your uploads, every rate on this page is 0.0% and the tables are empty.
+</Note>
+
+## Tiles
+
+| Tile | Shows |
+|---|---|
+| **Current Absence Rate** | Absence hours ÷ scheduled hours, with the change vs last month |
+| **Absence Hours** | "this period" |
+| **Scheduled Hours** | "total scheduled hours" |
+| **High Absence Areas (>12%)** | The number of facilities, units and provider types at 12% or more |
+
+The "vs last month" line compares the last two complete months of the monthly series. The change is in percentage points: 0.3 means 0.3 points, not 0.3 percent of the rate.
+
+Current Absence Rate is red at 12% or more, teal from 8% and green below 8%.
+
+High Absence Areas counts facilities, units and provider types together. The line under the number lists facilities and units only.
+
+## Absence Rate Trend (12 Months)
+
+The chart shows the monthly absence rate over the 12 months up to your latest data, with two dashed lines: **Warning (5%)** and **Critical (8%)**. These lines are Senzo's standard absence thresholds; the tiles and tables on this page colour at 8% and 12% instead. See [Thresholds & Alerts](/core-concepts/thresholds-and-alerts).
+
+A trailing month your data doesn't fully cover gets a "*" on its label. Hovering it shows "Partial period — N days of data, not directly comparable".
+
+## Worked % of Scheduled
+
+The section is subtitled "labor utilization — worked hours ÷ scheduled hours". It has:
+
+- a **12-Month Trend** chart, to 1 decimal
+- **By Facility**, **By Provider Type** and **By Unit** cards, each listing the top 5 by value for the last complete month, highest first
+
+## Breakdown tables
+
+There are three tables: **By Facility**, **By Provider Type** and **By Unit**. Each heading shows its row count.
+
+| Column | Shows |
+|---|---|
+| Name | The facility, provider type or unit |
+| Facility | The unit's facility (unit table only) |
+| Absence Hrs | Absence hours |
+| Scheduled Hrs | Scheduled hours |
+| Rate | Absence rate |
+
+- Rows are sorted by rate, highest first.
+- All rows are listed. A row needs scheduled hours above 0; a facility, provider type or unit with no data in the period is left out.
+
+| Rate | Colour |
+|---|---|
+| 12% or more | Red, with an alert icon |
+| From 8% | Teal |
+| From 5% | Lighter teal |
+| Below 5% | Green |
+
+## How the figures are calculated
+
+This page uses the stored rows directly. See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated) for the formulas, and [Absence Metrics](/metrics-reference/absence-metrics) and [Productivity Metrics](/metrics-reference/productivity-metrics) (Worked % of Scheduled) for the metrics on this page.
