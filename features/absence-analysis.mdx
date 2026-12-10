@@ -30,17 +30,17 @@ Without `scheduled_hours` in your uploads, every rate on this page is 0.0% and t
 | **Current Absence Rate** | Absence hours ÷ scheduled hours, with the change vs last month |
 | **Absence Hours** | "this period" |
 | **Scheduled Hours** | "total scheduled hours" |
-| **High Absence Areas (>12%)** | The number of facilities, units and provider types at 12% or more |
+| **High Absence Areas (≥10%)** | The number of facilities, units and provider types at 10% or more |
 
 The "vs last month" line compares the last two complete months of the monthly series. The change is in percentage points: 0.3 means 0.3 points, not 0.3 percent of the rate.
 
-Current Absence Rate is red at 12% or more, teal from 8% and green below 8%.
+Current Absence Rate is red at 10% or more, teal from 6% and green below 6% — the same thresholds as the Overview's Absence Rate tile.
 
-High Absence Areas counts facilities, units and provider types together. The line under the number lists facilities and units only.
+High Absence Areas counts facilities, units and provider types together; the line under the number gives the three counts.
 
 ## Absence Rate Trend (12 Months)
 
-The chart shows the monthly absence rate over the 12 months up to your latest data, with two dashed lines: **Warning (5%)** and **Critical (8%)**. These lines are Senzo's standard absence thresholds; the tiles and tables on this page colour at 8% and 12% instead. See [Thresholds & Alerts](/core-concepts/thresholds-and-alerts).
+The chart shows the monthly absence rate over the 12 months up to your latest data, with two dashed lines: **Warning (5%)** and **Critical (8%)**. These lines are Senzo's standard absence thresholds; the tiles and tables on this page colour at 6% and 10% instead, matching the Overview. See [Thresholds & Alerts](/core-concepts/thresholds-and-alerts).
 
 A trailing month your data doesn't fully cover gets a "*" on its label. Hovering it shows "Partial period — N days of data, not directly comparable".
 
@@ -68,10 +68,9 @@ There are three tables: **By Facility**, **By Provider Type** and **By Unit**. E
 
 | Rate | Colour |
 |---|---|
-| 12% or more | Red, with an alert icon |
-| From 8% | Teal |
-| From 5% | Lighter teal |
-| Below 5% | Green |
+| 10% or more | Red, with an alert icon |
+| From 6% | Teal |
+| Below 6% | Green |
 
 ## How the figures are calculated
 
