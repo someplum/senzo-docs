@@ -1,0 +1,82 @@
+---
+title: Quality & Safety
+description: HPPD compliance, nursing intensity and unit burnout risk for the last complete period
+---
+
+# Quality & Safety
+
+Quality & Safety is at `/<org>/pulse/quality-safety`, under **Monitor** in the sidebar. Every role can open it. The sidebar entry appears once the organization has unit-day metrics. It isn't offered on the Sample Hospital.
+
+The header reads "Quality & Safety — HPPD compliance, nursing intensity, and unit burnout risk for the last complete period." The page shows the same "Data through `<date>`" banner as the [Overview](/features/overview).
+
+## Unit-day metrics
+
+This page uses **unit-day metrics**, as do the NPP and NHPPD figures on [Unit Health](/features/unit-health) and in [Alert Rules](/features/alert-rules).
+
+- Senzo computes them only from **daily** workforce uploads, plus `census` workload rows for NPP and NHPPD. See [Productivity Metrics](/metrics-reference/productivity-metrics).
+- They're recomputed after each upload and by the daily job at 12:00 UTC.
+
+Organizations that upload monthly data have none, so the page shows "No unit-day quality metrics yet. Quality & Safety activates once daily unit metrics (census and nursing hours) are available for a complete period." The same message appears until a complete period has data.
+
+## Tiles
+
+| Tile | Shows |
+|---|---|
+| **HPPD Compliance** | The average compliance rate across units ("Average across all units") |
+| **Units at Risk** | "Below 75% HPPD achievement" |
+| **Below-Target Intensity** | Labelled "Units below HPPD target"; counts the units whose nursing-intensity status is High Risk |
+| **Burnout Risk** | "High/Moderate risk units" |
+
+## Target HPPD
+
+Target HPPD values are Senzo default targets, not published benchmarks; the page says so. A unit's target is matched on its code or name:
+
+| Unit code or name | Target HPPD |
+|---|---|
+| ICU or CCU | 15.9 |
+| ED, ER or EMERGENCY | 9.2 |
+| MED, SURG or MEDSURG | 6.9 |
+| Any other unit | 6.0 |
+
+Hovering a target shows its basis and effective date: "Source: Senzo placeholder (CA), source TBD · effective 2024-01-01" for the matched ones, and "Senzo default (no CA benchmark for this unit type)" for 6.0.
+
+## HPPD Compliance by Unit
+
+A bar chart of each unit's compliance rate over the last complete period:
+
+Compliance rate = average daily NHPPD ÷ target × 100
+
+| Legend | Compliance rate |
+|---|---|
+| Excellent | ≥90% |
+| Good | 75–89% |
+| Fair | 60–74% |
+| Needs Improvement | &lt;60% |
+
+**HPPD Compliance Details** lists Unit, Avg HPPD (2 decimals), Target HPPD, Compliance Rate, Days Compliant and Status, sorted by compliance rate, highest first. Days Compliant reads "n / N": days at or above target, of days with data.
+
+For example, for a daily-data organization in July 2026:
+
+| Unit | Avg HPPD | Target | Compliance | Days Compliant | Status |
+|---|---|---|---|---|---|
+| ICU | 19.04 | 15.9 | 119.8% | 31 / 31 | Excellent |
+| Emergency Department | 8.96 | 9.2 | 97.4% | 10 / 31 | Excellent |
+| Medical-Surgical | 5.95 | 6.9 | 86.2% | 0 / 31 | Good |
+
+## Nursing Intensity by Unit
+
+Subtitled "Average census and nursing hours per patient day (HPPD) for the period". Columns: Unit, Period, Avg Census, HPPD, Target, Status. Rows are sorted by unit name.
+
+| Status | HPPD |
+|---|---|
+| Compliant | At least 95% of target |
+| Monitor | From 85% of target |
+| High Risk | Below 85% of target |
+
+## Unit Burnout Risk
+
+Subtitled "Per-unit Burnout Risk Index from sustained overtime, absence, outflow, and agency signals". Each unit's [Burnout Risk Index](/core-concepts/burnout-risk-index) for the last complete period.
+
+Columns: Unit, Dominant Factor (Overtime, Absence, Outflow or Agency Dependency), OT %, Absence %, Risk Score and Risk Level. Rows are sorted by score, highest first.
+
+The footer reads "Low &lt; 34 · Moderate 34–66 · High ≥ 67".

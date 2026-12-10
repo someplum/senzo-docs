@@ -86,12 +86,17 @@
         "features/board-pack",
         "features/pulse-intelligence",
         "features/workforce-stress-indicators",
+        "features/unit-health",
+        "features/quality-safety",
+        "features/physician-risk",
         "features/metrics-explorer",
         "features/cost-analytics",
+        "features/workload-trends",
         "features/report-builder",
         "features/alert-rules",
         "features/data-explorer",
-        "features/upload-data"
+        "features/upload-data",
+        "features/activity-feed"
       ]
     },
     {

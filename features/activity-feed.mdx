@@ -1,0 +1,56 @@
+---
+title: Activity Feed
+description: The organization's log of platform activity, and the weekly digest email
+---
+
+# Activity Feed
+
+The Activity Feed is at `/<org>/notifications`, under **Activity**, pinned at the foot of the sidebar. Every role can open it. It isn't offered on the Sample Hospital.
+
+The header reads "Activity Feed — A log of platform activity for your organization — uploads, intelligence runs, and user changes." The sidebar entry shows your unread count, up to "99+".
+
+## The feed
+
+The feed lists the organization's latest 50 events, newest first.
+
+- Every member sees the same events. Read state is per person.
+- The header reads "N unread" or "All caught up", with **Mark all as read**.
+- Each row shows an icon for the event type, the message, a Warning or Error badge where one applies, the time ago, and a dot while unread.
+- With no events, the feed reads "No notifications yet".
+
+The feed doesn't say who performed an event.
+
+## Events
+
+- Data uploads completed or failed: "Uploaded `<file>`: `<N>` rows imported, `<M>` skipped" (or "row count not reported" when the database doesn't report one), and "Upload failed: `<file>`".
+- Uploads where PII columns were skipped.
+- Data exports and data clears made by Senzo staff.
+- Members added or removed, role changes ("Role changed from analyst to viewer") and product access changes.
+- Forecast scenarios created, cloned or deleted.
+- [Pulse Intelligence](/features/pulse-intelligence) runs: "Pulse Intelligence run: `<risk level>`, `<N>` findings".
+- [Report Builder](/features/report-builder) exports: "Report exported as CSV" or "Report exported as PDF".
+- [Data Explorer](/features/data-explorer) record edits: "Updated N metric records via inline edit". A partial save reads "Updated X of Y metric records via inline edit", with a Warning badge.
+
+Pulse Intelligence runs, Report Builder exports and Data Explorer edits have appeared since 2026-12-10.
+
+Not in the feed: Ask Senzo questions, sign-ins and Data Explorer loads.
+
+## Email preferences
+
+The **Email preferences** card is shown to members only. It has a **Weekly digest** switch: "A Monday email with headline metrics, emerging risks, and recommended actions."
+
+Admins and Analysts who haven't turned it on see a prompt card, "Get a weekly workforce digest by email", with a Dismiss control.
+
+## Weekly digest email
+
+- Sent every Monday at 13:00 UTC, the same email to each member who turned it on. The send goes to whoever has the switch on at that time.
+- Its figures use the Monthly period when your data allows it, otherwise your data's own grain.
+- Subject: "Senzo weekly digest — `<organization>` (`<period>`)".
+
+The email shows:
+
+- Total Workforce, Vacancy Rate, OT Rate, Absence Rate, Burnout Risk Index and OT + Agency Spend ("—" without hourly rates)
+- Recommended actions, Emerging risks and Active alerts
+- the links "View full dashboard →" and "Manage email preferences", which opens this page
+
+The figures are the [Overview](/features/overview)'s, the same ones as the [Board Pack](/features/board-pack).
