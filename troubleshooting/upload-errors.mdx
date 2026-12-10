@@ -137,7 +137,7 @@ Rows with problems are skipped; they never stop the import. **Review** and **Con
 
 ---
 
-### Duplicate of an earlier identical row
+### Identical to a later row in the file; the later row is kept
 
 **Cause:** A later row in the file is identical to this one. Senzo uses the later row and skips this one.
 
@@ -145,7 +145,7 @@ Rows with problems are skipped; they never stop the import. **Review** and **Con
 
 ---
 
-### Conflicts with an earlier row for the same unit, date and period
+### A later row for the same unit, date and period has different values; the later row is kept
 
 **Cause:** Two rows share unit, provider type, date and period type. Senzo uses the later row and skips the earlier one.
 
