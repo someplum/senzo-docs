@@ -1,0 +1,120 @@
+---
+title: Physician Risk
+description: The Specialty Risk Index (PSRI v2.4) — portfolio, scorer and model configuration
+---
+
+# Physician Risk
+
+Physician Risk is at `/<org>/pulse/physician-risk`, under **Monitor** in the sidebar. The page's help icon links here.
+
+The header reads "Physician Risk — Specialty Risk Index — rank physician specialties by their risk of supply disruption (PSRI v2.4), with a per-factor breakdown and configurable model."
+
+There are three tabs: **Portfolio**, **Scorer** and **Configuration**. The inputs are entered or imported here; nothing comes from workforce uploads.
+
+## Access
+
+Every role can open the page. The sidebar entry appears once a portfolio exists, and always for Admins and Analysts so they can create the first one. On the Sample Hospital the page is read-only.
+
+- **Admins and Analysts** (not on the Sample Hospital) can save specialties, import a CSV and change the configuration.
+- **Everyone else** sees the portfolio and can use the Scorer as a calculator, without the **Save to portfolio** button. They see the Configuration read-only, with the line "Admins and Analysts can change the configuration." The import card isn't shown to them.
+
+## Portfolio tab
+
+- **Portfolio Summary**: the number of specialties, a count per tier and "Last edited `<date>`".
+- **Import portfolio (CSV)**: see below.
+- The portfolio table.
+
+With no specialties the tab reads "No specialties yet — Add specialties or upload a portfolio to see them ranked by risk tier."
+
+### Importing a CSV
+
+**Template** downloads `psri-portfolio-template.csv` with the headers Name, Current FTE, FTE Utilization (%), Average Current Age, Average Age at Exit, Annual Inflow Rate (%), Annual Outflow Rate (%), Internal Pipeline (%), Demand CAGR (%), Supply CAGR (%), Y1 Supply Gap (%).
+
+- Headers are matched flexibly; a "Specialty" column also works as the name.
+- Blank cells score at neutral.
+- Re-importing a name updates that specialty in place.
+- Rows with no name, a non-numeric cell or a name already in the file are skipped.
+
+The import reports "Imported N, updated M", with ", K skipped" if the server rejected rows.
+
+### Portfolio table
+
+| Column | Shows |
+|---|---|
+| Specialty | The specialty name |
+| Risk Score | 1 decimal; "—" without Current FTE |
+| Tier | See [Tiers](#tiers) |
+| Supply & Age, Inflow & Outflow, Demand | The three category sub-scores, 0–100 |
+| Fragility | "+N.N" when the bonus applies, else "—" |
+
+Click a column heading to sort. The default is Risk Score, highest first.
+
+There is no delete button. A specialty is updated by saving the same name in the Scorer or re-importing it.
+
+## Scorer tab
+
+**Score a specialty** takes the Specialty name and ten inputs: Current FTE (FTE), FTE Utilization (%), Average Current Age (yrs), Average Age at Exit (yrs), Annual Inflow Rate (%), Annual Outflow Rate (%), Internal Pipeline (%), Demand CAGR (%), Supply CAGR (%) and Y1 Supply Gap (%).
+
+The buttons are **Save to portfolio** (adds the name, or updates it if it exists), **Load example** and **Clear**.
+
+The **Result** card shows:
+
+- the final score and tier, or "Enter Current FTE for a final score"
+- the line "Base `<n>` + `<n>` fragility · `<n>` of 10 factors at neutral"
+- the derived values Net flow (pp), Age pressure (%) and Demand−supply Δ (pp)
+- a Factor / Input / Score / Contribution table
+- the three fragility conditions with ticks: "Current FTE ≤ 20", "Inflow rate ≤ 5%", "Net flow ≤ 0pp"
+
+## The model
+
+Each of ten factors is scored from 0 (least risk) to 1 (most) within fixed bounds, clamped. An input that is blank scores 0.5 (neutral).
+
+Base score = Σ factor score × weight × 100. The default weights and bounds:
+
+| Factor | Weight | Input(s) and scoring |
+|---|---|---|
+| Current FTE | 0.08 | Current FTE; 100 FTE scores 0, 5 FTE scores 1 (smaller specialties are riskier) |
+| FTE Utilization | 0.08 | FTE Utilization; 65% scores 0, 110% scores 1 |
+| Age Pressure | 0.14 | Average Current Age ÷ Average Age at Exit × 100; 60% scores 0, 115% scores 1 |
+| Annual Inflow Rate | 0.09 | Inflow rate; 15% or more scores 0, 0% scores 1 |
+| Annual Outflow Rate | 0.09 | Outflow rate; 2% scores 0, 8% scores 1 |
+| Net Flow Rate | 0.14 | Inflow − outflow, in pp; +5 scores 0, −5 scores 1 |
+| Internal Supply % | 0.06 | Internal Pipeline; 100% scores 0, 0% scores 1 |
+| Demand CAGR | 0.11 | Demand CAGR; 1% scores 0, 4% scores 1 |
+| Demand-Supply Delta | 0.08 | Demand CAGR − Supply CAGR; 0 pp scores 0, 6 pp scores 1 |
+| Y1 Supply Gap % | 0.13 | Y1 Supply Gap; 0% scores 0, 10% scores 1 |
+
+| Category | Factors |
+|---|---|
+| Supply & Age | Current FTE, FTE Utilization, Age Pressure, Internal Supply % |
+| Inflow & Outflow | Annual Inflow Rate, Annual Outflow Rate, Net Flow Rate |
+| Demand | Demand CAGR, Demand-Supply Delta, Y1 Supply Gap % |
+
+Each category sub-score is its factors' weighted average × 100.
+
+### Fragility bonus
+
+When Current FTE ≤ 20, inflow rate ≤ 5% and net flow ≤ 0 pp, up to 6 points are added, scaled by how far Current FTE sits below 20 towards 10. A specialty with 10 FTE or fewer gets the full 6.
+
+Final score = base + bonus, capped at 100. There is no final score or tier without Current FTE.
+
+### Tiers
+
+| Tier | Final score | Label |
+|---|---|---|
+| Critical | ≥ 80 | "Immediate intervention required" |
+| High | ≥ 60 | "Urgent planning action within 12 months" |
+| Moderate | ≥ 40 | "Active monitoring and planned response" |
+| Low-Moderate | ≥ 20 | "Routine planning cycle" |
+| Low | Below 20 | "Maintain and monitor" |
+
+## Configuration tab
+
+The tab reads "Tune the model to your jurisdiction. Weights must sum to 1.00. Saving recomputes the Portfolio and Scorer." The configuration is per organization.
+
+- **Factor weights**: the ten weights. "Weights sum: x.xxx" must equal 1.00 to save.
+- **Fragility bonus**: Max bonus 6 pts, FTE floor 10 FTE, FTE ceiling 20 FTE, Inflow threshold 5%, Net-flow threshold 0 pp.
+- **Tier thresholds**: Critical ≥ 80, High ≥ 60, Moderate ≥ 40, Low-Moderate ≥ 20.
+- **Reset to defaults** restores the v2.4 values; click **Save configuration** to apply them.
+
+The scoring bounds in [The model](#the-model) can't be changed here.

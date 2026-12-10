@@ -1,0 +1,59 @@
+---
+title: Workload Trends
+description: Organization-wide daily census, occupancy, patient flow and ER volume
+---
+
+# Workload Trends
+
+Workload Trends is at `/<org>/pulse/workload`, under **Analyze** in the sidebar. Every role can open it. It isn't offered on the Sample Hospital.
+
+The header reads "Workload Trends — Organization-wide daily census, occupancy, patient flow, and ER volume for the last 60 days of data." The page shows the same "Data through `<date>`" banner as the [Overview](/features/overview).
+
+The page has no filters; it is organization-wide.
+
+## Data
+
+The page uses your workload rows, summed across units per day, for the 60 days ending on your latest workforce data date. See [Upload Data](/features/upload-data) for workload files.
+
+Workload types used:
+
+- `census`
+- `staffed_beds`
+- `admissions`
+- `discharges`
+- `transfers_in`
+- `transfers_out`
+- `er_visits`
+
+Other types (`patient_days`, `average_daily_census`, `visits`, `procedures`, `total_beds`) don't appear on this page.
+
+Without workload rows the page shows "No workload data available".
+
+## Tiles
+
+Over those days:
+
+- **Avg Daily Census**
+- **Total Admissions**
+- **Total Discharges**
+- **Total ER Visits**
+
+## Tabs
+
+### Census & Occupancy
+
+"Daily Census & Occupancy Rate": census on the left axis and occupancy % on the right axis.
+
+Occupancy = census ÷ staffed beds × 100, for each day. The chart's description shows "Avg occupancy: X%".
+
+### ADT Trends
+
+"Admissions, Discharges & Transfers": daily bars for Admissions, Discharges, Transfers In and Transfers Out.
+
+### ER Visits
+
+"Emergency Department Visit Volume".
+
+### Throughput
+
+"Net Patient Flow (Throughput)": admissions minus discharges per day.

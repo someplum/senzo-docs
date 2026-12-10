@@ -1,0 +1,80 @@
+---
+title: Unit Health
+description: Facility and unit scorecards, and the Unit Health Dashboard table
+---
+
+# Unit Health
+
+Unit Health is at `/<org>/pulse/unit-health`, under **Monitor** in the sidebar. Every role can open it. It isn't offered on the Sample Hospital.
+
+The page shows the same "Data through `<date>`" banner as the [Overview](/features/overview). It has two parts: **Scorecards** at the top, then the **Unit Health Dashboard** table.
+
+With no workforce data the page says "No workforce data yet. Upload data to see unit health."
+
+## Scorecards
+
+The heading reads "Facility and unit standing for `<Mon YYYY>`, the last complete period." A **Card view / Strip view** toggle sits beside it; your choice is remembered in your browser.
+
+- There is one card per facility, labelled with its code and the organization's name.
+- **Show N units in `<facility>`** opens the facility's unit cards, labelled with the unit's code and its facility's code. The button then reads **Hide N units in `<facility>`**.
+- Units with no facility are listed under "Units without a facility".
+
+### What a card shows
+
+- A status chip: **Healthy**, **Watch** or **Critical**. "Acknowledged" is added when every alert driving the status has been acknowledged.
+- The entity's Burnout Risk Index score (1 decimal), with the caption "Burnout risk — from overtime, absence, turnover and agency hours" and its level: "Low risk", "Moderate risk" or "High risk". See [Burnout Risk Index](/core-concepts/burnout-risk-index).
+- Four factor bars: **Vacancy**, **Overtime**, **Absence** and **NHPPD**.
+- **Vacant FTE**: "N of M authorized FTE", where authorized = filled + vacant FTE.
+- An **Absence · 12 mo** sparkline, labelled with its first and last month, with the note "Actuals only — no forecast configured." A partial trailing month adds "Partial period — N days of data, not directly comparable".
+
+### Status
+
+The same rule sets the status on the cards and in the table.
+
+| Condition | Status |
+|---|---|
+| Any open Critical alert for the unit | Critical |
+| Otherwise, any open Warning alert | Watch |
+| Otherwise, an overtime rate above 15% | Watch |
+| Otherwise | Healthy |
+
+Open means NEW or acknowledged (ACK) alerts from [Alert Rules](/features/alert-rules). A facility card takes its units' alerts.
+
+### Factor bars
+
+Each bar shows the value for the last complete period. A tick marks the benchmark; hovering it shows "Benchmark X% — `<source>`". These are the same Canadian benchmarks as the Overview tiles.
+
+| Bar colour | When |
+|---|---|
+| Green | The value is at least 10% better than the benchmark |
+| Red | The value is at least 10% worse than the benchmark |
+| Grey | Otherwise, or with no benchmark |
+
+- For NHPPD, the tick is the unit's own target (see [Quality & Safety](/features/quality-safety)). Facility cards have no NHPPD tick.
+- A hatched bar reads "unavailable for this period".
+- When the unit-day metrics end before the period does, NHPPD on the cards is withheld, and the heading adds "Workload data stops at `<date>`, before this period ends — NHPPD withheld rather than shown stale."
+
+### Card order
+
+Cards are ordered Critical, Watch, Healthy. Within a status, not-yet-acknowledged cards come first, then they are ordered by score.
+
+## Unit Health Dashboard
+
+The table is subtitled "Monitor the health and performance of all units" and lists active units. Its figures come from the unit-day metrics (see [Quality & Safety](/features/quality-safety)) for the latest data date and the 7 days before it.
+
+| Column | Shows |
+|---|---|
+| Unit | Name and code |
+| Facility | The unit's facility |
+| Status | The status rule above |
+| Avg NPP | Average of the days that have a value; "--" without census data |
+| Avg NHPPD | Average of the days that have a value; "--" without census data |
+| Avg OT% | The average daily overtime rate, with a red arrow above 15% |
+| Vacancy FTE | The unit's total on its latest date in the window |
+| Alerts | The count of open alerts |
+
+- Rows are sorted Critical, Watch, Healthy, not-yet-acknowledged first.
+- Organizations that upload monthly data see "--" in the metric columns, because unit-day metrics exist only for daily uploads.
+- With no rows, the table reads "No unit health data available".
+
+See [Productivity Metrics](/metrics-reference/productivity-metrics) for NPP and NHPPD.
