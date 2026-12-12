@@ -1,0 +1,64 @@
+---
+title: Home
+description: The page Senzo opens after you sign in, with your account and a summary card for each of your organizations
+---
+
+# Home
+
+Home is the first page you see after signing in. To come back to it from inside an organization, use **Home** in the top bar or in the account menu. Its address is `app.senzohq.com/select-product`.
+
+Everyone sees Home except Senzo staff, who go to the Admin Console.
+
+## Your account
+
+The top card shows:
+
+- your full name, or "No name set — add one in Profile Settings"
+- your email address
+- **Last sign-in**: the most recent sign-in to your account on any device, with its time zone. Times on Home are shown in Eastern time.
+- **Profile Settings**, where you change your name and password, and **Sign out**
+
+## Organization cards
+
+There is one card for each organization Senzo has added you to. Each card shows the organization's name, its address (for example `/metro-general`) and your role: Admin, Analyst or Viewer. **Open Pulse** opens the organization's [Overview](/features/overview). Without access to Pulse, the card says "No product access — contact info@senzohq.com" instead.
+
+### Headline figures
+
+| Tile | Shows |
+|---|---|
+| **Headcount** | Headcount |
+| **Vacancy rate** | FTE vacancy rate |
+| **OT rate** | Overtime rate |
+| **Absence rate** | Absence rate; "—" without scheduled hours |
+
+The tiles show the last complete period, named under them, for example "Last complete period: Feb 2026". They are the same figures as the Overview tiles for that period, and use the same colours:
+
+| Tile | Teal from | Red from |
+|---|---|---|
+| Vacancy rate | 10% | 20% |
+| OT rate | 10% | 15% |
+| Absence rate | 6% | 10% |
+
+Below the teal threshold a rate is green. See [Thresholds & Alerts](/core-concepts/thresholds-and-alerts).
+
+When there is data but no complete period yet, the tiles show "—" and the line under them reads "No complete period yet."
+
+### Status lines
+
+| Line | Shows |
+|---|---|
+| **Data through `<date>`** | The last day your data covers, as on the Pulse pages |
+| **Last upload `<date>` by `<name>`** | The most recent upload in the [Activity Feed](/features/activity-feed). The line is left out when there is none, and the name when Senzo can't show it |
+| **`<N>` open alerts** | Alerts not yet resolved; opens [Alert Rules](/features/alert-rules). "No open alerts" when there are none |
+| **Pulse Intelligence: `<risk level>` · `<date>`** | The risk level of the most recent [Pulse Intelligence](/features/pulse-intelligence) run in the Activity Feed, or "Pulse Intelligence not run yet" |
+| **`<N>` facilities · `<N>` units · `<N>` provider types** | What is set up for the organization |
+
+The figures can take up to five minutes to update after a change.
+
+### Organizations without data
+
+The card says "No workforce data yet." Admins and Analysts see **Upload data**, which opens [Upload Data](/features/upload-data). Viewers see "An Admin or Analyst can upload data."
+
+## No organization yet
+
+If Senzo hasn't added you to an organization, Home says "Senzo adds people to organizations: email info@senzohq.com." and offers **Explore a sample hospital**, a read-only demo organization.
