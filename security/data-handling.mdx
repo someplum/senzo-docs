@@ -10,14 +10,15 @@ description: How Senzo stores, processes, and protects your workforce data
 Senzo is hosted on two service providers:
 
 - **Supabase** — database and sign-in, on AWS in Canada (ca-central-1, Montréal)
-- **Vercel** — application servers, in the United States (Washington, D.C.)
+- **Vercel** — application servers, in Canada (Montréal)
 
 Supabase holds a SOC 2 Type II report, and Vercel a SOC 2 Type II attestation.
 
 ## Where your data is stored and processed
 
 - Senzo's database is in Canada.
-- Senzo's application servers, which handle every request that reads or changes your data, are in the United States.
+- Senzo's application servers, which handle every request that reads or changes your data, are in Canada.
+- Requests reach those servers through Vercel's global network. A sign-in check runs first, at a Vercel location near the user, which may be outside Canada. It reads the user's sign-in details, not your organization's data.
 - The AI features below send some data to Anthropic.
 - The weekly digest email, which contains your organization's metrics and alerts, is sent through Resend, an email delivery service.
 
