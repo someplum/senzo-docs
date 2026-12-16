@@ -1,6 +1,6 @@
 ---
 title: Home
-description: The page Senzo opens after you sign in, with your account and a summary card for each of your organizations
+description: The page Senzo opens after you sign in — your organization's headline figures, what needs attention, recent activity and shortcuts into Pulse
 ---
 
 # Home
@@ -9,55 +9,62 @@ Home is the first page you see after signing in. To come back to it from inside 
 
 Everyone sees Home except Senzo staff, who go to the Admin Console.
 
-## Your account
+Home shows one organization at a time. If Senzo has added you to several, tabs above the organization bar switch between them, in alphabetical order.
 
-The top card shows:
+## Header and greeting
 
-- your full name, or "No name set — add one in Profile Settings"
-- your email address
-- **Last sign-in**: the most recent sign-in to your account on any device. Times on Home are shown in your computer's time zone, with the zone named (for example "11 Dec 2026, 08:14 EST").
-- **Profile Settings**, where you change your name and password, and **Sign out**
+The top bar has **Docs**, the light/dark theme switch and the account menu, which opens from your email address. The menu shows your name (or "No name set"), your email, your **Last sign-in**, **Profile Settings** (where you change your name and password) and **Sign out**.
 
-## Organization cards
+The greeting ("Good morning", "Good afternoon" or "Good evening", with your first name) follows your computer's clock. Under it, **Last sign-in** is the most recent sign-in to your account on any device. Times on Home are shown in your computer's time zone, with the zone named (for example "11 Dec 2026, 08:14 EST").
 
-There is one card for each organization Senzo has added you to, in alphabetical order. Each card shows the organization's name, its address (for example `/metro-general`) and your role: Admin, Analyst or Viewer. **Open Pulse** opens the organization's [Overview](/features/overview). Without access to Pulse, the card says "No product access — contact info@senzohq.com" instead.
+## Organization bar
 
-### Headline figures
+The bar shows the organization's name and your role (Admin, Analyst or Viewer), then:
 
-| Tile | Shows |
-|---|---|
-| **Headcount** | Headcount |
-| **Vacancy rate** | FTE vacancy rate |
-| **OT rate** | Overtime rate |
-| **Absence rate** | Absence rate; "—" without scheduled hours |
-
-The tiles show the last complete period, named under them, for example "Last complete period: Feb 2026". They are the same figures as the Overview tiles for that period, and use the same colours:
-
-| Tile | Teal from | Red from |
-|---|---|---|
-| Vacancy rate | 10% | 20% |
-| OT rate | 10% | 15% |
-| Absence rate | 6% | 10% |
-
-Below the teal threshold a rate is green. See [Thresholds & Alerts](/core-concepts/thresholds-and-alerts).
-
-When there is data but no complete period yet, the tiles show "—" and the line under them reads "No complete period yet."
-
-### Status lines
-
-| Line | Shows |
+| Item | Shows |
 |---|---|
 | **Data through `<date>`** | The last day your data covers, as on the Pulse pages |
-| **Last upload `<date>` by `<name>`** | The most recent upload in the [Activity Feed](/features/activity-feed). The line is left out when there is none, and the name when Senzo can't show it |
-| **`<N>` open alerts** | Alerts not yet resolved; opens [Alert Rules](/features/alert-rules). "No open alerts" when there are none |
-| **Pulse Intelligence: `<risk level>` · `<date>`** | The risk level of the most recent [Pulse Intelligence](/features/pulse-intelligence) run in the Activity Feed, or "Pulse Intelligence not run yet" |
+| **Last complete period: `<period>`** | The period the headline figures describe, for example "Feb 2026" |
 | **`<N>` facilities · `<N>` units · `<N>` provider types** | What is set up for the organization |
+| **Last upload `<date>` by `<name>`** | The most recent upload in the [Activity Feed](/features/activity-feed). Left out when there is none, and the name when Senzo can't show it |
 
-The figures can take up to five minutes to update after a change.
+On the right: **Download board pack** (see [Board Pack](/features/board-pack)), **Upload data** for Admins and Analysts, and **Open Pulse**, which opens the organization's [Overview](/features/overview). Without access to Pulse, the bar says "No product access — contact info@senzohq.com" instead of **Open Pulse**.
 
-### Organizations without data
+## Headline figures
 
-The card says "No workforce data yet." Admins and Analysts see **Upload data**, which opens [Upload Data](/features/upload-data). Viewers see "An Admin or Analyst can upload data."
+Five cards, for the last complete period. The first four are the Overview's own tiles — the same figures, change, colours, benchmark badges and trend lines, described on the [Overview](/features/overview#kpi-tiles) page — and each opens its analysis page:
+
+| Card | Shows | Opens |
+|---|---|---|
+| **Total Workforce** | Headcount, with "X FTE / Y positions" and the percent change | [Workforce Analysis](/features/workforce-analysis) |
+| **Vacancy Rate** | FTE vacancy rate, with "N unfilled positions" | [Vacancy Analysis](/features/vacancy-analysis) |
+| **Overtime Rate** | Overtime rate, with OT hours | [Overtime Analysis](/features/overtime-analysis) |
+| **Absence Rate** | Absence rate, "of scheduled hours" | [Absence Analysis](/features/absence-analysis) |
+| **Workforce Stress Indicators** | The organization's Burnout Risk Index as "N / 100", its risk level and primary driver | [Workforce Stress Indicators](/features/workforce-stress-indicators) |
+
+The rate cards turn amber and red at the Overview's thresholds (vacancy 10% and 20%, overtime 10% and 15%, absence 6% and 10%). See [Thresholds & Alerts](/core-concepts/thresholds-and-alerts).
+
+When there is data but no complete period yet, this part of the page reads "No complete period yet. The headline metrics appear once a full period of data is loaded."
+
+## Needs attention, Emerging risks, Recommended actions
+
+| Panel | Shows |
+|---|---|
+| **Needs attention** | The number of open alerts, with how many are critical, and **View alerts**, which opens [Alert Rules](/features/alert-rules). Under **Units under most stress**: up to three units at High or Moderate risk on the [Burnout Risk Index](/core-concepts/burnout-risk-index), each with its main driver and "BRI N · level". With none, "No units at High or Moderate risk." |
+| **Emerging risks** | Up to three of the Overview's [Emerging Risks](/features/overview#emerging-risks): the unit, the rate that rose most over the last 3 months, and the rise in percentage points. With none, "No emerging risks in the recent window." |
+| **Recommended actions** | Up to three of the Overview's [Top Actions](/features/overview#top-actions), High priority first, each with its reason. With none, "No prioritised actions for this period." |
+
+## Recent activity and Jump to
+
+**Recent activity** lists the five newest events in the organization's [Activity Feed](/features/activity-feed), with how long ago each happened (hover for the date and time in your computer's time zone). With none, "No activity yet."
+
+**Jump to** opens the [Overview](/features/overview), [Pulse Intelligence](/features/pulse-intelligence) (with the last run's date, risk level and number of findings, or "Not run yet"), [Workforce Stress Indicators](/features/workforce-stress-indicators), [Unit Health](/features/unit-health), [Cost Analytics](/features/cost-analytics) and [Report Builder](/features/report-builder).
+
+The figures on Home can take up to five minutes to update after a change.
+
+## Organizations without data
+
+The page shows the organization bar and "No workforce data yet.", then Jump to. Admins and Analysts see **Upload data**, which opens [Upload Data](/features/upload-data). Viewers see "An Admin or Analyst can upload data."
 
 ## No organization yet
 
