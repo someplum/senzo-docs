@@ -45,6 +45,16 @@ Each finding shows:
 
 Expanding a finding shows the monthly trend, **By Unit**, **By Provider Category** and recommended actions.
 
+### Unit and provider-type findings
+
+Threshold findings are checked organization-wide first. For each metric (overtime, absence, agency reliance, vacancy, turnover) whose organization-wide rate is under the warning threshold, Pulse Intelligence then checks each unit. If no unit is over the warning threshold, it checks each provider type instead.
+
+Such a finding is titled `<Metric> above threshold in <N> unit(s)`, for example `Overtime above threshold in 2 units`, `Vacancy above threshold in 2 units` or `Turnover above threshold in 1 provider type`. When any of them is over the critical threshold, it is titled `Critical <metric> in <N> unit(s)`, for example `Critical overtime in 1 unit`. The metric words are overtime, absence, agency reliance, vacancy and turnover.
+
+Its description reads `In <Month YYYY>, the organization-wide <metric> rate is <X>% (below the <Y>% warning), but <N> of <M> units exceed it: <unit> at <x>%, <unit> at <y>%, <unit> at <z>%.` It names up to three, worst first. When the worst one has been over the warning for more than one month, the description adds `<unit> has been above the threshold for the last <K> consecutive months.` The finding's duration then reads `<K> months`.
+
+Affected units lists up to five. Expanding the finding shows every unit (or provider type) with its value and status.
+
 ### Strengths
 
 **Strengths** are the positive findings.
@@ -73,11 +83,15 @@ The **Stress Indicators** box shows the organization's BRI score and level, the 
 - **Hours Summary**: Worked; Overtime, Agency and Absence, each with its rate; Scheduled.
 - **Workforce Flow**: Inflow HC, Inflow FTE, Transfer In FTE, Outflow HC, Outflow FTE, Transfer Out FTE, Net Change.
 
+Turnover in the **Workforce Flow** note is a monthly rate, and the note adds the yearly equivalent, for example `low turnover (1.4%, about 17% a year)`. The note reads `No departures recorded this period (0.0% turnover).` only when turnover is exactly zero, and `Very low turnover at <r>% (about <a>% a year) is excellent for stability but unusual.` when the yearly equivalent is under 8%. The moderate and high wording applies at 8% and 15% a month, the standard outflow thresholds.
+
 Below them:
 
 - **Month-over-Month Changes**: Headcount and FTE in %; OT Rate, Absence Rate and Outflow Rate in points.
 - A table **By Provider Category**: Headcount, FTE, OT Rate, Absence, Turnover.
 - A table **By Unit**: Headcount, FTE, Vacancy, OT Rate, Absence, Agency.
+
+The note under the **By Unit** table reads `All <N> units are within warning thresholds for vacancy, overtime, absence and agency.` or `<N> of <M> units need attention — <unit> (<metric> <rate>%, …); <unit> (…).` It names up to three units, units with a critical value first. Each unit's metrics are listed worst first, labelled `OT`, `vacancy`, `absence` and `agency`, with `(critical)` after a value over the critical threshold. Warning thresholds are the standard ones: overtime 10%, vacancy 10%, absence 5%, agency 5%.
 
 ## Export
 
@@ -93,4 +107,4 @@ The file has these sections: Summary, Insights, Workforce Snapshot, Hours Summar
 
 Each run appears in the [Activity Feed](/features/activity-feed) as `Pulse Intelligence run: <risk level>, <N> findings`.
 
-Uploads appear there too: `Uploaded <file>: <N> rows imported, <M> skipped`, or `Upload failed: <file>`.
+Uploads appear there too — see [Activity Feed](/features/activity-feed) for the exact messages.
