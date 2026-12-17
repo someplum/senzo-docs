@@ -134,6 +134,17 @@ Up to 5 actions, High priority first. High has a red badge and Medium a grey bad
 | "Investigate absence drivers" | Absence rate above 5% | Above 8% |
 | "Optimise overtime spend" | Overtime cost above 20% of labor cost (only when hourly rates are set) | Above 30% |
 
+When the organization-wide figure for a metric is under its threshold but individual units are over it, one unit-level action is shown for that metric instead:
+
+| Action | Shown when | High when |
+|---|---|---|
+| "Address overtime in `<N>` unit(s)" | A unit's OT rate is 10% or more | Any named unit at 15% or more |
+| "Fill vacancies in `<N>` unit(s)" | A unit's vacancy rate is 10% or more | Any named unit at 20% or more |
+| "Investigate absence in `<N>` unit(s)" | A unit's absence rate is 5% or more | Any named unit at 8% or more |
+| "Reduce agency reliance in `<N>` unit(s)" | A unit's agency rate is 5% or more | Any named unit at 10% or more |
+
+The reason names up to three units, worst first, with their rates, then "and `<N>` more" — for example "Lakeside Emergency Department 12.4%, Intensive Care Unit 10.9% — above the 10% warning threshold." A unit-level action is not shown for a metric whose organization-wide action is already shown. On the Overview the cap of 5 and the High-first order apply to the combined list. The same actions appear on Home (the first three), in the board pack and in the weekly digest.
+
 ## Breakdown tables
 
 Four tables: **By Facility**, **By Sector** (unit sectors), **By Provider Category** and **By Provider Type**. Each lists its top 8 by headcount with:
