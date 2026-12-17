@@ -29,9 +29,9 @@ Organizations that upload monthly data have none, so the page shows "No unit-day
 
 ## Target HPPD
 
-Target HPPD values are Senzo default targets, not published benchmarks; the page says so. A unit's target is matched on its code or name:
+Target HPPD values are Senzo default targets, not published benchmarks; the page says so. A unit's target is matched in this order: the unit code exactly (`MED-SURG` counts as `MEDSURG`); then a whole word of the code or name equal to one of the tokens below (`LAKE-ED` → ED, `Surgical ICU` → ICU); then a word containing a token of three or more letters (`Medicine` → MED, `Neurosurgery` → SURG, `2ICU` → ICU), longer tokens first. The two-letter tokens ED and ER match only a whole word, so `Pediatrics`, `Recovery` or `Operating Rooms` do not get the emergency target.
 
-| Unit code or name | Target HPPD |
+| Token | Target HPPD |
 |---|---|
 | ICU or CCU | 15.9 |
 | ED, ER or EMERGENCY | 9.2 |

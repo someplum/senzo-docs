@@ -225,6 +225,14 @@ An Org config file adds facilities, units and provider types. Admins and Analyst
 
 It adds facilities, units and provider types whose codes don't exist yet. Existing facilities and units are left unchanged. For an existing provider type, rates in the file replace its stored rates.
 
+### AI configuration check unavailable
+
+**Cause:** The check could not run. The File Validation step shows "AI configuration check unavailable" with "The configuration check returned HTTP `<status>`." or "The configuration check could not be reached.", and the sentence "You can retry, or continue — the import itself validates every row before writing."
+
+**Fix:** Click **Retry**. If it fails again, click **Continue**: the import checks every row itself, so the file is still imported safely; you only lose the advisory list of suggested fixes.
+
+---
+
 ### File not recognised as an Org config file
 
 **Cause:** Senzo recognises an Org config file by its columns. If one of the required columns is missing, or the file has a `date` column, Senzo doesn't treat it as an Org config file. If the file has a `provider_type_code` column, Senzo reads it as a workforce file instead. Otherwise you see "Could not auto-detect type — please select below".
