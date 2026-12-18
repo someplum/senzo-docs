@@ -116,9 +116,10 @@ A **Physician Risk** card opens [Physician Risk](/features/physician-risk) (a sp
 
 Up to 3 units whose rates rose most over the last 3 months, compared with the 3 months before. Both windows are counted back from your latest data.
 
-- Score = 2 × OT-rate rise + 2 × absence-rate rise + 1.5 × vacancy-rate rise, in percentage points.
+- A unit is listed only when at least one of its rates (overtime, absence or vacancy) rose by 0.5 percentage points or more, as shown rounded to one decimal.
+- Score = 2 × OT-rate rise + 2 × absence-rate rise + 1.5 × vacancy-rate rise, in percentage points. The 3 highest-scoring units are shown.
 - A card has a red edge when its score is above 10; otherwise amber.
-- Each card shows the metric that rose most ("+X.X pp over 3 months") and each rate that rose.
+- Each card leads with the rate that adds most to the score among those that rose 0.5 pp or more ("Vacancy rate +2.0pp over 3 months"), then tags each rate whose rise rounds to 0.1 pp or more.
 
 With none, the section says "No emerging risks detected".
 
