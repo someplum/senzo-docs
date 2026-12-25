@@ -12,7 +12,7 @@ The board pack is a three-page PDF of the Overview's figures.
 **Download board pack** sits in the [Overview](/features/overview) header once the organization has data. Any signed-in user who can open the organization can use it, including on the Sample Hospital.
 
 - The PDF is built in your browser. The button reads "Generating…" meanwhile.
-- It saves as `<org-slug>-board-pack-<period>.pdf`, where `<period>` is the last complete period (for monthly data, `2026-02`, say).
+- It saves as `<org-slug>-board-pack-<period>.pdf`, where `<period>` is the period of the headline figures at the selected period type (`2026-11` at Monthly, `2026-W48` at Weekly, say).
 - It uses the period type currently selected on the Overview.
 
 ## Every page
@@ -22,8 +22,8 @@ Each page is headed:
 - "Senzo"
 - the organization's name
 - "Workforce Board Pack"
-- "Data through `<date>`"
-- "Period: `<last complete period>`"
+- "Data through `<date>`": the last day your data covers (for monthly data, the last day of the newest month)
+- "Period: `<period>`": the period of the headline figures, followed by " (partial, N days of data)" when no period of the selected type is complete yet
 
 The foot of each page reads "Page N of 3".
 

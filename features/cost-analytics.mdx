@@ -7,7 +7,7 @@ description: The Labor Cost and Turnover Cost tabs
 
 Cost Analytics has two tabs, **Labor Cost** and **Turnover Cost**.
 
-The page's period selector offers Monthly, Quarterly or Annual, as your data allows. There's no separate monthly/annual toggle.
+The page's period selector offers Daily, Weekly, Monthly, Quarterly or Annual: your data's own grain and anything coarser, as on the [Overview](/features/overview). There's no separate monthly/annual toggle. The card shows the last complete period of the selected type, and the breakdowns use only complete periods; see [Period Types](/core-concepts/period-types#headline-figures).
 
 ## Labor Cost tab
 
@@ -15,14 +15,14 @@ The page's period selector offers Monthly, Quarterly or Annual, as your data all
 
 Four tiles:
 
-- **Total Labor Cost**
+- **Total Labor Cost**, labelled with its period: "Nov 2026 actual", "Week 48 2026 actual". When no period of the selected type is complete yet, it shows the newest one as "`<period>` · partial, N days of data".
 - **Cost per FTE**: per FTE per month, quarter or year
 - **Overtime Cost**, with its % of labor cost
 - **Agency Cost**, with its % of labor cost
 
 Below the tiles:
 
-- The insight line: "OT and agency spend this month ($X) is equivalent to approximately Y FTE at average cost." "this month" follows the period.
+- The insight line: "OT and agency spend in `<period>` ($X) is equivalent to approximately Y FTE at average cost.", naming the card's period (for example "in Nov 2026").
 - A breakdown bar showing Regular, Overtime (amber) and Agency (indigo).
 
 Y = (OT cost + agency cost) ÷ (total labor cost ÷ filled FTE), rounded.
@@ -48,10 +48,11 @@ It shows a trend and breakdowns **By Facility**, **By Provider Type** and **By U
 
 ### Monthly Trend Detail
 
-- **Cost Trends — 12 Month History**: each row is costed at its own provider type's rates.
+- **Cost Trends**: subtitled with the span it shows, for example "Actual monthly costs, Dec '25 to Nov '26". Each row is costed at its own provider type's rates. A period your data covers only in part (the one in progress, or a first one your data starts part-way through) gets a "*" on its label; hovering it shows "Partial period — N days of data, not directly comparable".
 - **Labor Cost by Facility**: only with 2 or more facilities.
 - **Labor Cost by Provider Category**.
 - **Labor Cost by Provider Type**: a table. A row is tinted amber when its OT cost is 20% or more of labor cost, or its agency cost 15% or more. Critical is 30% and 25%.
+- These breakdowns and the Premium Labor Summary cover only periods your data fully covers. When the selected period type has none (Annual with less than a full calendar year, say), they are hidden and the page says "No complete year in this data yet, so the cost breakdowns are hidden. Choose a shorter period to see them."
 
 ### Premium Labor Summary
 

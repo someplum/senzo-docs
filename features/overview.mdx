@@ -11,7 +11,8 @@ The Overview is the first page of Pulse. Open it from **Overview** in the sideba
 
 The top of the page shows "Data through `<date>`".
 
-- Headline figures always use the last complete period. If the latest period is only partly loaded, the page adds "Headline figures reflect `<Month Year>`".
+- Headline figures use the last complete period at the selected period type: the last complete week at Weekly, the last complete quarter at Quarterly, and so on. At Monthly, if the latest month is only partly loaded, the page adds "Headline figures reflect `<Month Year>`". At the other period types it names the period whenever a later one is still in progress, for example "Headline figures reflect Week 48 2026".
+- If no period of the selected type is complete yet (Annual with less than a full calendar year of data, say), the figures are for the newest one and the line says so, for example "Headline figures reflect 2026, partial (334 days of data)".
 - Before there is a complete period, it shows "Building your baseline — N days of data so far".
 
 An organization with no workforce data sees a Getting Started checklist instead of the dashboard.
@@ -92,7 +93,7 @@ A bar chart of Headcount, FTE, Positions, Vacancies, OT Rate and Absence.
 
 This card shows:
 
-- Total Labor Cost, Cost per FTE, Overtime Cost and Agency Cost.
+- Total Labor Cost, Cost per FTE, Overtime Cost and Agency Cost for the headline period, which is named under Total Labor Cost ("Nov 2026 actual", "Week 48 2026 actual"). A period that is only partly covered reads "`<period>` · partial, N days of data".
 - A Regular / Overtime / Agency breakdown bar.
 - A line converting overtime and agency spend into an FTE equivalent.
 - **View full cost analysis →**, which opens [Cost Analytics](/features/cost-analytics).
