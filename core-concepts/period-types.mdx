@@ -37,7 +37,9 @@ See [How Metrics Are Calculated](/core-concepts/how-metrics-are-calculated).
 
 ## Headline figures
 
-Headline figures use the last complete period. When the latest period is only partly loaded, the [Overview](/features/overview) says "Headline figures reflect `<Month Year>`".
+Headline figures use the last complete period of the type you select: the last complete week at Weekly, the last complete quarter at Quarterly. When a later period is still in progress, the [Overview](/features/overview) and [Cost Analytics](/features/cost-analytics) say so under "Data through", for example "Headline figures reflect Week 48 2026". If no period of that type is complete yet, they use the newest one and say "Headline figures reflect 2026, partial (334 days of data)".
+
+On the Overview and Cost Analytics charts, a period your data covers only in part (the one in progress, or a first one your data starts part-way through) is marked as partial. A monthly or coarser row covers its whole period: a monthly row dated 1 November counts as all of November.
 
 ## Where you choose a period
 
@@ -52,7 +54,7 @@ The Annual view shows calendar-year totals, not annualised estimates.
 Some pages use a fixed window:
 
 - [Pulse Intelligence](/features/pulse-intelligence) uses the last 3 complete months.
-- [Workforce Stress Indicators](/features/workforce-stress-indicators) and Cost Analytics trends use the 12 months up to your latest data.
+- [Workforce Stress Indicators](/features/workforce-stress-indicators) uses the 12 months up to your latest data. Cost Analytics trends do too, but at Weekly, Quarterly and Annual they start at the beginning of the week, quarter or year that contains the start of those 12 months, so the first period is whole when your data covers it.
 
 ## Calendar and fiscal years
 
